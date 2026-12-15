@@ -1,0 +1,652 @@
+[
+ {
+  "set": "holdout",
+  "id": "t3code-21",
+  "rank": 9,
+  "query": "what is the longest single spoken clip that dictation will accept before it stops by itself",
+  "top": [
+   "t3code/apps/web/src/components/chat/ComposerSpeechButton.tsx:96-102",
+   "t3code/apps/mobile/modules/t3-voice-transcription/android/src/main/java/expo/modules/t3voicetranscription/PcmOutput.kt:90-114",
+   "t3code/apps/mobile/modules/t3-voice-transcription/android/src/main/java/expo/modules/t3voicetranscription/PcmOutput.kt:59-75",
+   "t3code/apps/mobile/src/features/threads/ThreadComposer.tsx:474-485",
+   "t3code/apps/mobile/src/features/voice-input/ComposerDictationControl.tsx:220-229"
+  ]
+ },
+ {
+  "set": "holdout",
+  "id": "t3code-22",
+  "rank": 1,
+  "query": "warning that shows up when the remote machine is running short on RAM or storage, and how to snooze it",
+  "top": [
+   "t3code/docs/user/background-service.md:57-78",
+   "t3code/packages/client-runtime/src/state/threadCommands.test.ts:470-490",
+   "t3code/apps/web/src/components/sidebar/SidebarHostPressureWarning.browser.test.tsx:75-83",
+   "t3code/apps/mobile/README.md:49-56",
+   "t3code/docs/user/thread-sidebar.md:89-101"
+  ]
+ },
+ {
+  "set": "holdout",
+  "id": "t3code-23",
+  "rank": null,
+  "query": "after upgrading, an imported conversation looks empty; how can I inspect the old database without risking it",
+  "top": [
+   "t3code/apps/server/src/persistence/Migrations.test.ts:58-62",
+   "t3code/docs/user/background-service.md:89-100",
+   "t3code/docs/user/welcome-page.md:41-47",
+   "t3code/apps/server/src/project/AgentSessionScanner.ts:2510-2524",
+   "t3code/apps/server/src/provider/AcpRegistrySessions.ts:237-256"
+  ]
+ },
+ {
+  "set": "holdout",
+  "id": "t3code-24",
+  "rank": null,
+  "query": "what happens if an administrator sets up both a device configuration profile and a JSON file for the app on one computer",
+  "top": [
+   "t3code/packages/shared/src/managedPolicyFile.ts:576-588",
+   "t3code/docs/user/managed-policy.md:38-41",
+   "t3code/docs/user/managed-policy.md:44-47",
+   "t3code/docs/user/managed-policy.md:1-12",
+   "t3code/apps/server/src/cli/theme.ts:470-486"
+  ]
+ },
+ {
+  "set": "holdout",
+  "id": "t3code-25",
+  "rank": 4,
+  "query": "jump between the sidebar, chat and input box using only the keyboard, and what to press when the browser grabs the function key",
+  "top": [
+   "t3code/apps/web/src/components/Sidebar.browser.test.tsx:576-578",
+   "t3code/apps/web/src/components/chat/useChatShortcuts.browser.test.tsx:358-365",
+   "t3code/apps/web/src/components/Sidebar.shortcuts.browser.test.tsx:79-94",
+   "t3code/docs/user/keyboard-focus.md:1-10",
+   "t3code/apps/web/src/lib/sidebarTree.browser.test.ts:30-37"
+  ]
+ },
+ {
+  "set": "holdout",
+  "id": "t3code-26",
+  "rank": 1,
+  "query": "which Linux desktop environments are supported for grabbing a window screenshot and what gets installed on GNOME",
+  "top": [
+   "t3code/docs/user/snap-shot.md:21-25",
+   "t3code/docs/user/snap-shot.md:1-14",
+   "t3code/apps/web/src/components/settings/SnapShotSetupDialog.logic.ts:1-36",
+   "t3code/apps/desktop/src/snapShot/DesktopSnapShot.test.ts:1342-1367",
+   "t3code/apps/desktop/src/snapShot/DesktopSnapShot.ts:794-812"
+  ]
+ },
+ {
+  "set": "holdout",
+  "id": "t3code-27",
+  "rank": 2,
+  "query": "the address for my remote host stopped answering; how long do old name-lookup caches linger and how do I re-link it",
+  "top": [
+   "t3code/packages/contracts/src/server.ts:1128-1140",
+   "t3code/docs/user/t3-connect-troubleshooting.md:33-40",
+   "t3code/apps/server/src/peer/RemoteDelegation.ts:53-63",
+   "t3code/apps/server/src/environment/RemoteOpenTargets.ts:15-28",
+   "t3code/apps/server/src/peer/PeerNameLookup.ts:16-31"
+  ]
+ },
+ {
+  "set": "holdout",
+  "id": "t3code-28",
+  "rank": 1,
+  "query": "environment variables handed to the custom script that builds a per-thread workspace, and how long it may run",
+  "top": [
+   "t3code/docs/user/multi-repo-projects.md:40-54",
+   "t3code/apps/server/src/orchestration-v2/ThreadImportService.test.ts:22-33",
+   "t3code/apps/server/src/mcp/toolkits/worktree/handlers.test.ts:85-101",
+   "t3code/apps/web/src/hooks/useThreadActionMenu.test.ts:60-79",
+   "t3code/apps/web/src/components/settings/ScheduledTasksSettings.tsx:863-888"
+  ]
+ },
+ {
+  "set": "holdout",
+  "id": "t3code-29",
+  "rank": 1,
+  "query": "how can I stop a vendored nested git repository from being picked up by a project, on every machine",
+  "top": [
+   "t3code/docs/user/multi-repo-projects.md:15-25",
+   "t3code/apps/mobile/src/features/threads/checkout-new-task-branch.test.ts:224-239",
+   "t3code/docs/user/project-settings.md:30-35",
+   "t3code/apps/server/src/storageCleanup.test.ts:870-889",
+   "t3code/apps/server/src/storageCleanup.test.ts:2465-2488"
+  ]
+ },
+ {
+  "set": "holdout",
+  "id": "t3code-30",
+  "rank": 1,
+  "query": "saving a settings file on Windows fails because another program has it open; how many times and how often is the rename tried again",
+  "top": [
+   "t3code/packages/shared/src/atomicWrite.ts:84-96",
+   "t3code/apps/server/src/workflows/WorkflowRuntime.ts:46-55",
+   "t3code/apps/server/src/serverSettings.test.ts:1684-1702",
+   "t3code/apps/web/src/components/settings/SettingsPanels.logic.ts:337-353",
+   "t3code/packages/shared/src/atomicWrite.ts:16-32"
+  ]
+ },
+ {
+  "set": "holdout",
+  "id": "t3code-31",
+  "rank": 1,
+  "query": "why is the wait for starting a remote server for the first time so generous, given it downloads and unpacks an archive",
+  "top": [
+   "t3code/packages/ssh/src/tunnel.ts:65-91",
+   "t3code/apps/server/src/serverRuntimeStartup.ts:232-244",
+   "t3code/docs/internals/05_remote.md:71-78",
+   "t3code/packages/ssh/src/tunnel.ts:1084-1096",
+   "t3code/docs/internals/07_server-updates.md:37-44"
+  ]
+ },
+ {
+  "set": "holdout",
+  "id": "t3code-32",
+  "rank": 1,
+  "query": "does opening a shared URL that prefills a message send it automatically or change my branch or permissions",
+  "top": [
+   "t3code/docs/user/prompt-links.md:1-6",
+   "t3code/apps/web/src/components/mcp/mcpApps.ts:90-105",
+   "t3code/docs/user/guest-links.md:5-13",
+   "t3code/docs/user/prompt-links.md:31-36",
+   "t3code/packages/client-runtime/src/state/gitActions.ts:155-174"
+  ]
+ },
+ {
+  "set": "holdout",
+  "id": "caddy-21",
+  "rank": 2,
+  "query": "a map that counts references to shared values so a resource is opened once and torn down only when the last holder releases it",
+  "top": [
+   "caddy/modules/caddyhttp/reverseproxy/reverseproxy.go:1754-1759",
+   "caddy/usagepool.go:24-57",
+   "caddy/internal/filesystems/map_test.go:1-22",
+   "caddy/listen_unix.go:51-63",
+   "caddy/usagepool.go:199-223"
+  ]
+ },
+ {
+  "set": "holdout",
+  "id": "caddy-22",
+  "rank": 1,
+  "query": "why do contributors have to avoid slashes in branch names if they want others to fetch their work through go get",
+  "top": [
+   "caddy/AGENTS.md:122-125",
+   "caddy/LICENSE:129-141",
+   "caddy/.github/CONTRIBUTING.md:48-53",
+   "caddy/modules/caddyhttp/rewrite/rewrite_test.go:1012-1022",
+   "caddy/modules/caddyhttp/matchers.go:78-92"
+  ]
+ },
+ {
+  "set": "holdout",
+  "id": "caddy-23",
+  "rank": 1,
+  "query": "can I make a running server re-read its config file from disk by sending it a Unix signal, and when is that ignored",
+  "top": [
+   "caddy/sigtrap_posix.go:52-87",
+   "caddy/listeners.go:116-125",
+   "caddy/caddytest/integration/ech_test.go:17-32",
+   "caddy/cmd/commands.go:125-138",
+   "caddy/caddy.go:1235-1253"
+  ]
+ },
+ {
+  "set": "holdout",
+  "id": "caddy-24",
+  "rank": null,
+  "query": "how does the server check with my application before it fetches a certificate for an unknown hostname during a TLS handshake",
+  "top": [
+   "caddy/modules/caddyhttp/reverseproxy/httptransport.go:764-777",
+   "caddy/caddyconfig/httpcaddyfile/tlsapp.go:251-264",
+   "caddy/modules/caddytls/automation.go:37-55",
+   "caddy/modules/caddytls/connpolicy.go:277-291",
+   "caddy/modules/caddytls/capools_test.go:107-123"
+  ]
+ },
+ {
+  "set": "holdout",
+  "id": "caddy-25",
+  "rank": 10,
+  "query": "load balancing method that samples a few backends at random and then takes the least busy one",
+  "top": [
+   "caddy/modules/caddyhttp/reverseproxy/selectionpolicies.go:222-266",
+   "caddy/modules/caddyhttp/reverseproxy/selectionpolicies.go:792-816",
+   "caddy/modules/caddyhttp/reverseproxy/selectionpolicies_test.go:737-749",
+   "caddy/caddytest/integration/caddyfile_adapt/php_fastcgi_subdirectives.caddyfiletest:82-118",
+   "caddy/modules/caddyhttp/reverseproxy/selectionpolicies.go:270-298"
+  ]
+ },
+ {
+  "set": "holdout",
+  "id": "caddy-26",
+  "rank": 1,
+  "query": "when does the sticky-session cookie get marked secure with cross-site allowed, versus the default lax setting",
+  "top": [
+   "caddy/modules/caddyhttp/reverseproxy/selectionpolicies.go:666-698",
+   "caddy/modules/caddyhttp/fileserver/browse.go:284-328",
+   "caddy/modules/caddyhttp/reverseproxy/selectionpolicies_test.go:888-914",
+   "caddy/modules/logging/filters_test.go:233-254",
+   "caddy/modules/caddyhttp/reverseproxy/selectionpolicies_test.go:827-846"
+  ]
+ },
+ {
+  "set": "holdout",
+  "id": "caddy-27",
+  "rank": 1,
+  "query": "does the built-in certificate authority renew its root certificate automatically or only the intermediate",
+  "top": [
+   "caddy/modules/caddypki/maintain.go:27-103",
+   "caddy/modules/caddyhttp/encode/testdata/caddy_home.html:662-684",
+   "caddy/modules/caddypki/ca.go:40-76",
+   "caddy/modules/caddypki/pki.go:93-117",
+   "caddy/modules/caddypki/ca.go:188-228"
+  ]
+ },
+ {
+  "set": "holdout",
+  "id": "caddy-28",
+  "rank": 1,
+  "query": "when a module emits an event, in what order are subscribers notified and how can a handler stop it spreading further",
+  "top": [
+   "caddy/modules/caddyevents/app.go:45-104",
+   "caddy/modules/caddyevents/app.go:167-220",
+   "caddy/modules/caddyevents/app_test.go:50-97",
+   "caddy/modules/caddyevents/app.go:288-298",
+   "caddy/modules/caddyevents/app.go:146-166"
+  ]
+ },
+ {
+  "set": "holdout",
+  "id": "git-docs-21",
+  "rank": 1,
+  "query": "how can a file edited in place right after staging still look unmodified because its cached stat data is unchanged",
+  "top": [
+   "git-docs/Documentation/technical/racy-git.adoc:54-104",
+   "git-docs/Documentation/technical/racy-git.adoc:105-121",
+   "git-docs/Documentation/technical/racy-git.adoc:30-42",
+   "git-docs/Documentation/gitformat-index.adoc:279-302",
+   "git-docs/Documentation/RelNotes/2.43.0.adoc:259-273"
+  ]
+ },
+ {
+  "set": "holdout",
+  "id": "git-docs-22",
+  "rank": 1,
+  "query": "what baseline must an obscure operating system meet before the project will even consider keeping it supported",
+  "top": [
+   "git-docs/Documentation/technical/platform-support.adoc:14-38",
+   "git-docs/Documentation/config/gc.adoc:38-53",
+   "git-docs/Documentation/BreakingChanges.adoc:205-214",
+   "git-docs/Documentation/technical/build-systems.adoc:40-57",
+   "git-docs/Documentation/technical/unit-tests.adoc:99-122"
+  ]
+ },
+ {
+  "set": "holdout",
+  "id": "git-docs-23",
+  "rank": 1,
+  "query": "why might the traversal for finding common ancestors visit a parent before its child when generation values are missing or saturated",
+  "top": [
+   "git-docs/Documentation/technical/paint-down-to-common.adoc:29-81",
+   "git-docs/Documentation/technical/paint-down-to-common.adoc:130-155",
+   "git-docs/Documentation/RelNotes/1.5.1.adoc:83-103",
+   "git-docs/Documentation/git-show-branch.adoc:58-76",
+   "git-docs/Documentation/technical/paint-down-to-common.adoc:82-99"
+  ]
+ },
+ {
+  "set": "holdout",
+  "id": "git-docs-24",
+  "rank": 1,
+  "query": "how are future incompatible changes kept behind a build switch so they can be tried before the next major version",
+  "top": [
+   "git-docs/Documentation/BreakingChanges.adoc:62-75",
+   "git-docs/Documentation/object-format-disclaimer.adoc:1-9",
+   "git-docs/Documentation/BreakingChanges.adoc:1-14",
+   "git-docs/Documentation/RelNotes/2.15.0.adoc:2-16",
+   "git-docs/Documentation/BreakingChanges.adoc:31-42"
+  ]
+ },
+ {
+  "set": "holdout",
+  "id": "git-docs-25",
+  "rank": 1,
+  "query": "on macOS or Windows two branch names that differ only in capitalization cannot coexist; which storage format fixes that",
+  "top": [
+   "git-docs/Documentation/BreakingChanges.adoc:118-129",
+   "git-docs/Documentation/gitfaq.adoc:485-496",
+   "git-docs/Documentation/RelNotes/2.31.0.adoc:288-299",
+   "git-docs/Documentation/RelNotes/2.16.1.adoc:1-11",
+   "git-docs/Documentation/git-refs.adoc:85-105"
+  ]
+ },
+ {
+  "set": "holdout",
+  "id": "git-docs-26",
+  "rank": 1,
+  "query": "why did the working-tree writer use child processes instead of threads to speed up checkout",
+  "top": [
+   "git-docs/Documentation/technical/parallel-checkout.adoc:65-85",
+   "git-docs/Documentation/technical/parallel-checkout.adoc:2-18",
+   "git-docs/Documentation/technical/parallel-checkout.adoc:230-246",
+   "git-docs/Documentation/technical/parallel-checkout.adoc:134-148",
+   "git-docs/Documentation/config/checkout.adoc:17-32"
+  ]
+ },
+ {
+  "set": "holdout",
+  "id": "git-docs-27",
+  "rank": 1,
+  "query": "how does git recognise a previously resolved conflict even when the branches were merged in the opposite order",
+  "top": [
+   "git-docs/Documentation/technical/rerere.adoc:1-18",
+   "git-docs/Documentation/technical/rerere.adoc:86-101",
+   "git-docs/Documentation/gitfaq.adoc:378-400",
+   "git-docs/Documentation/git-rerere.adoc:1-26",
+   "git-docs/Documentation/howto/maintain-git.adoc:565-584"
+  ]
+ },
+ {
+  "set": "holdout",
+  "id": "git-docs-28",
+  "rank": 1,
+  "query": "why does object lookup slow down when a repository has many pack files, and what single index addresses that",
+  "top": [
+   "git-docs/Documentation/technical/multi-pack-index.adoc:2-35",
+   "git-docs/Documentation/config/pack.adoc:110-122",
+   "git-docs/Documentation/RelNotes/2.20.0.adoc:181-198",
+   "git-docs/Documentation/RelNotes/1.5.3.adoc:305-321",
+   "git-docs/Documentation/gitformat-pack.adoc:637-647"
+  ]
+ },
+ {
+  "set": "holdout",
+  "id": "sqlite-21",
+  "rank": 1,
+  "query": "which calendar does the date code assume for very old dates, and what range of years can be represented",
+  "top": [
+   "sqlite/sqlite3.c:24735-24751",
+   "sqlite/sqlite3.c:24953-25010",
+   "sqlite/sqlite3.c:25331-25350",
+   "sqlite/sqlite3.c:26064-26114",
+   "sqlite/sqlite3.c:26035-26063"
+  ]
+ },
+ {
+  "set": "holdout",
+  "id": "sqlite-22",
+  "rank": 1,
+  "query": "random number generator state shared by all threads, built on a stream cipher block function",
+  "top": [
+   "sqlite/sqlite3.c:34495-34512",
+   "sqlite/sqlite3.c:34533-34605",
+   "sqlite/sqlite3.c:39603-39627",
+   "sqlite/sqlite3.c:104188-104199",
+   "sqlite/sqlite3.c:42037-42062"
+  ]
+ },
+ {
+  "set": "holdout",
+  "id": "sqlite-23",
+  "rank": 1,
+  "query": "why does a prefix pattern match range scan run twice, once for text and once for binary data",
+  "top": [
+   "sqlite/sqlite3.c:160597-160613",
+   "sqlite/sqlite3.c:235086-235111",
+   "sqlite/sqlite3.c:13635-13660",
+   "sqlite/sqlite3.c:166405-166419",
+   "sqlite/sqlite3.c:162789-162797"
+  ]
+ },
+ {
+  "set": "holdout",
+  "id": "sqlite-24",
+  "rank": 1,
+  "query": "meaning of each number in the planner statistics string stored for an index",
+  "top": [
+   "sqlite/sqlite3.c:120132-120171",
+   "sqlite/sqlite3.c:120938-120964",
+   "sqlite/sqlite3.c:120203-120214",
+   "sqlite/sqlite3.c:127547-127565",
+   "sqlite/sqlite3.c:120101-120119"
+  ]
+ },
+ {
+  "set": "holdout",
+  "id": "sqlite-25",
+  "rank": 1,
+  "query": "how changes to the planner statistics table, which has no primary key, are recorded in a changeset and what happens to NULL index names",
+  "top": [
+   "sqlite/sqlite3.c:11711-11751",
+   "sqlite/sqlite3.c:11792-11815",
+   "sqlite/sqlite3.c:12641-12657",
+   "sqlite/sqlite3.c:11696-11710",
+   "sqlite/sqlite3.c:12681-12707"
+  ]
+ },
+ {
+  "set": "holdout",
+  "id": "sqlite-26",
+  "rank": 3,
+  "query": "how can an application that opens untrusted database files cap resource usage such as statement length per connection",
+  "top": [
+   "sqlite/sqlite3.c:3691-3716",
+   "sqlite/sqlite3.c:11034-11053",
+   "sqlite/sqlite3.c:4560-4582",
+   "sqlite/sqlite3.c:43503-43514",
+   "sqlite/sqlite3.c:1713-1731"
+  ]
+ },
+ {
+  "set": "holdout",
+  "id": "origin-21",
+  "rank": 1,
+  "query": "how the number of house cats near an English village can influence the abundance of certain wild flowers",
+  "top": [
+   "origin/origin-of-species.txt:2453-2475",
+   "origin/origin-of-species.txt:4636-4648",
+   "origin/origin-of-species.txt:14781-14819",
+   "origin/origin-of-species.txt:3650-3659",
+   "origin/origin-of-species.txt:12465-12486"
+  ]
+ },
+ {
+  "set": "holdout",
+  "id": "origin-22",
+  "rank": 1,
+  "query": "calculation showing that even the slowest reproducing large mammal would fill the world within a few centuries",
+  "top": [
+   "origin/origin-of-species.txt:2163-2184",
+   "origin/origin-of-species.txt:11295-11304",
+   "origin/origin-of-species.txt:10930-10940",
+   "origin/origin-of-species.txt:9595-9604",
+   "origin/origin-of-species.txt:2208-2219"
+  ]
+ },
+ {
+  "set": "holdout",
+  "id": "origin-23",
+  "rank": 1,
+  "query": "explanation for why animals living in dark underground caverns lost their eyes, with one exception that grew larger ones",
+  "top": [
+   "origin/origin-of-species.txt:4298-4330",
+   "origin/origin-of-species.txt:4331-4362",
+   "origin/origin-of-species.txt:13545-13555",
+   "origin/origin-of-species.txt:14075-14085",
+   "origin/origin-of-species.txt:5775-5787"
+  ]
+ },
+ {
+  "set": "holdout",
+  "id": "origin-24",
+  "rank": 1,
+  "query": "the author's estimate of how many years the sea would need to wear away the chalk hills between the two downs in south-east England",
+  "top": [
+   "origin/origin-of-species.txt:8641-8672",
+   "origin/origin-of-species.txt:8673-8686",
+   "origin/origin-of-species.txt:8546-8569",
+   "origin/origin-of-species.txt:8570-8580",
+   "origin/origin-of-species.txt:8594-8604"
+  ]
+ },
+ {
+  "set": "holdout",
+  "id": "origin-25",
+  "rank": 1,
+  "query": "comparison of the relationships among all living and extinct species to a growing plant whose old limbs die off",
+  "top": [
+   "origin/origin-of-species.txt:4077-4097",
+   "origin/origin-of-species.txt:10064-10074",
+   "origin/origin-of-species.txt:13602-13612",
+   "origin/origin-of-species.txt:8524-8535",
+   "origin/origin-of-species.txt:9893-9904"
+  ]
+ },
+ {
+  "set": "holdout",
+  "id": "rfc8881-21",
+  "rank": 1,
+  "query": "how much earlier than expiry must a client renew its lease when network latency is a couple hundred milliseconds",
+  "top": [
+   "rfc8881/rfc8881.txt:8772-8798",
+   "rfc8881/rfc8881.txt:8120-8143",
+   "rfc8881/rfc8881.txt:16209-16221",
+   "rfc8881/rfc8881.txt:8082-8094",
+   "rfc8881/rfc8881.txt:15764-15775"
+  ]
+ },
+ {
+  "set": "holdout",
+  "id": "rfc8881-22",
+  "rank": 1,
+  "query": "pros and cons of choosing a short versus long time period for server-granted lock validity",
+  "top": [
+   "rfc8881/rfc8881.txt:8748-8771",
+   "rfc8881/rfc8881.txt:8486-8497",
+   "rfc8881/rfc8881.txt:8293-8302",
+   "rfc8881/rfc8881.txt:9143-9153",
+   "rfc8881/rfc8881.txt:8399-8411"
+  ]
+ },
+ {
+  "set": "holdout",
+  "id": "rfc8881-23",
+  "rank": 1,
+  "query": "requirements for keeping user and group identities consistent when several servers present one combined namespace",
+  "top": [
+   "rfc8881/rfc8881.txt:11820-11866",
+   "rfc8881/rfc8881.txt:31274-31287",
+   "rfc8881/rfc8881.txt:11807-11819",
+   "rfc8881/rfc8881.txt:11714-11738",
+   "rfc8881/rfc8881.txt:11867-11880"
+  ]
+ },
+ {
+  "set": "holdout",
+  "id": "rfc8881-24",
+  "rank": 2,
+  "query": "how long can a client reuse cached results of earlier name lookups and how does it detect another client changing the directory",
+  "top": [
+   "rfc8881/rfc8881.txt:10753-10777",
+   "rfc8881/rfc8881.txt:10665-10677",
+   "rfc8881/rfc8881.txt:10701-10737",
+   "rfc8881/rfc8881.txt:10791-10802",
+   "rfc8881/rfc8881.txt:10495-10507"
+  ]
+ },
+ {
+  "set": "holdout",
+  "id": "rfc8881-25",
+  "rank": 1,
+  "query": "two simultaneous opens by the same owner turn out to be the same file through hard links; how does the client tell their order",
+  "top": [
+   "rfc8881/rfc8881.txt:9299-9326",
+   "rfc8881/rfc8881.txt:9277-9288",
+   "rfc8881/rfc8881.txt:15452-15475",
+   "rfc8881/rfc8881.txt:9106-9117",
+   "rfc8881/rfc8881.txt:7655-7666"
+  ]
+ },
+ {
+  "set": "holdout",
+  "id": "interview-21",
+  "rank": 1,
+  "query": "how does the company currently discover, a day late, that a cafe received fewer items than it ordered",
+  "top": [
+   "text:17-40",
+   "text:1-12",
+   "text:13-16",
+   "text:63-93",
+   "text:41-52"
+  ]
+ },
+ {
+  "set": "holdout",
+  "id": "interview-22",
+  "rank": 1,
+  "query": "would the customer pay a premium for monitoring how cold the goods stay at each drop-off",
+  "top": [
+   "text:27-52",
+   "text:7-24",
+   "text:25-26",
+   "text:53-68",
+   "text:1-6"
+  ]
+ },
+ {
+  "set": "holdout",
+  "id": "interview-23",
+  "rank": 1,
+  "query": "why did the customer end up paying for a year of software at the previous vendor that they had already stopped using",
+  "top": [
+   "text:53-80",
+   "text:27-52",
+   "text:81-93",
+   "text:7-24",
+   "text:1-6"
+  ]
+ },
+ {
+  "set": "holdout",
+  "id": "decision-21",
+  "rank": 1,
+  "query": "after how long and how many times does the system retry delivery to a customer's endpoint, and what happens when all attempts fail",
+  "top": [
+   "text:21-36",
+   "text:69-87",
+   "text:7-20",
+   "text:45-68",
+   "text:37-44"
+  ]
+ },
+ {
+  "set": "holdout",
+  "id": "decision-22",
+  "rank": 1,
+  "query": "under what measured conditions does the on-call put consumers back on the old approach during the migration waves",
+  "top": [
+   "text:33-50",
+   "text:17-32",
+   "text:61-87",
+   "text:51-60",
+   "text:5-16"
+  ]
+ },
+ {
+  "set": "holdout",
+  "id": "decision-23",
+  "rank": 1,
+  "query": "who has to review a change that could break subscribers, and how much advance warning must be given",
+  "top": [
+   "text:7-24",
+   "text:61-84",
+   "text:45-60",
+   "text:1-6",
+   "text:27-44"
+  ]
+ }
+]

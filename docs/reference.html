@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Technical reference | T3SemanticSearch</title>
+<meta name="description" content="Tool inputs, CLI flags, environment variables, Python API.">
+<meta property="og:title" content="Technical reference | T3SemanticSearch">
+<meta property="og:description" content="Tool inputs, CLI flags, environment variables, Python API.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%234f46e5'/><path d='M7 24V13l6 4v-4l6 4V8h6v16z' fill='white'/></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header>
+  <button id="menu" aria-label="Menu" aria-expanded="false">&#9776;</button>
+  <a class="brand" href="index.html">T3SemanticSearch</a>
+  <div class="search"><input id="q" type="search" placeholder="Search docs" aria-label="Search docs"><div id="results"></div></div>
+  <a href="https://github.com/ezrover/T3SemanticSearch">GitHub</a>
+</header>
+<div class="layout">
+  <nav id="nav"><h2>Start here</h2><a href="index.html">Overview</a><a href="install.html">Install</a><h2>Using it</h2><a href="usage.html">Using it</a><h2>Reference</h2><a href="reference.html" aria-current="page">Technical reference</a><a href="how-it-works.html">How it works</a><a href="models.html">Models and hardware</a><a href="accuracy.html">Accuracy</a><a href="benchmarks.html">Run the benchmarks</a><a href="design.html">Design notes</a><a href="development.html">Development</a><h2>Help</h2><a href="troubleshooting.html">Troubleshooting</a></nav>
+  <main id="content">
+    <article><h1 id="technical-reference">Technical reference</h1>
+<h2 id="mcp-tool-semantic_search">MCP tool:
+<code>semantic_search</code></h2>
+<p>Start the server with <code>t3-semantic-search --mcp</code>. It
+speaks MCP over stdio and offers one tool.</p>
+<div class="scroll"><table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Input</th>
+<th>Type</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>query</code></td>
+<td>string</td>
+<td>required</td>
+<td>The question, in plain words.</td>
+</tr>
+<tr>
+<td><code>wordings</code></td>
+<td>list of strings</td>
+<td>none</td>
+<td>2 to 4 phrases the passage probably uses.</td>
+</tr>
+<tr>
+<td><code>paths</code></td>
+<td>list of strings</td>
+<td>none</td>
+<td>Absolute paths of folders or files. Relative paths are refused.</td>
+</tr>
+<tr>
+<td><code>text</code></td>
+<td>string</td>
+<td>none</td>
+<td>Text to search, instead of or as well as <code>paths</code>.</td>
+</tr>
+<tr>
+<td><code>top_k</code></td>
+<td>integer, 1 to 20</td>
+<td>5</td>
+<td>Number of passages.</td>
+</tr>
+<tr>
+<td><code>content</code></td>
+<td><code>all</code>, <code>code</code>, <code>docs</code>,
+<code>config</code></td>
+<td><code>all</code></td>
+<td>File types searched inside folders.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Give at least one of <code>paths</code> or <code>text</code>. The
+result is one block per passage: <code>path:start-end</code>, a score,
+then the numbered lines, best first.</p>
+<p>After 45 seconds the search continues in the background. Repeat the
+call with the same arguments to check progress or collect the result.
+The server keeps an unclaimed result or error for two minutes after
+completion. It accepts up to 16 pending searches, including unclaimed
+results. After 10 idle minutes it releases models and indexes at the
+next minute check.</p>
+<h2 id="command-line">Command line</h2>
+<pre><code>t3-semantic-search [options] &quot;question&quot; [folder or file ...]</code></pre>
+<div class="scroll"><table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Option</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-</code> (as a path)</td>
+<td>Search standard input. Empty input alone returns an error. With
+other paths, only those paths are searched.</td>
+</tr>
+<tr>
+<td><code>-k</code>, <code>--top-k N</code></td>
+<td>Number of passages (default 5, at least 1).</td>
+</tr>
+<tr>
+<td><code>-w</code>, <code>--wording PHRASE</code></td>
+<td>A likely phrase. Repeat for more.</td>
+</tr>
+<tr>
+<td><code>--content all\|code\|docs\|config</code></td>
+<td>File types searched inside folders.</td>
+</tr>
+<tr>
+<td><code>--json</code></td>
+<td>Print <code>path</code>, <code>start_line</code>,
+<code>end_line</code>, <code>score</code> and <code>content</code> as
+JSON.</td>
+</tr>
+<tr>
+<td><code>--mcp</code></td>
+<td>Run as an MCP server.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The exit code is 0 on success, 1 when the search cannot run (for
+example a missing path) and 2 for wrong arguments.</p>
+<h2 id="environment-variables">Environment variables</h2>
+<div class="scroll"><table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>T3_SEMANTIC_SEARCH_CACHE</code></td>
+<td><code>~/.cache/t3-semantic-search</code></td>
+<td>Where indexes are stored.</td>
+</tr>
+<tr>
+<td><code>T3_SEMANTIC_SEARCH_ONNX</code></td>
+<td>chosen from the processor</td>
+<td>Re-ranker file in the model repository. The int8 file on AVX-512
+VNNI processors, else <code>onnx/model.onnx</code>.</td>
+</tr>
+<tr>
+<td><code>T3_SEMANTIC_SEARCH_MAX_FILE_BYTES</code></td>
+<td><code>50000000</code></td>
+<td>Largest file searched.</td>
+</tr>
+<tr>
+<td><code>T3_SEMANTIC_SEARCH_EVALS</code></td>
+<td><code>&lt;cache&gt;/evals</code></td>
+<td>Where the eval files are kept.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="python">Python</h2>
+<p><code>uv tool install</code> keeps the package in its own
+environment. To import it, work in a clone
+(<code>uv run python your_script.py</code>) or add it to your project
+with
+<code>uv add git+https://github.com/ezrover/T3SemanticSearch</code>.</p>
+<pre class="python"><code>from t3_semantic_search.engine import Engine
+
+for hit in Engine().search(&quot;where is the retry limit&quot;, paths=[&quot;/path/to/project&quot;], top_k=3):
+    print(hit.path, hit.start_line, hit.end_line, hit.score)</code></pre>
+<p><code>Engine.search(query, paths=None, text=None, top_k=5, content="all", wordings=None)</code>
+returns <code>Hit</code> objects and raises <code>SearchError</code>
+with the reason when it cannot search. Pasted text has the path
+<code>text</code>.</p>
+<h2 id="source-files">Source files</h2>
+<div class="scroll"><table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>File</th>
+<th>Contents</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>src/t3_semantic_search/engine.py</code></td>
+<td>Indexing, candidate selection, ranking and settings.</td>
+</tr>
+<tr>
+<td><code>src/t3_semantic_search/chunks.py</code></td>
+<td>Cutting files into passages.</td>
+</tr>
+<tr>
+<td><code>src/t3_semantic_search/files.py</code></td>
+<td>Which files are searched and how they are grouped.</td>
+</tr>
+<tr>
+<td><code>src/t3_semantic_search/rerank.py</code></td>
+<td>The cross-encoder re-ranker.</td>
+</tr>
+<tr>
+<td><code>src/t3_semantic_search/server.py</code></td>
+<td>The MCP server.</td>
+</tr>
+<tr>
+<td><code>src/t3_semantic_search/cli.py</code></td>
+<td>The command line.</td>
+</tr>
+</tbody>
+</table></div>
+</article>
+    <div class="pager"><a href="usage.html"><small>Previous</small>Using it</a><a class="next" href="how-it-works.html"><small>Next</small>How it works</a></div>
+    <footer>Copyright © 2026 <a href="https://HMI2.com">HMI2.com</a> · MIT licensed · <a href="reference.md">This page as Markdown</a> · <a href="llms.txt">llms.txt</a></footer>
+  </main>
+  <aside><h2>On this page</h2><a href="#mcp-tool-semantic_search">MCP tool:
+semantic_search</a><a href="#command-line">Command line</a><a href="#environment-variables">Environment variables</a><a href="#python">Python</a><a href="#source-files">Source files</a></aside>
+</div>
+<script src="search.js"></script>
+<script src="site.js"></script>
+</body>
+</html>

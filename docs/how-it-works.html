@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How it works | T3SemanticSearch</title>
+<meta name="description" content="Chunking, retrieval and re-ranking.">
+<meta property="og:title" content="How it works | T3SemanticSearch">
+<meta property="og:description" content="Chunking, retrieval and re-ranking.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%234f46e5'/><path d='M7 24V13l6 4v-4l6 4V8h6v16z' fill='white'/></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header>
+  <button id="menu" aria-label="Menu" aria-expanded="false">&#9776;</button>
+  <a class="brand" href="index.html">T3SemanticSearch</a>
+  <div class="search"><input id="q" type="search" placeholder="Search docs" aria-label="Search docs"><div id="results"></div></div>
+  <a href="https://github.com/ezrover/T3SemanticSearch">GitHub</a>
+</header>
+<div class="layout">
+  <nav id="nav"><h2>Start here</h2><a href="index.html">Overview</a><a href="install.html">Install</a><h2>Using it</h2><a href="usage.html">Using it</a><h2>Reference</h2><a href="reference.html">Technical reference</a><a href="how-it-works.html" aria-current="page">How it works</a><a href="models.html">Models and hardware</a><a href="accuracy.html">Accuracy</a><a href="benchmarks.html">Run the benchmarks</a><a href="design.html">Design notes</a><a href="development.html">Development</a><h2>Help</h2><a href="troubleshooting.html">Troubleshooting</a></nav>
+  <main id="content">
+    <article><h1 id="how-it-works">How it works</h1>
+<h2 id="1-cut-files-into-passages">1. Cut files into passages</h2>
+<p>Files are cut into passages of about 750 characters along code and
+paragraph boundaries, and no passage is longer than 1,500 characters.
+Text that the parser leaves outside every node is kept.</p>
+<h2 id="2-pick-candidates">2. Pick candidates</h2>
+<p>A keyword index and an embedding index each take up to 100 passages
+for the question, and again for the wordings. The two rankings are
+merged by reciprocal rank. In folders, documentation, source and
+secondary files (tests, examples, vendored and generated code) are
+ranked separately, with secondary files given a third of the depth. Each
+folder, individual file or pasted text contributes up to 150
+candidates.</p>
+<h2 id="3-re-rank">3. Re-rank</h2>
+<p><a
+href="https://huggingface.co/cross-encoder/ettin-reranker-32m-v1">ettin-reranker-32m</a>,
+pinned to one revision and run on the CPU with ONNX Runtime, reads the
+question next to each candidate. The best 15 (or <code>top_k</code>, if
+larger) are scored again with 300 characters on either side, and the two
+scores are averaged.</p>
+<h2 id="4-return-passages">4. Return passages</h2>
+<p>The engine joins adjacent passages in source order up to 2,500
+characters. If that leaves fewer than <code>top_k</code> results, it
+scores more candidates until it fills the request or runs out.</p>
+<h2 id="indexes">Indexes</h2>
+<p>The engine saves folder indexes on disk. Each search reads eligible
+files to compare their contents with the saved fingerprints. Only
+changed files need new embeddings. Indexes contain the text of your
+files. The first two stages build on <a
+href="https://github.com/MinishLab/semble">semble</a> (MIT), pinned to
+0.9.1. The re-ranker is Apache-2.0.</p>
+</article>
+    <div class="pager"><a href="reference.html"><small>Previous</small>Technical reference</a><a class="next" href="models.html"><small>Next</small>Models and hardware</a></div>
+    <footer>Copyright © 2026 <a href="https://HMI2.com">HMI2.com</a> · MIT licensed · <a href="how-it-works.md">This page as Markdown</a> · <a href="llms.txt">llms.txt</a></footer>
+  </main>
+  <aside><h2>On this page</h2><a href="#1-cut-files-into-passages">1. Cut files into passages</a><a href="#2-pick-candidates">2. Pick candidates</a><a href="#3-re-rank">3. Re-rank</a><a href="#4-return-passages">4. Return passages</a><a href="#indexes">Indexes</a></aside>
+</div>
+<script src="search.js"></script>
+<script src="site.js"></script>
+</body>
+</html>

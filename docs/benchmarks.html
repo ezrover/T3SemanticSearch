@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Run the benchmarks | T3SemanticSearch</title>
+<meta name="description" content="Repeat the model tests and analyse the results.">
+<meta property="og:title" content="Run the benchmarks | T3SemanticSearch">
+<meta property="og:description" content="Repeat the model tests and analyse the results.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%234f46e5'/><path d='M7 24V13l6 4v-4l6 4V8h6v16z' fill='white'/></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header>
+  <button id="menu" aria-label="Menu" aria-expanded="false">&#9776;</button>
+  <a class="brand" href="index.html">T3SemanticSearch</a>
+  <div class="search"><input id="q" type="search" placeholder="Search docs" aria-label="Search docs"><div id="results"></div></div>
+  <a href="https://github.com/ezrover/T3SemanticSearch">GitHub</a>
+</header>
+<div class="layout">
+  <nav id="nav"><h2>Start here</h2><a href="index.html">Overview</a><a href="install.html">Install</a><h2>Using it</h2><a href="usage.html">Using it</a><h2>Reference</h2><a href="reference.html">Technical reference</a><a href="how-it-works.html">How it works</a><a href="models.html">Models and hardware</a><a href="accuracy.html">Accuracy</a><a href="benchmarks.html" aria-current="page">Run the benchmarks</a><a href="design.html">Design notes</a><a href="development.html">Development</a><h2>Help</h2><a href="troubleshooting.html">Troubleshooting</a></nav>
+  <main id="content">
+    <article><h1 id="run-the-benchmarks-on-your-computer">Run the benchmarks on your
+computer</h1>
+<p>This kit answers one question: on your hardware, does a larger or
+quantized re-ranker, or a GPU, find more answers or answer sooner? It
+changes nothing in the search code.</p>
+<h2 id="what-you-need">What you need</h2>
+<ul>
+<li><a
+href="https://docs.astral.sh/uv/getting-started/installation/">uv</a>
+and <code>git</code></li>
+<li>About 1.5 GB of disk and 3 GB of free memory</li>
+<li>Time: on a fast laptop CPU, one run of the 32M model takes about 10
+minutes and one run of the 150M model about an hour</li>
+</ul>
+<h2 id="run-it">Run it</h2>
+<pre class="sh"><code>git clone https://github.com/ezrover/T3SemanticSearch &amp;&amp; cd T3SemanticSearch
+uv sync
+uv run python evals/fetch.py        # test files, 245 MB unpacked
+uv run python evals/local/bench.py --label my-pc
+uv run python evals/local/bench.py --label my-pc --int8
+# without --int8 the full-precision file is measured, whatever your processor
+uv run python evals/local/bench.py --label my-pc --model 150m</code></pre>
+<p>Each run scores the 100 tuning questions (<code>tune1</code>,
+<code>tune2</code>). Name <code>--label</code> after the hardware, for
+example <code>m3-max-64gb</code>, and never after yourself or your
+computer.</p>
+<p>If <code>fetch.py</code> stops with
+<code>CERTIFICATE_VERIFY_FAILED</code> on Windows, let Python use the
+Windows certificate store:</p>
+<pre class="powershell"><code>uv run --with truststore python -c &quot;import truststore,runpy;truststore.inject_into_ssl();runpy.run_path(&#39;evals/fetch.py&#39;,run_name=&#39;__main__&#39;)&quot;</code></pre>
+<h2 id="try-a-gpu">Try a GPU</h2>
+<p>A GPU needs a different ONNX Runtime package, so give it its own
+environment. Run the script with that environment's Python directly:
+<code>uv run</code> would put the CPU package back.</p>
+<p>Windows with any GPU (DirectML):</p>
+<pre class="powershell"><code>$env:UV_PROJECT_ENVIRONMENT = &quot;.venv-gpu&quot;; uv sync; Remove-Item Env:UV_PROJECT_ENVIRONMENT
+uv pip uninstall --python .venv-gpu onnxruntime
+uv pip install --python .venv-gpu onnxruntime-directml
+.venv-gpu\Scripts\python evals/local/bench.py --label my-pc --provider dml
+.venv-gpu\Scripts\python evals/local/bench.py --label my-pc --provider dml --model 150m</code></pre>
+<p>NVIDIA on Linux or Windows: the same steps with
+<code>onnxruntime-gpu</code> and <code>--provider cuda</code> (on Linux
+the Python is <code>.venv-gpu/bin/python</code>). Apple silicon needs no
+second environment:
+<code>uv run python evals/local/bench.py --provider coreml</code>.</p>
+<p>We tested <code>dml</code> only. Check the <code>providers</code>
+line in the result file: if your provider is missing, the run used the
+CPU.</p>
+<h2 id="analyse-your-results">Analyse your results</h2>
+<pre class="sh"><code>uv run python evals/local/compare.py</code></pre>
+<p>prints every saved run, ours included.</p>
+<ul>
+<li><strong>Top 1</strong> is the best measure here. Top 5 is already 97
+or more out of 100 for every setup, so it cannot separate them.</li>
+<li><strong>Median search s</strong> is what an agent waits.
+<strong>Re-rank total s</strong> isolates the model.</li>
+<li>Compare times only between runs on your own computer, and close
+other heavy programs first.</li>
+</ul>
+<p>Each filename includes a short hash of the ONNX file path. Repeated
+runs get a numeric suffix to preserve earlier results. To compare two
+runs, substitute the paths printed after <code>Saved</code>.</p>
+<pre class="sh"><code>uv run python evals/local/compare.py first-run.json second-run.json</code></pre>
+<p>The p-value is from an exact McNemar test. With 50 questions, a gap
+of two or three is usually noise.</p>
+<h2 id="check-the-winner-once-on-the-holdout">Check the winner once on
+the holdout</h2>
+<p>Pick a setup on <code>tune1</code> and <code>tune2</code> only. Then
+run it, and the default, once on the 50 questions you have not looked
+at:</p>
+<pre class="sh"><code>uv run python evals/local/bench.py --label my-pc --sets holdout
+uv run python evals/local/bench.py --label my-pc --sets holdout --model 150m</code></pre>
+<p>If you go back and change the setup after seeing these, the holdout
+no longer tells you anything.</p>
+<h2 id="our-results">Our results</h2>
+<p>One computer: Ryzen 9 7940HS, Radeon 780M, 64 GB, Windows 11, ONNX
+Runtime 1.32.0 (CPU) and 1.24.4 (DirectML). The raw files are in <a
+href="https://github.com/ezrover/T3SemanticSearch/tree/main/evals/local/results">results</a>.
+On the 50 holdout questions:</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Setup</th>
+<th>Top 1</th>
+<th>Top 5</th>
+<th>Median search</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>32M, CPU full precision</td>
+<td>41</td>
+<td>49</td>
+<td>6.0 s</td>
+</tr>
+<tr>
+<td>32M, CPU int8 (now the default here)</td>
+<td>41</td>
+<td>49</td>
+<td>4.1 s</td>
+</tr>
+<tr>
+<td>150M, DirectML</td>
+<td>45</td>
+<td>50</td>
+<td>17.4 s</td>
+</tr>
+</tbody>
+</table></div>
+<p>The int8 file was about a third faster with the same top 1 and top 5.
+The 150M model was more accurate and about three times slower; on the
+CPU alone it took 38 s a search. The NPU in this chip (XDNA1) was not
+tried.</p>
+<h2 id="share-your-results">Share your results</h2>
+<p>Open a pull request that adds your
+<code>evals/local/results/&lt;label&gt;/</code> folder. The files hold
+your CPU, GPU, RAM size, operating system, question ids and scores, and
+no user or computer name. Read them before you send them. Turn on the
+privacy check first:</p>
+<pre class="sh"><code>node scripts/privacy/privacy-gate.mjs --install-hooks</code></pre>
+</article>
+    <div class="pager"><a href="accuracy.html"><small>Previous</small>Accuracy</a><a class="next" href="design.html"><small>Next</small>Design notes</a></div>
+    <footer>Copyright © 2026 <a href="https://HMI2.com">HMI2.com</a> · MIT licensed · <a href="benchmarks.md">This page as Markdown</a> · <a href="llms.txt">llms.txt</a></footer>
+  </main>
+  <aside><h2>On this page</h2><a href="#what-you-need">What you need</a><a href="#run-it">Run it</a><a href="#try-a-gpu">Try a GPU</a><a href="#analyse-your-results">Analyse your results</a><a href="#check-the-winner-once-on-the-holdout">Check the winner once on
+the holdout</a><a href="#our-results">Our results</a><a href="#share-your-results">Share your results</a></aside>
+</div>
+<script src="search.js"></script>
+<script src="site.js"></script>
+</body>
+</html>

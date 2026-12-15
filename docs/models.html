@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Models and hardware | T3SemanticSearch</title>
+<meta name="description" content="Models tried, why the defaults, and what to try on a stronger machine.">
+<meta property="og:title" content="Models and hardware | T3SemanticSearch">
+<meta property="og:description" content="Models tried, why the defaults, and what to try on a stronger machine.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%234f46e5'/><path d='M7 24V13l6 4v-4l6 4V8h6v16z' fill='white'/></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header>
+  <button id="menu" aria-label="Menu" aria-expanded="false">&#9776;</button>
+  <a class="brand" href="index.html">T3SemanticSearch</a>
+  <div class="search"><input id="q" type="search" placeholder="Search docs" aria-label="Search docs"><div id="results"></div></div>
+  <a href="https://github.com/ezrover/T3SemanticSearch">GitHub</a>
+</header>
+<div class="layout">
+  <nav id="nav"><h2>Start here</h2><a href="index.html">Overview</a><a href="install.html">Install</a><h2>Using it</h2><a href="usage.html">Using it</a><h2>Reference</h2><a href="reference.html">Technical reference</a><a href="how-it-works.html">How it works</a><a href="models.html" aria-current="page">Models and hardware</a><a href="accuracy.html">Accuracy</a><a href="benchmarks.html">Run the benchmarks</a><a href="design.html">Design notes</a><a href="development.html">Development</a><h2>Help</h2><a href="troubleshooting.html">Troubleshooting</a></nav>
+  <main id="content">
+    <article><h1 id="models-and-hardware">Models and hardware</h1>
+<h2 id="the-short-answer">The short answer</h2>
+<p>Search uses two small models on your computer: semble's embedding
+index to find candidates, (<a
+href="https://huggingface.co/minishlab/blink-code-16M-int8">blink-code-16M</a>
+and <a href="https://huggingface.co/minishlab/shimmer">shimmer</a>, MIT)
+and <strong>ettin-reranker-32m</strong> (Apache-2.0) to put them in
+order. They run on the CPU, need no GPU and no API key. On processors
+with AVX-512 VNNI, the re-ranker uses its int8 file; set
+<code>T3_SEMANTIC_SEARCH_ONNX=onnx/model.onnx</code> to turn that
+off.</p>
+<h2 id="the-machine-we-had">The machine we had</h2>
+<p>A 2019 MacBook Pro with an Intel Core i9-9980HK (x86_64, 8 cores),
+busy with other work during every measurement. The GPU was not used. On
+Intel Macs, ONNX Runtime has to stay below version 1.24, and the install
+handles that.</p>
+<h2 id="re-rankers-we-compared">Re-rankers we compared</h2>
+<p>50 tuning questions on the same candidates (up to 60 each). The
+numbers are questions answered within the first 1, 3 and 5 results.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Setup</th>
+<th>Top 1</th>
+<th>Top 3</th>
+<th>Top 5</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Semble's own ranking, no re-ranker</td>
+<td>19</td>
+<td>29</td>
+<td>34</td>
+</tr>
+<tr>
+<td>ms-marco-MiniLM-L6 (23 MB)</td>
+<td>27</td>
+<td>37</td>
+<td>41</td>
+</tr>
+<tr>
+<td>hs-rerank-1 (160 MB)</td>
+<td>36</td>
+<td>42</td>
+<td>45</td>
+</tr>
+<tr>
+<td><strong>ettin-reranker-32m (128 MB)</strong></td>
+<td><strong>36</strong></td>
+<td><strong>44</strong></td>
+<td><strong>46</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>With more candidates, ettin 32M put 48 in the top 5 and the 150M
+version 49, at 3.9 and 26 seconds a question. One more answer was not
+worth almost seven times the wait, so the 32M model is the default.</p>
+<p><strong>Not tested:</strong> embedding every passage with a
+transformer such as EmbeddingGemma 2 or Qwen3-Embedding. On this machine
+the 180,000 passages of the largest test folder would have taken hours
+to index.</p>
+<p>These comparison figures come from our tuning runs. Their raw results
+were not saved; the scripts in <a href="development.html">bench</a>
+rerun them.</p>
+<h2 id="on-a-stronger-machine">On a stronger machine</h2>
+<p>Measured on a Ryzen 9 7940HS with a Radeon 780M and 64 GB, on the 50
+holdout questions:</p>
+<div class="scroll"><table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Setup</th>
+<th>Top 1</th>
+<th>Top 5</th>
+<th>Median search</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ettin 32M, CPU full precision</td>
+<td>41</td>
+<td>49</td>
+<td>6.0 s</td>
+</tr>
+<tr>
+<td><strong>ettin 32M, CPU int8</strong> (default on this
+processor)</td>
+<td>41</td>
+<td>49</td>
+<td>4.1 s</td>
+</tr>
+<tr>
+<td>ettin 150M, GPU (DirectML)</td>
+<td>45</td>
+<td>50</td>
+<td>17.4 s</td>
+</tr>
+</tbody>
+</table></div>
+<p>The int8 file is the cheap speed-up, though it put 46 answers in the
+top 3 against 48. The 150M model finds the answer first more often and
+is about three times slower.</p>
+<p><a href="benchmarks.html">Run the same benchmarks on your
+computer</a>. No code changes are needed. To adopt a result, change the
+code as below.</p>
+<p>On this machine ONNX Runtime with DirectML used the GPU, and
+re-ranking with the 32M model was about 30% faster than on the CPU at
+full precision. The NPU (XDNA1) was not used.</p>
+<p>A transformer embedding for the first stage is still untested.</p>
+<h3 id="try-the-larger-re-ranker">Try the larger re-ranker</h3>
+<p>In <code>src/t3_semantic_search/rerank.py</code>, set
+<code>MODEL</code> to <code>cross-encoder/ettin-reranker-150m-v1</code>
+and <code>REVISION</code> to the commit shown on its <a
+href="https://huggingface.co/cross-encoder/ettin-reranker-150m-v1/tree/main">Hugging
+Face page</a>. Then install your copy and compare:</p>
+<pre class="sh"><code>git clone https://github.com/ezrover/T3SemanticSearch &amp;&amp; cd T3SemanticSearch
+uv sync
+python3 evals/fetch.py                          # test files, 245 MB unpacked
+# edit rerank.py, then:
+uv run python evals/run.py tune1 tune2 --min 0
+uv tool install --force .</code></pre>
+<p>The larger model ships its files under the same names, including the
+int8 ones.</p>
+<h3 id="try-a-gpu">Try a GPU</h3>
+<p>In the same file, change
+<code>providers=["CPUExecutionProvider"]</code>, for example to
+<code>["CUDAExecutionProvider", "CPUExecutionProvider"]</code> with the
+<code>onnxruntime-gpu</code> package in place of
+<code>onnxruntime</code> on NVIDIA (change it in
+<code>pyproject.toml</code>, then reinstall), or
+<code>CoreMLExecutionProvider</code> first on a Mac.</p>
+<p>Compare changes on the tuning sets (<code>tune1</code>,
+<code>tune2</code>) and keep <code>holdout</code> for a final check.</p>
+</article>
+    <div class="pager"><a href="how-it-works.html"><small>Previous</small>How it works</a><a class="next" href="accuracy.html"><small>Next</small>Accuracy</a></div>
+    <footer>Copyright © 2026 <a href="https://HMI2.com">HMI2.com</a> · MIT licensed · <a href="models.md">This page as Markdown</a> · <a href="llms.txt">llms.txt</a></footer>
+  </main>
+  <aside><h2>On this page</h2><a href="#the-short-answer">The short answer</a><a href="#the-machine-we-had">The machine we had</a><a href="#re-rankers-we-compared">Re-rankers we compared</a><a href="#on-a-stronger-machine">On a stronger machine</a></aside>
+</div>
+<script src="search.js"></script>
+<script src="site.js"></script>
+</body>
+</html>

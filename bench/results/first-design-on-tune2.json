@@ -1,0 +1,652 @@
+[
+ {
+  "set": "holdout",
+  "id": "t3code-01",
+  "rank": 6,
+  "query": "How many files can an invited viewer attach to one message, and what is the cap on uploads waiting for approval?",
+  "top": [
+   "t3code/packages/contracts/src/guestShare.ts:22-31",
+   "t3code/apps/server/src/guest/guestAttachments.ts:107-117",
+   "t3code/docs/user/composer.md:19-26",
+   "t3code/apps/web/src/components/guest/guestStream.logic.ts:220-238",
+   "t3code/apps/server/src/guest/GuestShareService.ts:85-98"
+  ]
+ },
+ {
+  "set": "holdout",
+  "id": "t3code-02",
+  "rank": null,
+  "query": "How big does the app assume a model's memory is when the vendor does not say, and how are pictures counted?",
+  "top": [
+   "t3code/apps/server/src/resourceTelemetry/HostResources.test.ts:588-592",
+   "t3code/apps/web/src/components/files/office/slide-text.ts:199-219",
+   "t3code/apps/mobile/modules/t3-terminal/Vendor/libghostty-vt/ghostty-vt.xcframework/ios-arm64-simulator/Headers/ghostty/vt/terminal.h:489-511",
+   "t3code/apps/mobile/modules/t3-terminal/Vendor/libghostty-vt/ghostty-vt.xcframework/ios-arm64/Headers/ghostty/vt/terminal.h:489-511",
+   "t3code/apps/web/src/components/files/office/presentation.worker.ts:32-44"
+  ]
+ },
+ {
+  "set": "holdout",
+  "id": "t3code-03",
+  "rank": 1,
+  "query": "Which takes priority when a request carries both an entity tag check and a last-modified date check for caching?",
+  "top": [
+   "t3code/apps/server/src/httpConditional.ts:14-30",
+   "t3code/apps/server/src/http.test.ts:806-823",
+   "t3code/apps/server/src/http.test.ts:825-840",
+   "t3code/apps/server/src/http.test.ts:493-509",
+   "t3code/packages/issue-tracker-linear/schema/linear.graphql:39174-39196"
+  ]
+ },
+ {
+  "set": "holdout",
+  "id": "t3code-04",
+  "rank": 1,
+  "query": "Why am I asked every time an agent pushes while local git hooks would run, and is there an always allow option?",
+  "top": [
+   "t3code/docs/user/permission-modes.md:16-23",
+   "t3code/docs/internals/04_environment-auth.md:77-91",
+   "t3code/packages/client-runtime/src/state/threadRequests.ts:299-314",
+   "t3code/apps/server/src/mcp/toolkits/pullRequests/handlers.test.ts:1354-1355",
+   "t3code/docs/internals/04_environment-auth.md:92-98"
+  ]
+ },
+ {
+  "set": "holdout",
+  "id": "t3code-05",
+  "rank": 8,
+  "query": "How do we strip embedded passwords and tokens from a repository remote address before showing or storing it?",
+  "top": [
+   "t3code/packages/shared/src/git.ts:129-157",
+   "t3code/packages/shared/src/git.ts:159-171",
+   "t3code/apps/server/src/sourceControl/SourceControlRepositoryService.ts:127-146",
+   "t3code/apps/server/src/project/RepositoryIdentityResolver.test.ts:92-102",
+   "t3code/packages/shared/src/git.ts:217-228"
+  ]
+ },
+ {
+  "set": "holdout",
+  "id": "t3code-06",
+  "rank": null,
+  "query": "Is usage data collection automatically switched off when running in continuous integration, and how do I force it back on?",
+  "top": [
+   "t3code/apps/marketing/src/pages/privacy-policy.astro:84-91",
+   "t3code/apps/server/src/telemetry/ProviderUsageAnalytics.ts:365-381",
+   "t3code/docs/user/faq.md:64-73",
+   "t3code/docs/user/providers-claude.md:34-38",
+   "t3code/packages/contracts/src/managedPolicy.ts:73-84"
+  ]
+ },
+ {
+  "set": "holdout",
+  "id": "t3code-07",
+  "rank": 1,
+  "query": "When is it acceptable to send an upstream server credential over plain http instead of https?",
+  "top": [
+   "t3code/apps/server/src/mcp/mcpUpstreamDestination.ts:1-13",
+   "t3code/docs/internals/05_remote.md:15-21",
+   "t3code/packages/client-runtime/src/connection/routes.ts:407-421",
+   "t3code/packages/client-runtime/src/connection/routes.ts:423-446",
+   "t3code/apps/server/src/environment/DirectEndpoints.test.ts:164-186"
+  ]
+ },
+ {
+  "set": "holdout",
+  "id": "t3code-08",
+  "rank": 2,
+  "query": "Why are large pasted screenshots scaled down to a maximum side length before being sent to the model?",
+  "top": [
+   "t3code/apps/web/src/components/files/office/presentation.worker.ts:402-423",
+   "t3code/packages/client-runtime/src/imageAttachmentSize.ts:1-15",
+   "t3code/docs/user/composer.md:1-9",
+   "t3code/apps/web/src/lib/imageCompression.test.ts:310-310",
+   "t3code/apps/mobile/src/features/terminal/terminalPaste.test.ts:44-63"
+  ]
+ },
+ {
+  "set": "holdout",
+  "id": "t3code-09",
+  "rank": 1,
+  "query": "What do I need so the app keeps running unattended on Linux, Mac and Windows hosts after I log out?",
+  "top": [
+   "t3code/docs/user/background-service.md:39-46",
+   "t3code/docs/user/remote-access.md:69-73",
+   "t3code/docs/user/background-service.md:1-7",
+   "t3code/docs/user/remote-access.md:9-10",
+   "t3code/docs/user/remote-access.md:1-7"
+  ]
+ },
+ {
+  "set": "holdout",
+  "id": "t3code-10",
+  "rank": null,
+  "query": "How do we stop a loading label from flashing on screen for a split second and then disappearing?",
+  "top": [
+   "t3code/apps/mobile/src/features/usage/UsageRouteScreen.tsx:444-460",
+   "t3code/apps/web/src/components/media/MediaVideoPlayer.browser.test.tsx:56-73",
+   "t3code/apps/mobile/src/native/MermaidCodeBlock.tsx:32-50",
+   "t3code/apps/mobile/src/features/pull-requests/usePullRequestDiff.test.tsx:225-240",
+   "t3code/apps/web/src/components/settings/ProviderSetupSection.browser.test.tsx:143-155"
+  ]
+ },
+ {
+  "set": "holdout",
+  "id": "t3code-11",
+  "rank": null,
+  "query": "How should a label that says 1 thread versus 3 threads be written so translations get proper plural handling?",
+  "top": [
+   "t3code/packages/client-runtime/src/t3ToolSummary.ts:1853-1874",
+   "t3code/packages/client-runtime/src/t3ToolSummary.ts:1759-1829",
+   "t3code/packages/shared/src/threadLinks.test.ts:241-255",
+   "t3code/packages/client-runtime/src/t3ToolSummary.ts:1738-1759",
+   "t3code/apps/mobile/src/features/threads/thread-list-v2-items.tsx:440-466"
+  ]
+ },
+ {
+  "set": "holdout",
+  "id": "t3code-12",
+  "rank": 3,
+  "query": "How far down inside a project folder does the app search for nested source control repositories on its own?",
+  "top": [
+   "t3code/apps/mobile/src/features/threads/useHandoffProject.test.tsx:30-30",
+   "t3code/apps/mobile/src/features/review/reviewModel.test.ts:46-47",
+   "t3code/docs/user/multi-repo-projects.md:11-13",
+   "t3code/apps/server/src/cli/project.ts:460-474",
+   "t3code/apps/server/src/workspace/WorkspaceFolders.ts:373-388"
+  ]
+ },
+ {
+  "set": "holdout",
+  "id": "caddy-01",
+  "rank": 1,
+  "query": "How does a flaky backend get remembered as failing for only a limited period and then forgiven again?",
+  "top": [
+   "caddy/modules/caddyhttp/reverseproxy/healthchecks.go:233-250",
+   "caddy/modules/caddyhttp/reverseproxy/healthchecks.go:111-132",
+   "caddy/caddyconfig/httpcaddyfile/builtins.go:157-171",
+   "caddy/modules/caddyhttp/reverseproxy/reverseproxy.go:935-948",
+   "caddy/modules/caddyhttp/reverseproxy/healthchecks.go:252-270"
+  ]
+ },
+ {
+  "set": "holdout",
+  "id": "caddy-02",
+  "rank": 5,
+  "query": "How is a returning visitor kept on the same backend using a signed browser cookie, and what if that backend is gone?",
+  "top": [
+   "caddy/modules/caddytls/tls.go:638-657",
+   "caddy/modules/caddyhttp/server_test.go:1052-1060",
+   "caddy/modules/logging/filters.go:724-751",
+   "caddy/modules/caddyhttp/server.go:196-209",
+   "caddy/modules/caddyhttp/reverseproxy/selectionpolicies.go:670-720"
+  ]
+ },
+ {
+  "set": "holdout",
+  "id": "caddy-03",
+  "rank": 1,
+  "query": "What status code and target does the automatic upgrade from plain http to secure use, and when is a port number appended?",
+  "top": [
+   "caddy/modules/caddyhttp/autohttps.go:545-575",
+   "caddy/modules/caddyhttp/reverseproxy/hopheaders_test.go:30-51",
+   "caddy/modules/caddyhttp/staticresp.go:47-74",
+   "caddy/caddytest/integration/autohttps_test.go:26-40",
+   "caddy/caddytest/integration/autohttps_test.go:42-56"
+  ]
+ },
+ {
+  "set": "holdout",
+  "id": "caddy-04",
+  "rank": 4,
+  "query": "What happens to the stored running configuration if applying a newly submitted one fails partway?",
+  "top": [
+   "caddy/caddy.go:405-443",
+   "caddy/caddy.go:470-530",
+   "caddy/modules/caddyhttp/reverseproxy/buffering_test.go:133-142",
+   "caddy/caddy.go:248-269",
+   "caddy/modules/caddytls/ech.go:562-570"
+  ]
+ },
+ {
+  "set": "holdout",
+  "id": "caddy-05",
+  "rank": 2,
+  "query": "What is the smallest response size that gets compressed, and where is that threshold enforced while writing?",
+  "top": [
+   "caddy/modules/caddyhttp/encode/encode.go:456-481",
+   "caddy/modules/caddyhttp/encode/encode.go:381-397",
+   "caddy/modules/caddyhttp/encode/encode.go:685-707",
+   "caddy/modules/caddyhttp/fileserver/matcher_test.go:849-892",
+   "caddy/modules/caddyhttp/encode/encode.go:275-289"
+  ]
+ },
+ {
+  "set": "holdout",
+  "id": "caddy-06",
+  "rank": 1,
+  "query": "How does the file server pick a precompressed sidecar file and what header does it add for caches?",
+  "top": [
+   "caddy/modules/caddyhttp/fileserver/staticfiles.go:466-492",
+   "caddy/modules/caddyhttp/fileserver/staticfiles.go:159-188",
+   "caddy/modules/caddyhttp/fileserver/staticfiles.go:232-245",
+   "caddy/modules/caddyhttp/fileserver/staticfiles.go:510-532",
+   "caddy/modules/caddyhttp/fileserver/staticfiles_hide_test.go:33-75"
+  ]
+ },
+ {
+  "set": "holdout",
+  "id": "caddy-07",
+  "rank": 1,
+  "query": "How can a time span in the config be given as a number of days when Go's own parser has no such unit?",
+  "top": [
+   "caddy/caddy.go:864-916",
+   "caddy/modules/caddyhttp/templates/templates.go:332-348",
+   "caddy/modules/caddypki/maintain_test.go:24-39",
+   "caddy/modules/caddytls/zerosslissuer.go:151-171",
+   "caddy/modules/logging/filewriter.go:143-150"
+  ]
+ },
+ {
+  "set": "holdout",
+  "id": "caddy-08",
+  "rank": 1,
+  "query": "How does the server decide whether the connecting peer is a proxy it trusts and then pull out the original visitor address?",
+  "top": [
+   "caddy/modules/caddyhttp/server.go:1847-1869",
+   "caddy/modules/caddyhttp/server.go:1895-1916",
+   "caddy/modules/caddyhttp/server_test.go:467-487",
+   "caddy/modules/caddyhttp/reverseproxy/httptransport.go:307-324",
+   "caddy/modules/caddyhttp/server_test.go:1426-1446"
+  ]
+ },
+ {
+  "set": "holdout",
+  "id": "git-01",
+  "rank": 1,
+  "query": "Why do I keep re-resolving the same conflicts when I repeatedly fold a long-running branch into main by flattening its commits?",
+  "top": [
+   "git-docs/Documentation/gitfaq.adoc:378-400",
+   "git-docs/Documentation/gitfaq.adoc:367-377",
+   "git-docs/Documentation/howto/revert-a-faulty-merge.adoc:204-225",
+   "git-docs/Documentation/howto/revert-branch-rebase.adoc:48-59",
+   "git-docs/Documentation/git-replay.adoc:182-222"
+  ]
+ },
+ {
+  "set": "holdout",
+  "id": "git-02",
+  "rank": 2,
+  "query": "Will raising http.postBuffer fix my failing pushes over HTTPS, and what does it cost in memory?",
+  "top": [
+   "git-docs/Documentation/config/http.adoc:275-309",
+   "git-docs/Documentation/gitfaq.adoc:6-53",
+   "git-docs/Documentation/config/http.adoc:191-245",
+   "git-docs/Documentation/RelNotes/1.7.2.2.adoc:1-22",
+   "git-docs/Documentation/user-manual.adoc:2047-2059"
+  ]
+ },
+ {
+  "set": "holdout",
+  "id": "git-03",
+  "rank": 1,
+  "query": "I changed a line on two branches and undid it on one of them, so why does merging still bring the change back?",
+  "top": [
+   "git-docs/Documentation/gitfaq.adoc:378-412",
+   "git-docs/Documentation/merge-strategies.adoc:140-151",
+   "git-docs/Documentation/howto/revert-a-faulty-merge.adoc:56-70",
+   "git-docs/Documentation/howto/revert-a-faulty-merge.adoc:93-111",
+   "git-docs/Documentation/glossary-content.adoc:271-284"
+  ]
+ },
+ {
+  "set": "holdout",
+  "id": "git-04",
+  "rank": null,
+  "query": "What should I do if a big design debate on the mailing list stalls and nobody can tell whether people agree?",
+  "top": [
+   "git-docs/Documentation/technical/platform-support.adoc:85-97",
+   "git-docs/Documentation/MyFirstContribution.adoc:1342-1365",
+   "git-docs/Documentation/howto/coordinate-embargoed-releases.adoc:23-67",
+   "git-docs/Documentation/technical/platform-support.adoc:138-149",
+   "git-docs/Documentation/BreakingChanges.adoc:43-57"
+  ]
+ },
+ {
+  "set": "holdout",
+  "id": "git-05",
+  "rank": null,
+  "query": "How can a server-side hook see the extra strings the pusher supplied on the command line?",
+  "top": [
+   "git-docs/Documentation/git-push.adoc:185-224",
+   "git-docs/Documentation/gitprotocol-pack.adoc:534-555",
+   "git-docs/Documentation/fetch-options.adoc:356-369",
+   "git-docs/Documentation/config/hook.adoc:1-18",
+   "git-docs/Documentation/gitprotocol-pack.adoc:158-175"
+  ]
+ },
+ {
+  "set": "holdout",
+  "id": "git-06",
+  "rank": null,
+  "query": "How can I make Git stamp each checked-out file with its content hash inside a keyword placeholder?",
+  "top": [
+   "git-docs/Documentation/user-manual.adoc:962-980",
+   "git-docs/Documentation/user-manual.adoc:3330-3345",
+   "git-docs/Documentation/git-stash.adoc:1-20",
+   "git-docs/Documentation/user-manual.adoc:4097-4119",
+   "git-docs/Documentation/git-for-each-ref.adoc:110-126"
+  ]
+ },
+ {
+  "set": "holdout",
+  "id": "git-07",
+  "rank": null,
+  "query": "Is it acceptable to send the Git project a patch that was written by a code-generating assistant?",
+  "top": [
+   "git-docs/Documentation/git-format-patch.adoc:534-574",
+   "git-docs/Documentation/MyFirstContribution.adoc:860-872",
+   "git-docs/Documentation/user-manual.adoc:1764-1791",
+   "git-docs/Documentation/MyFirstContribution.adoc:970-994",
+   "git-docs/Documentation/format-patch-caveats.adoc:1-16"
+  ]
+ },
+ {
+  "set": "holdout",
+  "id": "git-08",
+  "rank": null,
+  "query": "How should I cite an older commit from a stable branch inside my own commit message?",
+  "top": [
+   "git-docs/Documentation/git-cherry-pick.adoc:63-81",
+   "git-docs/Documentation/git-fast-import.adoc:609-623",
+   "git-docs/Documentation/git-commit.adoc:263-280",
+   "git-docs/Documentation/gitpacking.adoc:107-118",
+   "git-docs/Documentation/git-merge.adoc:230-279"
+  ]
+ },
+ {
+  "set": "holdout",
+  "id": "sqlite-01",
+  "rank": 1,
+  "query": "What causes the random byte generator to be seeded from the operating system instead of continuing from its own internal state?",
+  "top": [
+   "sqlite/sqlite3.c:3618-3638",
+   "sqlite/sqlite3.c:186818-186837",
+   "sqlite/sqlite3.c:34495-34512",
+   "sqlite/sqlite3.c:40573-40585",
+   "sqlite/sqlite3.c:63144-63157"
+  ]
+ },
+ {
+  "set": "holdout",
+  "id": "sqlite-02",
+  "rank": null,
+  "query": "After how many failed attempts does a reader of the log-based journaling mode conclude another process is ignoring the locking rules?",
+  "top": [
+   "sqlite/sqlite3.c:63334-63348",
+   "sqlite/sqlite3.c:69004-69016",
+   "sqlite/sqlite3.c:41062-41077",
+   "sqlite/sqlite3.c:50876-50891",
+   "sqlite/sqlite3.c:40896-40913"
+  ]
+ },
+ {
+  "set": "holdout",
+  "id": "sqlite-03",
+  "rank": 1,
+  "query": "How does the compact binary encoding of JSON record the length of an element's content when it is too big for the first byte?",
+  "top": [
+   "sqlite/sqlite3.c:207879-207927",
+   "sqlite/sqlite3.c:211350-211361",
+   "sqlite/sqlite3.c:38251-38259",
+   "sqlite/sqlite3.c:95746-95766",
+   "sqlite/sqlite3.c:210003-210026"
+  ]
+ },
+ {
+  "set": "holdout",
+  "id": "sqlite-04",
+  "rank": 1,
+  "query": "How are cells redistributed among a page and its neighbours so they end up about equally full, and who handles an overflowing parent?",
+  "top": [
+   "sqlite/sqlite3.c:79691-79730",
+   "sqlite/sqlite3.c:80691-80707",
+   "sqlite/sqlite3.c:79470-79492",
+   "sqlite/sqlite3.c:79786-79818",
+   "sqlite/sqlite3.c:81141-81160"
+  ]
+ },
+ {
+  "set": "holdout",
+  "id": "sqlite-05",
+  "rank": null,
+  "query": "Under what conditions is a leftover rollback file judged to need replaying after a crash?",
+  "top": [
+   "sqlite/sqlite3.c:63247-63266",
+   "sqlite/sqlite3.c:60978-60986",
+   "sqlite/sqlite3.c:60445-60455",
+   "sqlite/sqlite3.c:58342-58353",
+   "sqlite/sqlite3.c:59556-59569"
+  ]
+ },
+ {
+  "set": "holdout",
+  "id": "sqlite-06",
+  "rank": 1,
+  "query": "Why can a spatial index tree never be deeper than forty levels, and what is the minimum number of entries per node?",
+  "top": [
+   "sqlite/sqlite3.c:213729-213749",
+   "sqlite/sqlite3.c:213708-213727",
+   "sqlite/sqlite3.c:214236-214253",
+   "sqlite/sqlite3.c:188792-188806",
+   "sqlite/sqlite3.c:120215-120226"
+  ]
+ },
+ {
+  "set": "holdout",
+  "id": "origin-01",
+  "rank": 1,
+  "query": "A calculation of how quickly the slowest breeding big mammal would fill the world starting from a single pair.",
+  "top": [
+   "origin/origin-of-species.txt:2163-2184",
+   "origin/origin-of-species.txt:2208-2230",
+   "origin/origin-of-species.txt:10688-10699",
+   "origin/origin-of-species.txt:9595-9604",
+   "origin/origin-of-species.txt:2921-2930"
+  ]
+ },
+ {
+  "set": "holdout",
+  "id": "origin-02",
+  "rank": 1,
+  "query": "Which ant species is so dependent on captive workers that its masters starved when none were present?",
+  "top": [
+   "origin/origin-of-species.txt:6708-6740",
+   "origin/origin-of-species.txt:6838-6862",
+   "origin/origin-of-species.txt:6773-6782",
+   "origin/origin-of-species.txt:7334-7345",
+   "origin/origin-of-species.txt:6816-6827"
+  ]
+ },
+ {
+  "set": "holdout",
+  "id": "origin-03",
+  "rank": 1,
+  "query": "Why is it presumptuous to assume the maker of the eye reasoned like a human instrument builder, and what slow process is imagined instead?",
+  "top": [
+   "origin/origin-of-species.txt:5788-5810",
+   "origin/origin-of-species.txt:5728-5739",
+   "origin/origin-of-species.txt:1449-1458",
+   "origin/origin-of-species.txt:3458-3467",
+   "origin/origin-of-species.txt:1918-1928"
+  ]
+ },
+ {
+  "set": "holdout",
+  "id": "origin-04",
+  "rank": 4,
+  "query": "Description of how strikingly different the fancy pigeon breeds look, such as carrier beaks, tumblers, pouters and fantails.",
+  "top": [
+   "origin/origin-of-species.txt:13286-13309",
+   "origin/origin-of-species.txt:4750-4760",
+   "origin/origin-of-species.txt:1068-1077",
+   "origin/origin-of-species.txt:868-888",
+   "origin/origin-of-species.txt:978-987"
+  ]
+ },
+ {
+  "set": "holdout",
+  "id": "origin-05",
+  "rank": 1,
+  "query": "The comparison of the fossil record to a book of history with most volumes, pages and lines missing.",
+  "top": [
+   "origin/origin-of-species.txt:9361-9389",
+   "origin/origin-of-species.txt:8734-8745",
+   "origin/origin-of-species.txt:15468-15540",
+   "origin/origin-of-species.txt:15541-15586",
+   "origin/origin-of-species.txt:9905-9915"
+  ]
+ },
+ {
+  "set": "holdout",
+  "id": "rfc-01",
+  "rank": 3,
+  "query": "Can a server throw away a session that has sat idle for too long, and what is the shortest idle period it may use?",
+  "top": [
+   "rfc8881/rfc8881.txt:3741-3754",
+   "rfc8881/rfc8881.txt:3875-3907",
+   "rfc8881/rfc8881.txt:3805-3832",
+   "rfc8881/rfc8881.txt:15305-15314",
+   "rfc8881/rfc8881.txt:4024-4039"
+  ]
+ },
+ {
+  "set": "holdout",
+  "id": "rfc-02",
+  "rank": 1,
+  "query": "What error is returned when a retried request reuses the same slot and sequence numbers but has different content or a different user?",
+  "top": [
+   "rfc8881/rfc8881.txt:2784-2810",
+   "rfc8881/rfc8881.txt:17903-17926",
+   "rfc8881/rfc8881.txt:17880-17890",
+   "rfc8881/rfc8881.txt:29812-29824",
+   "rfc8881/rfc8881.txt:28224-28236"
+  ]
+ },
+ {
+  "set": "holdout",
+  "id": "rfc-03",
+  "rank": 1,
+  "query": "How does a client work out that a server's recall of a delegation overtook the reply to the request that granted it?",
+  "top": [
+   "rfc8881/rfc8881.txt:2876-2887",
+   "rfc8881/rfc8881.txt:10287-10313",
+   "rfc8881/rfc8881.txt:9573-9584",
+   "rfc8881/rfc8881.txt:10863-10875",
+   "rfc8881/rfc8881.txt:9488-9514"
+  ]
+ },
+ {
+  "set": "holdout",
+  "id": "rfc-04",
+  "rank": 1,
+  "query": "What are the trade-offs between choosing a short lease period versus a long one for the server?",
+  "top": [
+   "rfc8881/rfc8881.txt:8748-8786",
+   "rfc8881/rfc8881.txt:15764-15787",
+   "rfc8881/rfc8881.txt:8486-8497",
+   "rfc8881/rfc8881.txt:8787-8812",
+   "rfc8881/rfc8881.txt:15305-15314"
+  ]
+ },
+ {
+  "set": "holdout",
+  "id": "rfc-05",
+  "rank": 1,
+  "query": "Why might a read from a striped file immediately after extending it return end-of-file with no bytes, and how should the client treat that?",
+  "top": [
+   "rfc8881/rfc8881.txt:17185-17219",
+   "rfc8881/rfc8881.txt:23847-23891",
+   "rfc8881/rfc8881.txt:24739-24750",
+   "rfc8881/rfc8881.txt:23892-23917",
+   "rfc8881/rfc8881.txt:27604-27613"
+  ]
+ },
+ {
+  "set": "holdout",
+  "id": "meeting-01",
+  "rank": 1,
+  "query": "What date and time was finally agreed for switching over to the new managed database?",
+  "top": [
+   "text:1-12",
+   "text:43-68",
+   "text:69-87",
+   "text:31-42",
+   "text:19-30"
+  ]
+ },
+ {
+  "set": "holdout",
+  "id": "meeting-02",
+  "rank": 1,
+  "query": "Who decides whether to abort and revert if replication has not caught up at the ninety-minute mark?",
+  "top": [
+   "text:13-30",
+   "text:65-87",
+   "text:1-12",
+   "text:35-54",
+   "text:55-64"
+  ]
+ },
+ {
+  "set": "holdout",
+  "id": "meeting-03",
+  "rank": 1,
+  "query": "What was the final negotiated price for the log aggregation renewal and how much lower is it than their first quote?",
+  "top": [
+   "text:21-38",
+   "text:1-12",
+   "text:69-87",
+   "text:39-64",
+   "text:13-20"
+  ]
+ },
+ {
+  "set": "holdout",
+  "id": "incident-01",
+  "rank": 1,
+  "query": "Why was the internal certificate authority not renewed automatically before it ran out?",
+  "top": [
+   "text:25-38",
+   "text:52-67",
+   "text:39-51",
+   "text:15-24",
+   "text:68-73"
+  ]
+ },
+ {
+  "set": "holdout",
+  "id": "incident-02",
+  "rank": 1,
+  "query": "Why did the automated alert not lead anyone to respond in the first half hour?",
+  "top": [
+   "text:30-50",
+   "text:1-19",
+   "text:51-63",
+   "text:25-29",
+   "text:64-73"
+  ]
+ },
+ {
+  "set": "holdout",
+  "id": "incident-03",
+  "rank": 1,
+  "query": "Who is responsible for adding expiry alerts for the internal certificate authorities, and by what date?",
+  "top": [
+   "text:52-67",
+   "text:68-73",
+   "text:25-38",
+   "text:15-24",
+   "text:39-51"
+  ]
+ }
+]

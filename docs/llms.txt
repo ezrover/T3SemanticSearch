@@ -1,0 +1,13 @@
+# T3SemanticSearch
+
+- [Overview](index.md): Local semantic search for T3 Code agents.
+- [Install](install.md): Install, connect to T3 Code, update and remove.
+- [Using it](usage.md): Ask questions from an agent or the command line.
+- [Technical reference](reference.md): Tool inputs, CLI flags, environment variables, Python API.
+- [How it works](how-it-works.md): Chunking, retrieval and re-ranking.
+- [Models and hardware](models.md): Models tried, why the defaults, and what to try on a stronger machine.
+- [Accuracy](accuracy.md): Measured results and limits.
+- [Run the benchmarks](benchmarks.md): Repeat the model tests and analyse the results.
+- [Design notes](design.md): Model choice and what changed.
+- [Development](development.md): Tests, evals and benchmarks.
+- [Troubleshooting](troubleshooting.md): Common problems.

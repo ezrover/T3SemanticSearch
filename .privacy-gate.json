@@ -1,0 +1,9 @@
+{
+  "allowedRepos": [
+    "ezrover/T3SemanticSearch",
+    "ezrover/T3Code-Factory"
+  ],
+  "allowedEmails": [
+    "git@github.com"
+  ]
+}

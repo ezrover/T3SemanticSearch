@@ -1,0 +1,230 @@
+{
+ "name": "32m-cpu-int8",
+ "set": "tune2",
+ "model": "cross-encoder/ettin-reranker-32m-v1",
+ "revision": "b33e5ceb5110773ea9cf5e00c9bedc83a8c2afdd",
+ "onnx_file": "onnx/model_qint8_avx512_vnni.onnx",
+ "onnxruntime": "1.32.0",
+ "providers": [
+  "CPUExecutionProvider"
+ ],
+ "hardware": {
+  "os": "Windows 11",
+  "cpu": "AMD Ryzen 9 7940HS w/ Radeon 780M Graphics",
+  "gpu": [
+   "AMD Radeon 780M Graphics"
+  ],
+  "ram_gb": 47.8
+ },
+ "top1": 35,
+ "top3": 47,
+ "top5": 48,
+ "top10": 49,
+ "n": 50,
+ "median_search_s": 4.1,
+ "rerank_total_s": 171,
+ "passages": 7437,
+ "peak_ram_mb": 1679,
+ "rows": [
+  {
+   "id": "t3code-01",
+   "rank": 2
+  },
+  {
+   "id": "t3code-02",
+   "rank": 1
+  },
+  {
+   "id": "t3code-03",
+   "rank": 3
+  },
+  {
+   "id": "t3code-04",
+   "rank": 1
+  },
+  {
+   "id": "t3code-05",
+   "rank": 3
+  },
+  {
+   "id": "t3code-06",
+   "rank": null
+  },
+  {
+   "id": "t3code-07",
+   "rank": 1
+  },
+  {
+   "id": "t3code-08",
+   "rank": 1
+  },
+  {
+   "id": "t3code-09",
+   "rank": 1
+  },
+  {
+   "id": "t3code-10",
+   "rank": 1
+  },
+  {
+   "id": "t3code-11",
+   "rank": 2
+  },
+  {
+   "id": "t3code-12",
+   "rank": 1
+  },
+  {
+   "id": "caddy-01",
+   "rank": 1
+  },
+  {
+   "id": "caddy-02",
+   "rank": 1
+  },
+  {
+   "id": "caddy-03",
+   "rank": 1
+  },
+  {
+   "id": "caddy-04",
+   "rank": 3
+  },
+  {
+   "id": "caddy-05",
+   "rank": 1
+  },
+  {
+   "id": "caddy-06",
+   "rank": 1
+  },
+  {
+   "id": "caddy-07",
+   "rank": 1
+  },
+  {
+   "id": "caddy-08",
+   "rank": 2
+  },
+  {
+   "id": "git-01",
+   "rank": 1
+  },
+  {
+   "id": "git-02",
+   "rank": 1
+  },
+  {
+   "id": "git-03",
+   "rank": 1
+  },
+  {
+   "id": "git-04",
+   "rank": 4
+  },
+  {
+   "id": "git-05",
+   "rank": 1
+  },
+  {
+   "id": "git-06",
+   "rank": 3
+  },
+  {
+   "id": "git-07",
+   "rank": 3
+  },
+  {
+   "id": "git-08",
+   "rank": 1
+  },
+  {
+   "id": "sqlite-01",
+   "rank": 1
+  },
+  {
+   "id": "sqlite-02",
+   "rank": 1
+  },
+  {
+   "id": "sqlite-03",
+   "rank": 1
+  },
+  {
+   "id": "sqlite-04",
+   "rank": 2
+  },
+  {
+   "id": "sqlite-05",
+   "rank": 3
+  },
+  {
+   "id": "sqlite-06",
+   "rank": 1
+  },
+  {
+   "id": "origin-01",
+   "rank": 1
+  },
+  {
+   "id": "origin-02",
+   "rank": 1
+  },
+  {
+   "id": "origin-03",
+   "rank": 1
+  },
+  {
+   "id": "origin-04",
+   "rank": 3
+  },
+  {
+   "id": "origin-05",
+   "rank": 2
+  },
+  {
+   "id": "rfc-01",
+   "rank": 6
+  },
+  {
+   "id": "rfc-02",
+   "rank": 1
+  },
+  {
+   "id": "rfc-03",
+   "rank": 1
+  },
+  {
+   "id": "rfc-04",
+   "rank": 1
+  },
+  {
+   "id": "rfc-05",
+   "rank": 1
+  },
+  {
+   "id": "meeting-01",
+   "rank": 1
+  },
+  {
+   "id": "meeting-02",
+   "rank": 1
+  },
+  {
+   "id": "meeting-03",
+   "rank": 1
+  },
+  {
+   "id": "incident-01",
+   "rank": 1
+  },
+  {
+   "id": "incident-02",
+   "rank": 1
+  },
+  {
+   "id": "incident-03",
+   "rank": 1
+  }
+ ]
+}

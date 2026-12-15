@@ -1,0 +1,1301 @@
+[
+ {
+  "set": "tune1",
+  "id": "flask-01",
+  "rank": 1,
+  "query": "What is the worst-case amount of memory one submitted form can occupy with the default multipart limits?",
+  "top": [
+   "dev-flask/docs/web-security.rst:25-36",
+   "dev-flask/tests/test_request.py:1-70",
+   "dev-flask/docs/config.rst:322-369",
+   "dev-flask/src/flask/app.py:205-231",
+   "dev-flask/src/flask/wrappers.py:107-134"
+  ]
+ },
+ {
+  "set": "tune1",
+  "id": "flask-02",
+  "rank": 1,
+  "query": "Populate app settings from shell variables that share a common name start, parsing values into booleans and numbers, including nested dicts",
+  "top": [
+   "dev-flask/src/flask/config.py:115-155",
+   "dev-flask/CHANGES.rst:473-488",
+   "dev-flask/docs/config.rst:592-626",
+   "dev-flask/docs/config.rst:545-556",
+   "dev-flask/tests/test_config.py:48-89"
+  ]
+ },
+ {
+  "set": "tune1",
+  "id": "flask-03",
+  "rank": 1,
+  "query": "When does a response carry a refreshed login cookie even though nothing in the user's stored data changed?",
+  "top": [
+   "dev-flask/src/flask/sessions.py:233-249",
+   "dev-flask/docs/config.rst:233-249",
+   "dev-flask/CHANGES.rst:1097-1108",
+   "dev-flask/src/flask/sessions.py:47-73",
+   "dev-flask/tests/test_basic.py:503-544"
+  ]
+ },
+ {
+  "set": "tune1",
+  "id": "flask-04",
+  "rank": 2,
+  "query": "How does the command line tool pick which application object to launch when I only name a module?",
+  "top": [
+   "dev-flask/docs/patterns/appfactories.rst:83-103",
+   "dev-flask/src/flask/cli.py:42-93",
+   "dev-flask/src/flask/cli.py:453-467",
+   "dev-flask/docs/cli.rst:1-53",
+   "dev-flask/docs/cli.rst:54-70"
+  ]
+ },
+ {
+  "set": "tune1",
+  "id": "flask-05",
+  "rank": 1,
+  "query": "Why is it risky to save an uploaded file under the name the browser sent, and what sanitizes it?",
+  "top": [
+   "dev-flask/docs/patterns/fileuploads.rst:46-103",
+   "dev-flask/docs/quickstart.rst:513-548",
+   "dev-flask/docs/patterns/fileuploads.rst:17-42",
+   "dev-flask/docs/patterns/fileuploads.rst:1-16",
+   "dev-flask/src/flask/helpers.py:427-464"
+  ]
+ },
+ {
+  "set": "tune1",
+  "id": "flask-06",
+  "rank": 1,
+  "query": "Make the incoming request data available inside a function I run on a background worker spawned from a view",
+  "top": [
+   "dev-flask/src/flask/ctx.py:141-208",
+   "dev-flask/docs/gevent.rst:38-55",
+   "dev-flask/src/flask/app.py:1542-1596",
+   "dev-flask/src/flask/helpers.py:66-79",
+   "dev-flask/src/flask/ctx.py:355-370"
+  ]
+ },
+ {
+  "set": "tune1",
+  "id": "flask-07",
+  "rank": 1,
+  "query": "What is the sequence of steps from the web server calling the app until cleanup after the response goes out?",
+  "top": [
+   "dev-flask/docs/lifecycle.rst:139-156",
+   "dev-flask/docs/lifecycle.rst:113-118",
+   "dev-flask/docs/appcontext.rst:152-161",
+   "dev-flask/src/flask/app.py:1474-1495",
+   "dev-flask/tests/test_basic.py:852-891"
+  ]
+ },
+ {
+  "set": "tune1",
+  "id": "flask-08",
+  "rank": 1,
+  "query": "Why shouldn't I hand a database model instance to a queued background job, and what should I pass instead?",
+  "top": [
+   "dev-flask/docs/patterns/celery.rst:223-242",
+   "dev-flask/src/flask/ctx.py:155-191",
+   "dev-flask/docs/appcontext.rst:19-44",
+   "dev-flask/tests/test_appctx.py:57-90",
+   "dev-flask/docs/patterns/celery.rst:142-175"
+  ]
+ },
+ {
+  "set": "tune1",
+  "id": "flask-09",
+  "rank": 1,
+  "query": "Serve a file requested by the client from a folder without letting them escape into parent directories",
+  "top": [
+   "dev-flask/src/flask/helpers.py:527-588",
+   "dev-flask/src/flask/helpers.py:427-452",
+   "dev-flask/src/flask/app.py:391-412",
+   "dev-flask/src/flask/blueprints.py:83-104",
+   "dev-flask/CHANGES.rst:287-296"
+  ]
+ },
+ {
+  "set": "tune1",
+  "id": "flask-10",
+  "rank": 1,
+  "query": "Which kinds of values can a view return and how is each converted into an HTTP response?",
+  "top": [
+   "dev-flask/docs/quickstart.rst:629-657",
+   "dev-flask/src/flask/app.py:1268-1322",
+   "dev-flask/src/flask/helpers.py:152-186",
+   "dev-flask/docs/lifecycle.rst:78-92",
+   "dev-flask/CHANGES.rst:1330-1336"
+  ]
+ },
+ {
+  "set": "tune1",
+  "id": "flask-11",
+  "rank": 1,
+  "query": "Why does my custom 404 page for a section's blueprint not show for mistyped URLs under its prefix?",
+  "top": [
+   "dev-flask/docs/blueprints.rst:287-307",
+   "dev-flask/docs/errorhandling.rst:394-433",
+   "dev-flask/docs/errorhandling.rst:164-178",
+   "dev-flask/docs/blueprints.rst:200-229",
+   "dev-flask/src/flask/sansio/blueprints.py:136-160"
+  ]
+ },
+ {
+  "set": "tune1",
+  "id": "flask-12",
+  "rank": 1,
+  "query": "My proxy only lets GET and POST through; how can clients tunnel PATCH or DELETE requests?",
+  "top": [
+   "dev-flask/docs/patterns/methodoverrides.rst:1-36",
+   "dev-flask/docs/deploying/proxy_fix.rst:1-16",
+   "dev-flask/docs/lifecycle.rst:104-118",
+   "dev-flask/docs/views.rst:219-246",
+   "dev-flask/src/flask/views.py:1-17"
+  ]
+ },
+ {
+  "set": "tune1",
+  "id": "rg-01",
+  "rank": 1,
+  "query": "Why would reading files through mapped memory never be used on a Mac?",
+  "top": [
+   "dev-ripgrep/crates/searcher/src/searcher/mmap.rs:1-63",
+   "dev-ripgrep/crates/searcher/src/searcher/mod.rs:446-495",
+   "dev-ripgrep/crates/searcher/src/searcher/mmap.rs:69-84",
+   "dev-ripgrep/crates/core/flags/hiargs.rs:239-268",
+   "dev-ripgrep/tests/misc.rs:1145-1173"
+  ]
+ },
+ {
+  "set": "tune1",
+  "id": "rg-02",
+  "rank": 3,
+  "query": "Walk a parsed regex syntax tree and fail if any literal or single-character class equals a forbidden ASCII byte",
+  "top": [
+   "dev-ripgrep/crates/regex/src/strip.rs:54-82",
+   "dev-ripgrep/crates/regex/src/strip.rs:1-20",
+   "dev-ripgrep/crates/regex/src/ban.rs:1-46",
+   "dev-ripgrep/crates/regex/src/config.rs:113-128",
+   "dev-ripgrep/crates/regex/src/ban.rs:46-67"
+  ]
+ },
+ {
+  "set": "tune1",
+  "id": "rg-03",
+  "rank": 1,
+  "query": "Which directory entries become searchable inputs, and why are symlinks and non-regular files dropped unless the user named them?",
+  "top": [
+   "dev-ripgrep/crates/core/haystack.rs:49-67",
+   "dev-ripgrep/crates/ignore/src/walk.rs:2215-2230",
+   "dev-ripgrep/crates/core/haystack.rs:131-160",
+   "dev-ripgrep/crates/ignore/src/walk.rs:1781-1799",
+   "dev-ripgrep/crates/ignore/src/walk.rs:238-257"
+  ]
+ },
+ {
+  "set": "tune1",
+  "id": "rg-04",
+  "rank": 1,
+  "query": "Searching for a pattern starting with a slash in a Unix-like shell on Windows turns it into a drive path; how to avoid that?",
+  "top": [
+   "dev-ripgrep/FAQ.md:363-379",
+   "dev-ripgrep/FAQ.md:829-850",
+   "dev-ripgrep/crates/printer/src/hyperlink/mod.rs:784-807",
+   "dev-ripgrep/crates/printer/src/hyperlink/mod.rs:858-873",
+   "dev-ripgrep/crates/printer/src/hyperlink/mod.rs:754-768"
+  ]
+ },
+ {
+  "set": "tune1",
+  "id": "rg-05",
+  "rank": 1,
+  "query": "Running the search command ends up executing something unrelated like a Rails generator; how do I stop that?",
+  "top": [
+   "dev-ripgrep/FAQ.md:747-782",
+   "dev-ripgrep/GUIDE.md:401-419",
+   "dev-ripgrep/FAQ.md:363-379",
+   "dev-ripgrep/GUIDE.md:428-435",
+   "dev-ripgrep/crates/core/flags/doc/template.rg.1:43-54"
+  ]
+ },
+ {
+  "set": "tune1",
+  "id": "rg-06",
+  "rank": 2,
+  "query": "Can I let an unsupervised AI bot send patches to this repository?",
+  "top": [
+   "dev-ripgrep/CONTRIBUTING.md:1-8",
+   "dev-ripgrep/AI_POLICY.md:1-38",
+   "dev-ripgrep/FAQ.md:33-60",
+   "dev-ripgrep/FAQ.md:1000-1011",
+   "dev-ripgrep/tests/regression.rs:1701-1720"
+  ]
+ },
+ {
+  "set": "tune1",
+  "id": "rg-07",
+  "rank": 2,
+  "query": "How is the location of the user's global ignore list worked out, considering environment overrides and home or XDG config?",
+  "top": [
+   "dev-ripgrep/crates/ignore/src/gitignore.rs:123-141",
+   "dev-ripgrep/crates/ignore/src/gitignore.rs:639-659",
+   "dev-ripgrep/GUIDE.md:213-228",
+   "dev-ripgrep/crates/ignore/src/walk.rs:911-957",
+   "dev-ripgrep/crates/ignore/src/gitignore.rs:694-720"
+  ]
+ },
+ {
+  "set": "tune1",
+  "id": "rg-08",
+  "rank": 1,
+  "query": "Accented characters piped from PowerShell arrive as question marks; what setting fixes the input encoding?",
+  "top": [
+   "dev-ripgrep/FAQ.md:829-890",
+   "dev-ripgrep/CHANGELOG.md:606-617",
+   "dev-ripgrep/crates/pcre2/src/matcher.rs:201-219",
+   "dev-ripgrep/crates/regex/src/matcher.rs:127-143",
+   "dev-ripgrep/crates/pcre2/src/matcher.rs:416-435"
+  ]
+ },
+ {
+  "set": "tune1",
+  "id": "rg-09",
+  "rank": 1,
+  "query": "When the read buffer is full, how much more space is allocated and when does it give up with an error?",
+  "top": [
+   "dev-ripgrep/crates/searcher/src/line_buffer.rs:497-518",
+   "dev-ripgrep/crates/searcher/src/line_buffer.rs:1-36",
+   "dev-ripgrep/crates/searcher/src/line_buffer.rs:706-732",
+   "dev-ripgrep/crates/searcher/src/line_buffer.rs:739-778",
+   "dev-ripgrep/crates/searcher/src/searcher/mod.rs:1035-1045"
+  ]
+ },
+ {
+  "set": "tune1",
+  "id": "rg-10",
+  "rank": 4,
+  "query": "After pressing Ctrl-C my terminal text stays in the wrong color; how do I restore it?",
+  "top": [
+   "dev-ripgrep/crates/printer/src/standard.rs:1496-1528",
+   "dev-ripgrep/crates/cli/src/wtr.rs:18-34",
+   "dev-ripgrep/CHANGELOG.md:1356-1367",
+   "dev-ripgrep/FAQ.md:313-362",
+   "dev-ripgrep/CHANGELOG.md:1801-1825"
+  ]
+ },
+ {
+  "set": "tune1",
+  "id": "rg-11",
+  "rank": 1,
+  "query": "Why must the version tag be pushed only after the main branch build succeeds?",
+  "top": [
+   "dev-ripgrep/RELEASE-CHECKLIST.md:11-44",
+   "dev-ripgrep/.github/workflows/release.yml:1-29",
+   "dev-ripgrep/.github/workflows/release.yml:44-80",
+   "dev-ripgrep/.github/workflows/ci.yml:1-8",
+   "dev-ripgrep/crates/core/main.rs:396-415"
+  ]
+ },
+ {
+  "set": "tune1",
+  "id": "rg-12",
+  "rank": 1,
+  "query": "How does the binary support file paths longer than 260 characters on Windows?",
+  "top": [
+   "dev-ripgrep/pkg/windows/README.md:1-15",
+   "dev-ripgrep/build.rs:1-11",
+   "dev-ripgrep/pkg/windows/Manifest.xml:17-28",
+   "dev-ripgrep/crates/core/flags/defs.rs:3503-3520",
+   "dev-ripgrep/crates/core/flags/defs.rs:5568-5580"
+  ]
+ },
+ {
+  "set": "tune1",
+  "id": "rg-13",
+  "rank": 1,
+  "query": "How does the program decide whether a file counts as hidden on Windows compared to other systems?",
+  "top": [
+   "dev-ripgrep/crates/ignore/src/pathutil.rs:19-99",
+   "dev-ripgrep/crates/ignore/src/pathutil.rs:1-18",
+   "dev-ripgrep/crates/core/flags/defs.rs:2902-2917",
+   "dev-ripgrep/crates/ignore/src/incremental.rs:438-458",
+   "dev-ripgrep/crates/ignore/src/pathutil.rs:223-240"
+  ]
+ },
+ {
+  "set": "tune1",
+  "id": "rg-14",
+  "rank": 1,
+  "query": "Turn on native-code compilation for PCRE patterns but quietly continue without it when the platform lacks support",
+  "top": [
+   "dev-ripgrep/crates/pcre2/src/matcher.rs:236-291",
+   "dev-ripgrep/crates/core/flags/doc/version.rs:53-77",
+   "dev-ripgrep/crates/core/flags/hiargs.rs:431-447",
+   "dev-ripgrep/crates/core/main.rs:396-415",
+   "dev-ripgrep/README.md:468-482"
+  ]
+ },
+ {
+  "set": "tune1",
+  "id": "ma-01",
+  "rank": 6,
+  "query": "Which sample bit-depth reductions get noise added to hide quantization artifacts, and what happens if I request it for others?",
+  "top": [
+   "dev-miniaudio/miniaudio.h:67312-67323",
+   "dev-miniaudio/miniaudio.h:67513-67524",
+   "dev-miniaudio/miniaudio.h:67431-67442",
+   "dev-miniaudio/miniaudio.h:45459-45498",
+   "dev-miniaudio/miniaudio.h:45416-45459"
+  ]
+ },
+ {
+  "set": "tune1",
+  "id": "ma-02",
+  "rank": 1,
+  "query": "What is the largest size I can make a circular audio buffer, and why is there that cap?",
+  "top": [
+   "dev-miniaudio/miniaudio.h:3594-3605",
+   "dev-miniaudio/miniaudio.h:56586-56613",
+   "dev-miniaudio/miniaudio.h:72755-72771",
+   "dev-miniaudio/miniaudio.h:56543-56557",
+   "dev-miniaudio/miniaudio.h:6060-6074"
+  ]
+ },
+ {
+  "set": "tune1",
+  "id": "ma-03",
+  "rank": 1,
+  "query": "Why is low-latency shared mode lost on Windows when I ask for my own sample rate, and how do I work around it?",
+  "top": [
+   "dev-miniaudio/miniaudio.h:3635-3659",
+   "dev-miniaudio/miniaudio.h:22454-22469",
+   "dev-miniaudio/miniaudio.h:8834-8840",
+   "dev-miniaudio/miniaudio.h:22193-22206",
+   "dev-miniaudio/miniaudio.h:22487-22499"
+  ]
+ },
+ {
+  "set": "tune1",
+  "id": "ma-04",
+  "rank": 1,
+  "query": "Recording from the microphone on a phone fails; which permission entry does the app manifest need?",
+  "top": [
+   "dev-miniaudio/miniaudio.h:3646-3693",
+   "dev-miniaudio/miniaudio.h:39485-39504",
+   "dev-miniaudio/miniaudio.h:7983-7998",
+   "dev-miniaudio/miniaudio.h:8841-8850",
+   "dev-miniaudio/miniaudio.h:8803-8817"
+  ]
+ },
+ {
+  "set": "tune1",
+  "id": "ma-05",
+  "rank": 1,
+  "query": "Playback in a web page will not start until the user has interacted with it; why does starting the device fail?",
+  "top": [
+   "dev-miniaudio/miniaudio.h:3694-3706",
+   "dev-miniaudio/miniaudio.h:40539-40550",
+   "dev-miniaudio/miniaudio.h:35931-35946",
+   "dev-miniaudio/miniaudio.h:25108-25111",
+   "dev-miniaudio/miniaudio.h:25348-25350"
+  ]
+ },
+ {
+  "set": "tune1",
+  "id": "ma-06",
+  "rank": 1,
+  "query": "Compute a volume multiplier that falls off as a power of the distance ratio, clamped between a near and far range",
+  "top": [
+   "dev-miniaudio/miniaudio.h:50100-50140",
+   "dev-miniaudio/miniaudio.h:1405-1432",
+   "dev-miniaudio/miniaudio.h:50861-50881",
+   "dev-miniaudio/miniaudio.h:50501-50518",
+   "dev-miniaudio/miniaudio.h:5190-5207"
+  ]
+ },
+ {
+  "set": "tune1",
+  "id": "sm-01",
+  "rank": 1,
+  "query": "How splitting a trade into many specialized steps lets a handful of workers make thousands of items a day, shown with a tiny factory",
+  "top": [
+   "dev-smith/wealth-of-nations.txt:218-246",
+   "dev-smith/wealth-of-nations.txt:247-274",
+   "dev-smith/wealth-of-nations.txt:350-359",
+   "dev-smith/wealth-of-nations.txt:388-396",
+   "dev-smith/wealth-of-nations.txt:275-283"
+  ]
+ },
+ {
+  "set": "tune1",
+  "id": "sm-02",
+  "rank": 1,
+  "query": "We expect our dinner from tradesmen's regard for their own interest rather than their kindness",
+  "top": [
+   "dev-smith/wealth-of-nations.txt:537-554",
+   "dev-smith/wealth-of-nations.txt:9263-9271",
+   "dev-smith/wealth-of-nations.txt:20637-20645",
+   "dev-smith/wealth-of-nations.txt:17315-17324",
+   "dev-smith/wealth-of-nations.txt:12532-12541"
+  ]
+ },
+ {
+  "set": "tune1",
+  "id": "sm-03",
+  "rank": 1,
+  "query": "Why something essential like water sells for almost nothing while a glittering stone fetches a fortune",
+  "top": [
+   "dev-smith/wealth-of-nations.txt:1004-1013",
+   "dev-smith/wealth-of-nations.txt:14781-14789",
+   "dev-smith/wealth-of-nations.txt:6324-6333",
+   "dev-smith/wealth-of-nations.txt:6404-6418",
+   "dev-smith/wealth-of-nations.txt:6296-6305"
+  ]
+ },
+ {
+  "set": "tune1",
+  "id": "sm-04",
+  "rank": 1,
+  "query": "A merchant favouring home investment only for his own security ends up serving society without meaning to",
+  "top": [
+   "dev-smith/wealth-of-nations.txt:15885-15913",
+   "dev-smith/wealth-of-nations.txt:17515-17525",
+   "dev-smith/wealth-of-nations.txt:827-835",
+   "dev-smith/wealth-of-nations.txt:15854-15862",
+   "dev-smith/wealth-of-nations.txt:15805-15816"
+  ]
+ },
+ {
+  "set": "tune1",
+  "id": "sm-05",
+  "rank": 1,
+  "query": "A levy should be collected at a time and in a form that suits the person who has to pay it",
+  "top": [
+   "dev-smith/wealth-of-nations.txt:29712-29742",
+   "dev-smith/wealth-of-nations.txt:32469-32490",
+   "dev-smith/wealth-of-nations.txt:31186-31194",
+   "dev-smith/wealth-of-nations.txt:34108-34117",
+   "dev-smith/wealth-of-nations.txt:29770-29779"
+  ]
+ },
+ {
+  "set": "tune1",
+  "id": "sm-06",
+  "rank": 1,
+  "query": "Why do people overestimate their chances of winning and underestimate the risk of losing, as seen in lotteries and insurance?",
+  "top": [
+   "dev-smith/wealth-of-nations.txt:3854-3883",
+   "dev-smith/wealth-of-nations.txt:3884-3911",
+   "dev-smith/wealth-of-nations.txt:3912-3923",
+   "dev-smith/wealth-of-nations.txt:19876-19896",
+   "dev-smith/wealth-of-nations.txt:3991-4009"
+  ]
+ },
+ {
+  "set": "tune1",
+  "id": "rfc-01",
+  "rank": 1,
+  "query": "How is the number of proxy hops limited for diagnostic requests, and what must an intermediary do when the counter hits zero?",
+  "top": [
+   "dev-rfc9110/rfc9110.txt:2635-2666",
+   "dev-rfc9110/rfc9110.txt:4381-4411",
+   "dev-rfc9110/rfc9110.txt:4364-4380",
+   "dev-rfc9110/rfc9110.txt:2543-2569",
+   "dev-rfc9110/rfc9110.txt:2601-2620"
+  ]
+ },
+ {
+  "set": "tune1",
+  "id": "rfc-02",
+  "rank": 1,
+  "query": "When may a client automatically resend a request after the connection drops before any response arrived?",
+  "top": [
+   "dev-rfc9110/rfc9110.txt:3865-3902",
+   "dev-rfc9110/rfc9110.txt:3903-3922",
+   "dev-rfc9110/rfc9110.txt:7815-7829",
+   "dev-rfc9110/rfc9110.txt:642-656",
+   "dev-rfc9110/rfc9110.txt:2529-2542"
+  ]
+ },
+ {
+  "set": "tune1",
+  "id": "rfc-03",
+  "rank": 1,
+  "query": "What numeric range expresses how much a client prefers one alternative over another, and what does the lowest value mean?",
+  "top": [
+   "dev-rfc9110/rfc9110.txt:5349-5396",
+   "dev-rfc9110/rfc9110.txt:5612-5630",
+   "dev-rfc9110/rfc9110.txt:5560-5586",
+   "dev-rfc9110/rfc9110.txt:5538-5559",
+   "dev-rfc9110/rfc9110.txt:5856-5867"
+  ]
+ },
+ {
+  "set": "tune1",
+  "id": "rfc-04",
+  "rank": 1,
+  "query": "How can a client check whether the server will accept a huge upload before sending the body?",
+  "top": [
+   "dev-rfc9110/rfc9110.txt:4412-4464",
+   "dev-rfc9110/rfc9110.txt:4465-4508",
+   "dev-rfc9110/rfc9110.txt:6867-6899",
+   "dev-rfc9110/rfc9110.txt:2884-2897",
+   "dev-rfc9110/rfc9110.txt:4509-4527"
+  ]
+ },
+ {
+  "set": "tune1",
+  "id": "rfc-05",
+  "rank": 1,
+  "query": "Can I replace just part of a stored resource by sending a byte offset along with a PUT?",
+  "top": [
+   "dev-rfc9110/rfc9110.txt:6655-6693",
+   "dev-rfc9110/rfc9110.txt:6607-6619",
+   "dev-rfc9110/rfc9110.txt:4168-4191",
+   "dev-rfc9110/rfc9110.txt:4131-4154",
+   "dev-rfc9110/rfc9110.txt:4069-4093"
+  ]
+ },
+ {
+  "set": "tune1",
+  "id": "rfc-06",
+  "rank": 1,
+  "query": "How could a site abuse caching validators to recognize a returning visitor?",
+  "top": [
+   "dev-rfc9110/rfc9110.txt:8844-8870",
+   "dev-rfc9110/rfc9110.txt:4143-4154",
+   "dev-rfc9110/rfc9110.txt:3537-3569",
+   "dev-rfc9110/rfc9110.txt:6955-6970",
+   "dev-rfc9110/rfc9110.txt:8704-8727"
+  ]
+ },
+ {
+  "set": "tune1",
+  "id": "prd-01",
+  "rank": 1,
+  "query": "How long do we keep the text of sent alerts, and why was a full year not chosen?",
+  "top": [
+   "text:74-107",
+   "text:118-149",
+   "text:1-32",
+   "text:33-62",
+   "text:108-117"
+  ]
+ },
+ {
+  "set": "tune1",
+  "id": "prd-02",
+  "rank": 1,
+  "query": "Which clock decides when do-not-disturb windows start for someone who is travelling and whose phone clock differs from their account?",
+  "top": [
+   "text:43-73",
+   "text:118-149",
+   "text:11-42",
+   "text:96-117",
+   "text:74-95"
+  ]
+ },
+ {
+  "set": "tune1",
+  "id": "prd-03",
+  "rank": 1,
+  "query": "What limit on support ticket growth must hold before the launch expands beyond the first small group of accounts?",
+  "top": [
+   "text:96-129",
+   "text:130-149",
+   "text:11-42",
+   "text:63-95",
+   "text:1-10"
+  ]
+ },
+ {
+  "set": "tune1",
+  "id": "sup-01",
+  "rank": 1,
+  "query": "A customer was billed twice on the same day after switching plans mid-month; how was it resolved and when will the money return?",
+  "top": [
+   "text:1-34",
+   "text:98-136",
+   "text:65-97",
+   "text:35-64"
+  ]
+ },
+ {
+  "set": "tune1",
+  "id": "sup-02",
+  "rank": 1,
+  "query": "A user lost the phone holding their authenticator and has no saved recovery codes; how do we get them back in?",
+  "top": [
+   "text:35-64",
+   "text:77-110",
+   "text:65-76",
+   "text:111-136",
+   "text:13-34"
+  ]
+ },
+ {
+  "set": "tune1",
+  "id": "sup-03",
+  "rank": 1,
+  "query": "A downloaded list cuts off at a fixed number of rows though we have many more records; what are the ways to get everything?",
+  "top": [
+   "text:44-76",
+   "text:98-133",
+   "text:1-23",
+   "text:134-136",
+   "text:24-43"
+  ]
+ },
+ {
+  "set": "tune2",
+  "id": "t3code-01",
+  "rank": 3,
+  "query": "How many files can an invited viewer attach to one message, and what is the cap on uploads waiting for approval?",
+  "top": [
+   "t3code/packages/contracts/src/guestShare.ts:22-32",
+   "t3code/apps/web/src/components/guest/guestStream.logic.ts:220-239",
+   "t3code/docs/user/guest-links.md:14-20",
+   "t3code/apps/server/src/guest/guestAttachments.ts:107-117",
+   "t3code/docs/user/composer.md:19-27"
+  ]
+ },
+ {
+  "set": "tune2",
+  "id": "t3code-02",
+  "rank": 1,
+  "query": "How big does the app assume a model's memory is when the vendor does not say, and how are pictures counted?",
+  "top": [
+   "t3code/docs/user/portable-handoffs.md:18-20",
+   "t3code/apps/server/src/orchestration-v2/ContextHandoffBudget.test.ts:408-434",
+   "t3code/apps/server/src/orchestration-v2/ContextHandoffBudget.test.ts:321-350",
+   "t3code/packages/provider-core/src/server/handoffBudget.ts:109-137",
+   "t3code/packages/provider-pi/src/server/adapter.test.ts:1907-1921"
+  ]
+ },
+ {
+  "set": "tune2",
+  "id": "t3code-03",
+  "rank": 1,
+  "query": "Which takes priority when a request carries both an entity tag check and a last-modified date check for caching?",
+  "top": [
+   "t3code/apps/server/src/httpConditional.ts:14-31",
+   "t3code/apps/server/src/http.test.ts:806-841",
+   "t3code/apps/server/src/http.ts:1019-1034",
+   "t3code/apps/server/src/http.test.ts:493-510",
+   "t3code/apps/server/src/http.test.ts:588-602"
+  ]
+ },
+ {
+  "set": "tune2",
+  "id": "t3code-04",
+  "rank": 1,
+  "query": "Why am I asked every time an agent pushes while local git hooks would run, and is there an always allow option?",
+  "top": [
+   "t3code/docs/user/permission-modes.md:16-23",
+   "t3code/docs/internals/04_environment-auth.md:77-98",
+   "t3code/packages/client-runtime/src/state/threadRequests.ts:287-315",
+   "t3code/apps/server/src/mcp/toolkits/pullRequests/handlers.ts:354-364",
+   "t3code/apps/server/src/git/GitManager.ts:1049-1065"
+  ]
+ },
+ {
+  "set": "tune2",
+  "id": "t3code-05",
+  "rank": 3,
+  "query": "How do we strip embedded passwords and tokens from a repository remote address before showing or storing it?",
+  "top": [
+   "t3code/apps/server/src/sourceControl/SourceControlRepositoryService.ts:127-163",
+   "t3code/packages/shared/src/git.ts:212-229",
+   "t3code/packages/shared/src/cloneUrl.ts:36-42",
+   "t3code/apps/server/src/sourceControl/SourceControlRepositoryService.test.ts:455-478",
+   "t3code/packages/source-control-github/src/server/gitHubRepositoryResolution.ts:29-41"
+  ]
+ },
+ {
+  "set": "tune2",
+  "id": "t3code-06",
+  "rank": 6,
+  "query": "Is usage data collection automatically switched off when running in continuous integration, and how do I force it back on?",
+  "top": [
+   "t3code/docs/internals/08_product-analytics.md:50-54",
+   "t3code/docs/user/faq.md:64-73",
+   "t3code/packages/contracts/src/managedPolicy.ts:73-85",
+   "t3code/apps/server/src/policy/policyTemplates.ts:134-146",
+   "t3code/apps/marketing/src/pages/privacy-policy.astro:388-400"
+  ]
+ },
+ {
+  "set": "tune2",
+  "id": "t3code-07",
+  "rank": 1,
+  "query": "When is it acceptable to send an upstream server credential over plain http instead of https?",
+  "top": [
+   "t3code/apps/server/src/mcp/mcpUpstreamDestination.ts:1-13",
+   "t3code/docs/internals/05_remote.md:15-21",
+   "t3code/packages/client-runtime/src/connection/routes.ts:407-422",
+   "t3code/packages/client-runtime/src/connection/routes.ts:428-446",
+   "t3code/packages/client-runtime/src/connection/routes.test.ts:268-282"
+  ]
+ },
+ {
+  "set": "tune2",
+  "id": "t3code-08",
+  "rank": 2,
+  "query": "Why are large pasted screenshots scaled down to a maximum side length before being sent to the model?",
+  "top": [
+   "t3code/apps/web/src/components/files/office/presentation.worker.ts:402-423",
+   "t3code/packages/client-runtime/src/imageAttachmentSize.ts:1-16",
+   "t3code/apps/web/src/components/chat/useComposerAttachmentIntake.browser.test.tsx:57-69",
+   "t3code/docs/user/composer.md:1-9",
+   "t3code/apps/mobile/src/features/terminal/terminalPaste.test.ts:44-64"
+  ]
+ },
+ {
+  "set": "tune2",
+  "id": "t3code-09",
+  "rank": 1,
+  "query": "What do I need so the app keeps running unattended on Linux, Mac and Windows hosts after I log out?",
+  "top": [
+   "t3code/docs/user/background-service.md:39-46",
+   "t3code/docs/user/remote-access.md:9-10",
+   "t3code/docs/user/remote-access.md:65-73",
+   "t3code/docs/user/background-service.md:1-8",
+   "t3code/apps/server/src/triage/triagePrompt.ts:80-97"
+  ]
+ },
+ {
+  "set": "tune2",
+  "id": "t3code-10",
+  "rank": 1,
+  "query": "How do we stop a loading label from flashing on screen for a split second and then disappearing?",
+  "top": [
+   "t3code/packages/client-runtime/src/delayedStatus.ts:1-18",
+   "t3code/apps/mobile/src/features/usage/UsageRouteScreen.tsx:444-462",
+   "t3code/apps/mobile/modules/t3-native-controls/ios/T3NativeImageViewer.swift:369-390",
+   "t3code/apps/mobile-nitro/Modules/T3UIKit/ios/ImageViewer.swift:481-520",
+   "t3code/apps/web/src/components/media/MediaVideoPlayer.browser.test.tsx:56-74"
+  ]
+ },
+ {
+  "set": "tune2",
+  "id": "t3code-11",
+  "rank": 2,
+  "query": "How should a label that says 1 thread versus 3 threads be written so translations get proper plural handling?",
+  "top": [
+   "t3code/packages/client-runtime/src/t3ToolSummary.ts:1853-1874",
+   "t3code/docs/internals/14_i18n.md:29-32",
+   "t3code/packages/shared/src/composerContextReferences.test.ts:533-546",
+   "t3code/packages/client-runtime/src/t3ToolSummary.ts:1805-1829",
+   "t3code/packages/shared/src/threadLinks.test.ts:241-255"
+  ]
+ },
+ {
+  "set": "tune2",
+  "id": "t3code-12",
+  "rank": 1,
+  "query": "How far down inside a project folder does the app search for nested source control repositories on its own?",
+  "top": [
+   "t3code/docs/user/multi-repo-projects.md:11-14",
+   "t3code/apps/server/src/workspace/WorkspaceFolders.ts:349-356",
+   "t3code/apps/server/src/workspace/WorkspaceFolders.ts:373-389",
+   "t3code/apps/mobile/src/features/threads/useHandoffProject.test.tsx:30-30",
+   "t3code/apps/server/src/workspace/TaskFolders.ts:747-761"
+  ]
+ },
+ {
+  "set": "tune2",
+  "id": "caddy-01",
+  "rank": 1,
+  "query": "How does a flaky backend get remembered as failing for only a limited period and then forgiven again?",
+  "top": [
+   "caddy/modules/caddyhttp/reverseproxy/healthchecks.go:233-270",
+   "caddy/modules/caddyhttp/reverseproxy/healthchecks.go:588-616",
+   "caddy/modules/caddyhttp/reverseproxy/healthchecks.go:38-65",
+   "caddy/modules/caddyhttp/reverseproxy/healthchecks.go:111-133",
+   "caddy/modules/caddyhttp/reverseproxy/passive_health_test.go:183-243"
+  ]
+ },
+ {
+  "set": "tune2",
+  "id": "caddy-02",
+  "rank": 1,
+  "query": "How is a returning visitor kept on the same backend using a signed browser cookie, and what if that backend is gone?",
+  "top": [
+   "caddy/modules/caddyhttp/reverseproxy/selectionpolicies.go:628-698",
+   "caddy/modules/caddyhttp/reverseproxy/selectionpolicies.go:698-743",
+   "caddy/modules/caddyhttp/reverseproxy/selectionpolicies_test.go:936-957",
+   "caddy/modules/caddyhttp/reverseproxy/selectionpolicies_test.go:827-846",
+   "caddy/modules/caddyhttp/server_test.go:1052-1060"
+  ]
+ },
+ {
+  "set": "tune2",
+  "id": "caddy-03",
+  "rank": 1,
+  "query": "What status code and target does the automatic upgrade from plain http to secure use, and when is a port number appended?",
+  "top": [
+   "caddy/modules/caddyhttp/autohttps.go:545-576",
+   "caddy/caddytest/integration/autohttps_test.go:1-80",
+   "caddy/modules/caddyhttp/app.go:126-141",
+   "caddy/caddytest/integration/autohttps_test.go:80-168",
+   "caddy/caddytest/integration/autohttps_test.go:169-190"
+  ]
+ },
+ {
+  "set": "tune2",
+  "id": "caddy-04",
+  "rank": 1,
+  "query": "What happens to the stored running configuration if applying a newly submitted one fails partway?",
+  "top": [
+   "caddy/caddy.go:228-248",
+   "caddy/caddy.go:470-505",
+   "caddy/modules/caddyhttp/fileserver/staticfiles_hide_test.go:187-208",
+   "caddy/caddy.go:405-444",
+   "caddy/caddy.go:362-378"
+  ]
+ },
+ {
+  "set": "tune2",
+  "id": "caddy-05",
+  "rank": 2,
+  "query": "What is the smallest response size that gets compressed, and where is that threshold enforced while writing?",
+  "top": [
+   "caddy/modules/caddyhttp/encode/encode.go:443-482",
+   "caddy/modules/caddyhttp/encode/encode.go:381-420",
+   "caddy/modules/caddyhttp/encode/sse_test.go:62-84",
+   "caddy/modules/caddyhttp/encode/encode.go:685-707",
+   "caddy/caddytest/integration/caddyfile_adapt/encode_options.caddyfiletest:1-77"
+  ]
+ },
+ {
+  "set": "tune2",
+  "id": "caddy-06",
+  "rank": 1,
+  "query": "How does the file server pick a precompressed sidecar file and what header does it add for caches?",
+  "top": [
+   "caddy/modules/caddyhttp/fileserver/staticfiles.go:466-474",
+   "caddy/modules/caddyhttp/fileserver/staticfiles_test.go:335-380",
+   "caddy/modules/caddyhttp/fileserver/staticfiles_hide_test.go:33-76",
+   "caddy/modules/caddyhttp/fileserver/staticfiles.go:172-189",
+   "caddy/modules/caddyhttp/fileserver/staticfiles_test.go:386-416"
+  ]
+ },
+ {
+  "set": "tune2",
+  "id": "caddy-07",
+  "rank": 1,
+  "query": "How can a time span in the config be given as a number of days when Go's own parser has no such unit?",
+  "top": [
+   "caddy/caddy.go:864-916",
+   "caddy/modules/caddyhttp/tracing/module_test.go:27-61",
+   "caddy/caddyconfig/httpcaddyfile/serveroptions.go:136-185",
+   "caddy/caddyconfig/httpcaddyfile/serveroptions.go:185-203",
+   "caddy/modules/caddyhttp/reverseproxy/caddyfile.go:1311-1342"
+  ]
+ },
+ {
+  "set": "tune2",
+  "id": "caddy-08",
+  "rank": 1,
+  "query": "How does the server decide whether the connecting peer is a proxy it trusts and then pull out the original visitor address?",
+  "top": [
+   "caddy/modules/caddyhttp/server.go:1866-1870",
+   "caddy/modules/caddyhttp/server.go:1895-1917",
+   "caddy/modules/caddyhttp/server.go:299-330",
+   "caddy/modules/caddyhttp/server_test.go:446-510",
+   "caddy/modules/caddyhttp/server_test.go:1426-1447"
+  ]
+ },
+ {
+  "set": "tune2",
+  "id": "git-01",
+  "rank": 1,
+  "query": "Why do I keep re-resolving the same conflicts when I repeatedly fold a long-running branch into main by flattening its commits?",
+  "top": [
+   "git-docs/Documentation/gitfaq.adoc:367-400",
+   "git-docs/Documentation/git-rerere.adoc:119-172",
+   "git-docs/Documentation/user-manual.adoc:1195-1206",
+   "git-docs/Documentation/git-rerere.adoc:1-26",
+   "git-docs/Documentation/technical/rerere.adoc:35-61"
+  ]
+ },
+ {
+  "set": "tune2",
+  "id": "git-02",
+  "rank": 2,
+  "query": "Will raising http.postBuffer fix my failing pushes over HTTPS, and what does it cost in memory?",
+  "top": [
+   "git-docs/Documentation/config/http.adoc:275-310",
+   "git-docs/Documentation/gitfaq.adoc:29-53",
+   "git-docs/Documentation/git-http-backend.adoc:280-291",
+   "git-docs/Documentation/git-http-push.adoc:1-30",
+   "git-docs/Documentation/RelNotes/1.8.4.1.adoc:35-52"
+  ]
+ },
+ {
+  "set": "tune2",
+  "id": "git-03",
+  "rank": 1,
+  "query": "I changed a line on two branches and undid it on one of them, so why does merging still bring the change back?",
+  "top": [
+   "git-docs/Documentation/gitfaq.adoc:378-412",
+   "git-docs/Documentation/merge-strategies.adoc:140-151",
+   "git-docs/Documentation/howto/revert-a-faulty-merge.adoc:36-71",
+   "git-docs/Documentation/howto/revert-a-faulty-merge.adoc:204-226",
+   "git-docs/Documentation/howto/revert-a-faulty-merge.adoc:93-112"
+  ]
+ },
+ {
+  "set": "tune2",
+  "id": "git-04",
+  "rank": 6,
+  "query": "What should I do if a big design debate on the mailing list stalls and nobody can tell whether people agree?",
+  "top": [
+   "git-docs/Documentation/SubmittingPatches:22-61",
+   "git-docs/Documentation/SubmittingPatches:91-131",
+   "git-docs/Documentation/SubmittingPatches:621-670",
+   "git-docs/Documentation/howto/coordinate-embargoed-releases.adoc:52-67",
+   "git-docs/Documentation/SubmittingPatches:571-588"
+  ]
+ },
+ {
+  "set": "tune2",
+  "id": "git-05",
+  "rank": 1,
+  "query": "How can a server-side hook see the extra strings the pusher supplied on the command line?",
+  "top": [
+   "git-docs/Documentation/githooks.adoc:426-463",
+   "git-docs/Documentation/githooks.adoc:282-318",
+   "git-docs/Documentation/git-push.adoc:206-224",
+   "git-docs/Documentation/git-send-pack.adoc:78-93",
+   "git-docs/Documentation/githooks.adoc:353-389"
+  ]
+ },
+ {
+  "set": "tune2",
+  "id": "git-06",
+  "rank": 1,
+  "query": "How can I make Git stamp each checked-out file with its content hash inside a keyword placeholder?",
+  "top": [
+   "git-docs/Documentation/gitattributes.adoc:392-428",
+   "git-docs/Documentation/gitattributes.adoc:658-713",
+   "git-docs/Documentation/RelNotes/1.5.2.adoc:21-33",
+   "git-docs/Documentation/gitattributes.adoc:460-498",
+   "git-docs/Documentation/gitattributes.adoc:499-528"
+  ]
+ },
+ {
+  "set": "tune2",
+  "id": "git-07",
+  "rank": 4,
+  "query": "Is it acceptable to send the Git project a patch that was written by a code-generating assistant?",
+  "top": [
+   "git-docs/Documentation/SubmittingPatches:236-251",
+   "git-docs/Documentation/SubmittingPatches:418-442",
+   "git-docs/Documentation/SubmittingPatches:538-570",
+   "git-docs/Documentation/SubmittingPatches:571-620",
+   "git-docs/Documentation/SubmittingPatches:510-524"
+  ]
+ },
+ {
+  "set": "tune2",
+  "id": "git-08",
+  "rank": 1,
+  "query": "How should I cite an older commit from a stable branch inside my own commit message?",
+  "top": [
+   "git-docs/Documentation/SubmittingPatches:394-442",
+   "git-docs/Documentation/pretty-formats.adoc:21-112",
+   "git-docs/Documentation/rev-list-options.adoc:335-357",
+   "git-docs/Documentation/MyFirstContribution.adoc:455-468",
+   "git-docs/Documentation/git-cherry-pick.adoc:63-81"
+  ]
+ },
+ {
+  "set": "tune2",
+  "id": "sqlite-01",
+  "rank": 1,
+  "query": "What causes the random byte generator to be seeded from the operating system instead of continuing from its own internal state?",
+  "top": [
+   "sqlite/sqlite3.c:3618-3640",
+   "sqlite/sqlite3.c:186818-186851",
+   "sqlite/sqlite3.c:1770-1781",
+   "sqlite/sqlite3.c:39155-39173",
+   "sqlite/sqlite3.c:59556-59570"
+  ]
+ },
+ {
+  "set": "tune2",
+  "id": "sqlite-02",
+  "rank": 1,
+  "query": "After how many failed attempts does a reader of the log-based journaling mode conclude another process is ignoring the locking rules?",
+  "top": [
+   "sqlite/sqlite3.c:68828-68863",
+   "sqlite/sqlite3.c:68797-68820",
+   "sqlite/sqlite3.c:63334-63349",
+   "sqlite/sqlite3.c:40896-40914",
+   "sqlite/sqlite3.c:69004-69017"
+  ]
+ },
+ {
+  "set": "tune2",
+  "id": "sqlite-03",
+  "rank": 1,
+  "query": "How does the compact binary encoding of JSON record the length of an element's content when it is too big for the first byte?",
+  "top": [
+   "sqlite/sqlite3.c:207879-207927",
+   "sqlite/sqlite3.c:211350-211361",
+   "sqlite/sqlite3.c:207950-207963",
+   "sqlite/sqlite3.c:207928-207938",
+   "sqlite/sqlite3.c:207866-207878"
+  ]
+ },
+ {
+  "set": "tune2",
+  "id": "sqlite-04",
+  "rank": 2,
+  "query": "How are cells redistributed among a page and its neighbours so they end up about equally full, and who handles an overflowing parent?",
+  "top": [
+   "sqlite/sqlite3.c:80691-80708",
+   "sqlite/sqlite3.c:79691-79715",
+   "sqlite/sqlite3.c:79731-79737",
+   "sqlite/sqlite3.c:80672-80685",
+   "sqlite/sqlite3.c:79786-79798"
+  ]
+ },
+ {
+  "set": "tune2",
+  "id": "sqlite-05",
+  "rank": 2,
+  "query": "Under what conditions is a leftover rollback file judged to need replaying after a crash?",
+  "top": [
+   "sqlite/sqlite3.c:63247-63267",
+   "sqlite/sqlite3.c:63144-63171",
+   "sqlite/sqlite3.c:60842-60856",
+   "sqlite/sqlite3.c:62292-62326",
+   "sqlite/sqlite3.c:62346-62368"
+  ]
+ },
+ {
+  "set": "tune2",
+  "id": "sqlite-06",
+  "rank": 1,
+  "query": "Why can a spatial index tree never be deeper than forty levels, and what is the minimum number of entries per node?",
+  "top": [
+   "sqlite/sqlite3.c:213708-213749",
+   "sqlite/sqlite3.c:214236-214254",
+   "sqlite/sqlite3.c:213817-213849",
+   "sqlite/sqlite3.c:217535-217551",
+   "sqlite/sqlite3.c:188792-188806"
+  ]
+ },
+ {
+  "set": "tune2",
+  "id": "origin-01",
+  "rank": 1,
+  "query": "A calculation of how quickly the slowest breeding big mammal would fill the world starting from a single pair.",
+  "top": [
+   "origin/origin-of-species.txt:2163-2184",
+   "origin/origin-of-species.txt:2196-2219",
+   "origin/origin-of-species.txt:13916-13926",
+   "origin/origin-of-species.txt:15034-15077",
+   "origin/origin-of-species.txt:2139-2150"
+  ]
+ },
+ {
+  "set": "tune2",
+  "id": "origin-02",
+  "rank": 1,
+  "query": "Which ant species is so dependent on captive workers that its masters starved when none were present?",
+  "top": [
+   "origin/origin-of-species.txt:6708-6740",
+   "origin/origin-of-species.txt:6816-6850",
+   "origin/origin-of-species.txt:6851-6862",
+   "origin/origin-of-species.txt:6761-6794",
+   "origin/origin-of-species.txt:6795-6804"
+  ]
+ },
+ {
+  "set": "tune2",
+  "id": "origin-03",
+  "rank": 1,
+  "query": "Why is it presumptuous to assume the maker of the eye reasoned like a human instrument builder, and what slow process is imagined instead?",
+  "top": [
+   "origin/origin-of-species.txt:5775-5810",
+   "origin/origin-of-species.txt:5728-5750",
+   "origin/origin-of-species.txt:6263-6274",
+   "origin/origin-of-species.txt:7224-7233",
+   "origin/origin-of-species.txt:5230-5252"
+  ]
+ },
+ {
+  "set": "tune2",
+  "id": "origin-04",
+  "rank": 5,
+  "query": "Description of how strikingly different the fancy pigeon breeds look, such as carrier beaks, tumblers, pouters and fantails.",
+  "top": [
+   "origin/origin-of-species.txt:13286-13309",
+   "origin/origin-of-species.txt:1044-1077",
+   "origin/origin-of-species.txt:4750-4760",
+   "origin/origin-of-species.txt:978-987",
+   "origin/origin-of-species.txt:868-878"
+  ]
+ },
+ {
+  "set": "tune2",
+  "id": "origin-05",
+  "rank": 1,
+  "query": "The comparison of the fossil record to a book of history with most volumes, pages and lines missing.",
+  "top": [
+   "origin/origin-of-species.txt:9361-9371",
+   "origin/origin-of-species.txt:8734-8745",
+   "origin/origin-of-species.txt:10256-10268",
+   "origin/origin-of-species.txt:13847-13857",
+   "origin/origin-of-species.txt:8840-8852"
+  ]
+ },
+ {
+  "set": "tune2",
+  "id": "rfc-01",
+  "rank": 2,
+  "query": "Can a server throw away a session that has sat idle for too long, and what is the shortest idle period it may use?",
+  "top": [
+   "rfc8881/rfc8881.txt:3741-3754",
+   "rfc8881/rfc8881.txt:3805-3832",
+   "rfc8881/rfc8881.txt:15305-15314",
+   "rfc8881/rfc8881.txt:8748-8760",
+   "rfc8881/rfc8881.txt:12992-13007"
+  ]
+ },
+ {
+  "set": "tune2",
+  "id": "rfc-02",
+  "rank": 1,
+  "query": "What error is returned when a retried request reuses the same slot and sequence numbers but has different content or a different user?",
+  "top": [
+   "rfc8881/rfc8881.txt:2784-2824",
+   "rfc8881/rfc8881.txt:17903-17926",
+   "rfc8881/rfc8881.txt:29812-29824",
+   "rfc8881/rfc8881.txt:28224-28236",
+   "rfc8881/rfc8881.txt:17880-17890"
+  ]
+ },
+ {
+  "set": "tune2",
+  "id": "rfc-03",
+  "rank": 2,
+  "query": "How does a client work out that a server's recall of a delegation overtook the reply to the request that granted it?",
+  "top": [
+   "rfc8881/rfc8881.txt:15491-15504",
+   "rfc8881/rfc8881.txt:2876-2887",
+   "rfc8881/rfc8881.txt:15427-15438",
+   "rfc8881/rfc8881.txt:9488-9502",
+   "rfc8881/rfc8881.txt:9612-9623"
+  ]
+ },
+ {
+  "set": "tune2",
+  "id": "rfc-04",
+  "rank": 1,
+  "query": "What are the trade-offs between choosing a short lease period versus a long one for the server?",
+  "top": [
+   "rfc8881/rfc8881.txt:8748-8786",
+   "rfc8881/rfc8881.txt:8399-8411",
+   "rfc8881/rfc8881.txt:12427-12452",
+   "rfc8881/rfc8881.txt:9561-9572",
+   "rfc8881/rfc8881.txt:8132-8143"
+  ]
+ },
+ {
+  "set": "tune2",
+  "id": "rfc-05",
+  "rank": 1,
+  "query": "Why might a read from a striped file immediately after extending it return end-of-file with no bytes, and how should the client treat that?",
+  "top": [
+   "rfc8881/rfc8881.txt:17185-17219",
+   "rfc8881/rfc8881.txt:23847-23891",
+   "rfc8881/rfc8881.txt:15231-15242",
+   "rfc8881/rfc8881.txt:24739-24750",
+   "rfc8881/rfc8881.txt:27152-27164"
+  ]
+ },
+ {
+  "set": "tune2",
+  "id": "meeting-01",
+  "rank": 1,
+  "query": "What date and time was finally agreed for switching over to the new managed database?",
+  "top": [
+   "text:1-12",
+   "text:55-78",
+   "text:49-54",
+   "text:13-20",
+   "text:79-87"
+  ]
+ },
+ {
+  "set": "tune2",
+  "id": "meeting-02",
+  "rank": 1,
+  "query": "Who decides whether to abort and revert if replication has not caught up at the ninety-minute mark?",
+  "top": [
+   "text:13-30",
+   "text:55-72",
+   "text:79-87",
+   "text:1-12",
+   "text:35-54"
+  ]
+ },
+ {
+  "set": "tune2",
+  "id": "meeting-03",
+  "rank": 1,
+  "query": "What was the final negotiated price for the log aggregation renewal and how much lower is it than their first quote?",
+  "top": [
+   "text:21-38",
+   "text:1-12",
+   "text:79-87",
+   "text:39-48",
+   "text:13-20"
+  ]
+ },
+ {
+  "set": "tune2",
+  "id": "incident-01",
+  "rank": 1,
+  "query": "Why was the internal certificate authority not renewed automatically before it ran out?",
+  "top": [
+   "text:25-38",
+   "text:52-67",
+   "text:39-51",
+   "text:20-24",
+   "text:68-73"
+  ]
+ },
+ {
+  "set": "tune2",
+  "id": "incident-02",
+  "rank": 1,
+  "query": "Why did the automated alert not lead anyone to respond in the first half hour?",
+  "top": [
+   "text:30-42",
+   "text:1-19",
+   "text:51-63",
+   "text:43-50",
+   "text:73-73"
+  ]
+ },
+ {
+  "set": "tune2",
+  "id": "incident-03",
+  "rank": 1,
+  "query": "Who is responsible for adding expiry alerts for the internal certificate authorities, and by what date?",
+  "top": [
+   "text:52-67",
+   "text:68-73",
+   "text:29-38",
+   "text:15-24",
+   "text:39-51"
+  ]
+ }
+]

@@ -1,0 +1,1053 @@
+{
+ "texts": {
+  "meeting": "Platform Engineering Weekly Sync - Transcript (auto-generated, lightly edited)\nDate: Tuesday, August 19\nAttendees: Marguerite Oyelaran (engineering director), Tomasz Wieczorek (data platform), Priya Raman (SRE), Dmitri Kowalczyk (security), Hannah Brightwater (finance partner), Luis Ferreira (search), Anwen Pryce (billing)\n\nMarguerite: Okay, let's get started. Four things on the list today: the database migration schedule, the vendor renewals, the on-call changes, and the search reindex. Hannah has to leave at half past, so if finance questions come up, flag them early. Tomasz, start us off with the migration, since everything else hangs off it.\n\nTomasz: Sure. Quick recap for anyone who missed last week. We are moving the orders database from the old self-managed Postgres cluster to the managed service. We did two rehearsals in staging. The first one, on August 5, took eleven hours, which was far too long, mostly because we replayed the whole write-ahead log instead of taking a fresh base snapshot. The second rehearsal, last Thursday, took three hours and forty minutes, and that is inside the window we promised to the support team.\n\nMarguerite: And the cutover itself? Last time I heard there were three candidate dates floating around.\n\nTomasz: Right, there were. The original proposal was Saturday, August 30, but that collides with the holiday weekend and half the support staff is out. Then someone suggested September 7, but that is the weekend of the customer conference and sales asked us not to touch anything that could affect demo environments. So after talking with Anwen and Priya yesterday, we settled on Sunday, September 14, starting at two in the morning Eastern. Maintenance banner goes up on September 9. That is the date I want written down in the notes, because it is the one that is actually committed.\n\nAnwen: Just to be clear for billing, September 14 is fine for us, but we need the invoice run to finish before the cutover. The monthly invoice run is on the 12th and usually completes in about six hours, so there is plenty of slack. What I do not want is the billing freeze, which starts October 3 for quarter close, overlapping with any cleanup work. So no decommissioning of the old cluster after October 1.\n\nTomasz: Understood. The old cluster stays read-only and warm for two weeks after cutover, then we take a final snapshot and shut it down on September 28, well before the freeze.\n\nMarguerite: Good. Priya, what about the rollback plan? If the cutover goes sideways at four in the morning, who is making the call?\n\nPriya: I wrote a first draft of the rollback runbook but I want to be honest that it was too long. Nobody is going to read twelve pages at four in the morning. Dmitri's team is going to review the access section, and I have asked Tomasz to trim the data section. But for ownership: I own the rollback runbook and the go or no-go call at the checkpoint, which is the ninety-minute mark. If replication lag is not under five seconds by then, we roll back. Tomasz owns the data validation checklist, and Luis owns the search runbook, which is a separate document and a separate cutover.\n\nDmitri: One security note on that. The rollback requires re-pointing the application at the old cluster credentials, and those secrets are scheduled for rotation on September 10. If we rotate before cutover, the rollback path breaks. I would like the rotation moved to September 16, after the cutover is stable.\n\nPriya: That works for me. I will update the runbook so the rotation date is not a hidden dependency.\n\nMarguerite: Dmitri, can you file that as a ticket so it is tracked? Okay. Let's move to vendors. Hannah, you have the numbers.\n\nHannah: I do. There are three renewals on the table this quarter. The first is the log aggregation vendor. Their list renewal quote was three hundred and forty-one thousand dollars for the year, which is up from two hundred and sixty thousand. Procurement pushed back, we pointed at the lower ingestion volumes after the sampling change, and the final negotiated number is two hundred and twelve thousand dollars for twelve months, a little over thirty-eight percent below their first quote. That is signed, as of Friday.\n\nMarguerite: That is a big improvement. And the others?\n\nHannah: The metrics and monitoring vendor is up for renewal in October. Their current contract is one hundred and forty-eight thousand dollars and they have indicated a modest increase of about six percent, so we are looking at roughly one hundred and fifty-seven thousand. We have not started negotiating. The third is the content delivery network, which renews in November at about ninety-one thousand dollars, flat to last year, because traffic is flat.\n\nLuis: On the monitoring contract, can we ask for a longer commitment in exchange for a lower rate? Search alone is paying for a lot of custom metrics.\n\nHannah: We can ask. Their pattern is to offer a ten percent discount for a three-year term, but I would be careful, because the migration might change which metrics we need. I would rather do one year and revisit.\n\nMarguerite: Agreed. One year. Let's not lock ourselves in while the architecture is moving. Okay, on-call. Priya.\n\nPriya: Two changes. First, we are splitting the single platform rotation into two: a primary for the application tier and a primary for data systems. The data rotation starts on September 1 with four people, Tomasz, and three folks from his team. Second, we are retiring the old escalation policy that routes to the shared inbox. It has been a source of confusion. Anything that used to page the shared inbox will page the data primary instead, and if nobody acknowledges within ten minutes, it escalates to the engineering manager on duty.\n\nDmitri: Is the compensation policy for the second rotation settled? People keep asking.\n\nMarguerite: It is with HR. I expect an answer by the end of the month and I will share it in the channel. Please do not promise anything before then.\n\nHannah: Before I drop off, the on-call stipend is budgeted at the same level as last year, so no new line item unless HR changes the structure.\n\nMarguerite: Thanks, Hannah. Last item: the search reindex. Luis.\n\nLuis: The reindex is separate from the database cutover, and I want to keep it that way. We need to rebuild the search index with the new analyzer, which improves matching for compound words. The full rebuild takes about nine hours on the current cluster. Plan is Sunday, September 21, a week after the database cutover, so that if there is any fallout from the migration we are not debugging two things at once. We will keep serving from the old index until the new one is verified, so there is no downtime, only a short period of stale results for newly created orders.\n\nMarguerite: Any reason to go earlier?\n\nLuis: No. A one-week gap is a feature. If we do both in the same weekend and something is slow, nobody knows which change caused it.\n\nTomasz: Agreed. And for what it is worth, the database cutover has a hard dependency on the connection pooler upgrade, which Priya's team finished last week. So that is not a risk anymore.\n\nPriya: Correct, the pooler is on the new version everywhere as of Wednesday.\n\nAnwen: One more question on billing. Do the reconciliation jobs run against the new database or the old one during the two-week warm period?\n\nTomasz: The new one. The old cluster is only there for rollback and for ad-hoc reads, and we will block writes at the network level so nobody accidentally uses it.\n\nAnwen: Great. Then I will point the nightly reconciliation at the new endpoint on the 14th.\n\nMarguerite: Before the summary, one communications point. Hannah is gone, but the support lead asked me to relay it. They want a customer notice at least five business days before the cutover, a reminder the day before, and a status page entry that goes live when the banner does. They also asked that the notice mention only the maintenance window and not the technical details, because last time a post about \"replication\" generated forty tickets from people who thought their data was being copied somewhere.\n\nTomasz: That is easy. The notice goes out on September 5, which is nine days ahead, so we clear the five-day requirement comfortably. The reminder goes out the evening of the 13th.\n\nDmitri: Related to comms, we should decide who can authorize an extension of the maintenance window. During the August rehearsal people kept saying \"just another thirty minutes\" and nobody owned the decision.\n\nPriya: That is the same call as go or no-go. I will write it in the runbook: if the cutover is not verified by the two-hour-thirty mark, the window is not extended, we roll back. The status page text for that case is already drafted.\n\nLuis: Can I add one thing on testing? The load test for the new search analyzer used a copy of production queries from June. I would like to refresh it with August traffic because the mix of product categories changed after the summer promotion. That is a half-day task and it does not block anything, so I will do it next week.\n\nMarguerite: Fine, not blocking. Anwen, anything else from billing?\n\nAnwen: Only a reminder that the tax-rate table update ships on September 18, in between the cutover and the reindex. It is a small config change, but if anything looks odd in invoices that week, check that first before blaming the migration.\n\nMarguerite: Let me summarize actions. Tomasz trims the data section of the runbook and finalizes the validation checklist by September 2. Priya updates the rollback runbook with the rotation dependency and circulates it by September 5. Dmitri files the ticket to move secret rotation to September 16. Hannah sends the signed log vendor agreement to legal for filing. Luis confirms the reindex capacity with the infrastructure team. Anything else?\n\nPriya: Only that I want a dry run of the rollback, not just the forward migration, before the banner goes up.\n\nMarguerite: Add that. Tomasz, can you schedule it for the week of September 1?\n\nTomasz: Will do.\n\nMarguerite: Okay, thanks everyone. Same time next week.\n",
+  "incident": "Incident Review: Checkout and Order Lookup Outage on March 11\nStatus: Final. Severity: SEV-1. Authors: Rosalind Achterberg (incident commander), Jamal Whitcombe (service mesh), Keiko Tanabe (observability). Review meeting held March 18. This review is blameless: it describes what the systems and processes did, not who should have done better.\n\nSummary\n\nBetween 09:12 and 11:07 UTC on March 11, roughly 62 percent of checkout attempts and nearly all order lookups failed with gateway errors. Browsing, search, and account pages continued to work throughout. About 18,400 customers saw an error at least once, and we estimate 2,900 abandoned carts that would otherwise have converted. No data was lost or corrupted, and no payment was charged twice. The impact ended when the expired certificate was replaced and the gateways were restarted in a rolling fashion.\n\nCustomer Impact\n\nCustomers who reached the payment step saw a generic \"Something went wrong\" page. Customers using the mobile app saw a retry spinner for up to thirty seconds before an error. Support received 411 contacts during the window, about four times the normal rate for a Tuesday morning. Partners that call our order lookup API from their own systems received HTTP 502 responses and several of them paged their own on-call engineers. We have contacted all affected partners directly.\n\nTimeline (all times UTC)\n\n09:12 The first failed requests appear in the gateway logs. The failures are intermittent at first because only some gateway replicas had already reloaded the trust bundle.\n09:20 Error rate for checkout crosses 30 percent. An automated alert fires for elevated gateway errors.\n09:21 The alert is delivered to the pager schedule named \"storefront-oncall-legacy\". Nobody is on that schedule. No acknowledgment is recorded.\n09:48 A support engineer posts in the incident channel that customers are reporting failed checkouts. This is the first human report.\n09:53 Rosalind is paged manually and becomes incident commander. The first hypothesis is a bad deploy, because a release went out at 08:40.\n10:05 The release is rolled back. Error rates do not change. The rollback costs us about twelve minutes and rules out the deploy.\n10:19 Jamal joins and notices that the TLS handshake errors between the edge gateways and the order service all mention an unknown issuer.\n10:31 The intermediate certificate authority used by the internal service mesh is found to have expired at 09:00. Leaf certificates issued by it were still valid, but the replicas that restarted after 09:00 refused to trust the chain.\n10:44 A new intermediate certificate is generated and signed by the root offline authority, which requires two key custodians. One custodian is in a different time zone and needs about twenty minutes to be reached.\n10:58 The new bundle is distributed. Rolling restart of the gateways begins.\n11:07 Error rate returns to baseline. Incident declared mitigated.\n11:40 Incident closed after thirty minutes of stable metrics.\n\nRoot Cause\n\nThe root cause was the expiry of the intermediate certificate authority that signs the internal service mesh certificates. The certificate was issued three years ago with a three-year lifetime. A scheduled renewal job exists for this certificate, but the job authenticates to the signing service with an API token that was rotated in November, and the job's copy of the token was not updated. The job has been failing silently since then, because failures of that job do not generate an alert, only a log line. When the certificate expired, replicas that restarted afterward could no longer verify the chain. Because replicas reload their trust bundle only on restart, the failures spread gradually as autoscaling replaced instances, which explains why the first errors were intermittent.\n\nIt is worth separating this from two similar-looking events. The customer-facing TLS certificates on the public domains are renewed automatically by a different system and were healthy throughout. In January we had an outage caused by an expired DNS delegation record, which also presented as gateway errors, but that was a different component with a different owner, and the fixes from that review did not cover internal certificate authorities.\n\nWhy It Took 41 Minutes to Notice a Human\n\nThe automated alert did fire, at 09:20, eight minutes after the first errors. It was routed to the pager schedule \"storefront-oncall-legacy\", which belongs to a team that was reorganized last autumn. The schedule still existed in the paging tool, but it had no members, so the page went nowhere and no one received an escalation. The alert policy that points to it was never updated during the reorganization. Separately, the synthetic monitor that probes the site every minute only loads the public landing page, which stayed healthy, so it did not corroborate the alert. We learned about the outage from a customer-facing employee, not from our own tooling, at 09:48.\n\nWhy Recovery Took Another 79 Minutes\n\nThree factors extended the incident after a human was engaged. First, the initial hypothesis focused on the 08:40 deploy, and the rollback consumed twelve minutes. Second, the error message in the gateway logs said \"unknown issuer\", which is easy to misread as a problem with the client certificate or a missing public root, so it took a while to realize that the internal intermediate had expired. Third, issuing a new intermediate requires two key custodians present, and the process document listed the wrong contact for one of them, so we lost roughly twenty minutes finding the right person.\n\nWhat Went Well\n\nThe gateways kept serving cached static content, so browsing and search stayed available. The incident channel had a clear commander within five minutes of the page. Support posted accurate holding statements every thirty minutes, and the status page was updated at 10:10. The rolling restart caused no additional errors.\n\nWhat Went Poorly\n\nFailures of the renewal job were invisible. The alert routing was stale. Our runbook for certificate problems covered only the public certificates. There was no documented procedure for the internal authority, and the custodian list was out of date.\n\nComparison with Earlier Incidents\n\nThis is the third gateway-related incident this year, and the reviews have reached different conclusions each time. On January 9 an expired DNS delegation record caused resolution failures for the payments subdomain for 47 minutes. The fix was a calendar-based reminder and a monitor on delegation expiry. On February 2 a misconfigured rate limit rejected traffic from one partner for 22 minutes, and the fix was a staging check for limit changes. Neither incident involved certificates, the pager routing problem, or the renewal job. The common thread is not the component but the absence of expiry and configuration checks for things that are changed rarely. We recommend treating any value with an expiry date as an asset that needs an owner, a monitor, and a renewal drill.\n\nKey Metrics\n\nTime to detect by automation: 8 minutes. Time to first human awareness: 36 minutes after the first error. Time to incident commander engaged: 41 minutes after the first error. Time to identify cause: 79 minutes after the first error. Time to mitigate: 115 minutes after the first error. The alert-to-acknowledgment gap is the number we most want to shrink, since an acknowledged page at 09:21 would likely have cut the incident by more than an hour.\n\nOpen Questions\n\nWe have not yet decided whether to shorten the lifetime of the internal authority to one year so that renewal becomes routine rather than a once-every-three-years event. Jamal argues for shorter lifetimes with automation. Marcus prefers keeping the long lifetime and adding a rigorous drill. We will decide after the monitoring work is in place. We also have not determined whether any replicas cached the expired chain beyond the rolling restart; the telemetry suggests not, but we will confirm during the next scheduled maintenance.\n\nAction Items\n\n1. Add expiry monitoring for every internal certificate authority and intermediate, with alerts at 60, 30, and 14 days before expiry. Owner: Jamal Whitcombe. Due: April 4.\n2. Fix the renewal job's token handling so it reads credentials from the secrets manager instead of a stored copy, and make job failures page the owning team. Owner: Keiko Tanabe. Due: March 28.\n3. Audit every alert policy for references to pager schedules with no members, and remove or reassign them. Owner: Rosalind Achterberg. Due: April 11.\n4. Extend the synthetic monitor to complete a test checkout against a sandbox merchant account every five minutes. Owner: Keiko Tanabe. Due: April 25.\n5. Update the key custodian list and run a drill of the intermediate reissue procedure, timing each step. Owner: Marcus Delacroix. Due: May 2.\n6. Add a section to the certificate runbook covering internal authorities, including the \"unknown issuer\" symptom and how to tell it apart from a client certificate problem. Owner: Jamal Whitcombe. Due: April 18.\n7. Change the gateways to reload the trust bundle periodically so an expired authority fails everywhere at once rather than spreading slowly. Owner: Priyanka Sethi. Due: June 6.\n\nLessons Learned\n\nSilent failure in a scheduled job is a reliability risk in the same way a missing alert is. Ownership of alert routing has to follow organizational changes. And a slow, intermittent onset can make a global cause, such as an expired authority, look like a local one, such as a bad deploy. We will review again in sixty days to confirm the action items have landed.\n"
+ },
+ "evals": [
+  {
+   "id": "t3code-01",
+   "target": "t3code",
+   "query": "How many files can an invited viewer attach to one message, and what is the cap on uploads waiting for approval?",
+   "answers": [
+    {
+     "file": "t3code/docs/user/guest-links.md",
+     "start": 18,
+     "end": 20
+    }
+   ],
+   "why": "Guest links doc bullet giving attachment count and size limits.",
+   "paraphrase": true,
+   "wordings": [
+    "MAX_ATTACHMENTS",
+    "guest upload",
+    "pending approval limit",
+    "attachment cap"
+   ]
+  },
+  {
+   "id": "t3code-02",
+   "target": "t3code",
+   "query": "How big does the app assume a model's memory is when the vendor does not say, and how are pictures counted?",
+   "answers": [
+    {
+     "file": "t3code/docs/user/portable-handoffs.md",
+     "start": 18,
+     "end": 19
+    }
+   ],
+   "why": "Fallback estimates bullet: 128k window, reserve, tokens per byte/image/attachment.",
+   "paraphrase": true,
+   "wordings": [
+    "default context window",
+    "token estimate image",
+    "contextWindow fallback",
+    "tokens per image"
+   ]
+  },
+  {
+   "id": "t3code-03",
+   "target": "t3code",
+   "query": "Which takes priority when a request carries both an entity tag check and a last-modified date check for caching?",
+   "answers": [
+    {
+     "file": "t3code/apps/server/src/httpConditional.ts",
+     "start": 14,
+     "end": 30
+    }
+   ],
+   "why": "matchesConditionalHeaders: If-None-Match takes precedence over If-Modified-Since.",
+   "paraphrase": true,
+   "wordings": [
+    "If-None-Match",
+    "If-Modified-Since",
+    "304 Not Modified",
+    "conditional request precedence"
+   ]
+  },
+  {
+   "id": "t3code-04",
+   "target": "t3code",
+   "query": "Why am I asked every time an agent pushes while local git hooks would run, and is there an always allow option?",
+   "answers": [
+    {
+     "file": "t3code/docs/user/permission-modes.md",
+     "start": 16,
+     "end": 22
+    }
+   ],
+   "why": "Section on git push hooks below Full access.",
+   "paraphrase": false,
+   "wordings": [
+    "git push approval",
+    "pre-push hooks",
+    "always allow",
+    "approval prompt"
+   ]
+  },
+  {
+   "id": "t3code-05",
+   "target": "t3code",
+   "query": "How do we strip embedded passwords and tokens from a repository remote address before showing or storing it?",
+   "answers": [
+    {
+     "file": "t3code/packages/shared/src/cloneUrl.ts",
+     "start": 36,
+     "end": 58
+    }
+   ],
+   "why": "withoutRemoteUrlCredentials and its doc comment.",
+   "paraphrase": true,
+   "wordings": [
+    "sanitize remote URL",
+    "redact credentials",
+    "userinfo token",
+    "git remote url"
+   ]
+  },
+  {
+   "id": "t3code-06",
+   "target": "t3code",
+   "query": "Is usage data collection automatically switched off when running in continuous integration, and how do I force it back on?",
+   "answers": [
+    {
+     "file": "t3code/docs/user/telemetry.md",
+     "start": 9,
+     "end": 12
+    }
+   ],
+   "why": "Disable telemetry section: CI environments disable by default unless enabled.",
+   "paraphrase": true,
+   "wordings": [
+    "telemetry disabled CI",
+    "CI env var",
+    "analytics opt-in",
+    "T3CODE_TELEMETRY"
+   ]
+  },
+  {
+   "id": "t3code-07",
+   "target": "t3code",
+   "query": "When is it acceptable to send an upstream server credential over plain http instead of https?",
+   "answers": [
+    {
+     "file": "t3code/apps/server/src/mcp/mcpUpstreamDestination.ts",
+     "start": 10,
+     "end": 20
+    }
+   ],
+   "why": "parseCredentialDestination: HTTPS anywhere, plain HTTP only to loopback, no userinfo.",
+   "paraphrase": false,
+   "wordings": [
+    "insecure http allowed",
+    "loopback localhost",
+    "bearer token over http",
+    "assertSecureUrl"
+   ]
+  },
+  {
+   "id": "t3code-08",
+   "target": "t3code",
+   "query": "Why are large pasted screenshots scaled down to a maximum side length before being sent to the model?",
+   "answers": [
+    {
+     "file": "t3code/packages/client-runtime/src/imageAttachmentSize.ts",
+     "start": 1,
+     "end": 28
+    }
+   ],
+   "why": "Comment explains Anthropic rejects images over 2000px beyond 20 images; fit function.",
+   "paraphrase": true,
+   "wordings": [
+    "image resize max dimension",
+    "downscale screenshot",
+    "clipboard paste image",
+    "maxEdge pixels"
+   ]
+  },
+  {
+   "id": "t3code-09",
+   "target": "t3code",
+   "query": "What do I need so the app keeps running unattended on Linux, Mac and Windows hosts after I log out?",
+   "answers": [
+    {
+     "file": "t3code/docs/user/background-service.md",
+     "start": 39,
+     "end": 45
+    }
+   ],
+   "why": "Platform support section for the background service.",
+   "paraphrase": true,
+   "wordings": [
+    "systemd service",
+    "launchd plist",
+    "Windows service",
+    "headless server daemon"
+   ]
+  },
+  {
+   "id": "t3code-10",
+   "target": "t3code",
+   "query": "How do we stop a loading label from flashing on screen for a split second and then disappearing?",
+   "answers": [
+    {
+     "file": "t3code/packages/client-runtime/src/delayedStatus.ts",
+     "start": 1,
+     "end": 60
+    }
+   ],
+   "why": "Delayed status state machine: show after delay, hold minimum visible time.",
+   "paraphrase": true,
+   "wordings": [
+    "spinner delay",
+    "debounce loading state",
+    "minimum display time",
+    "flicker"
+   ]
+  },
+  {
+   "id": "t3code-11",
+   "target": "t3code",
+   "query": "How should a label that says 1 thread versus 3 threads be written so translations get proper plural handling?",
+   "answers": [
+    {
+     "file": "t3code/docs/internals/14_i18n.md",
+     "start": 30,
+     "end": 30
+    }
+   ],
+   "why": "Writing strings: plurals bullet with plural/part and count variable guidance.",
+   "paraphrase": false,
+   "wordings": [
+    "ICU plural",
+    "pluralization i18n",
+    "one other",
+    "Intl.PluralRules"
+   ]
+  },
+  {
+   "id": "t3code-12",
+   "target": "t3code",
+   "query": "How far down inside a project folder does the app search for nested source control repositories on its own?",
+   "answers": [
+    {
+     "file": "t3code/docs/user/multi-repo-projects.md",
+     "start": 11,
+     "end": 13
+    }
+   ],
+   "why": "Discovery section: one level down plus one deeper in non-repo folders.",
+   "paraphrase": true,
+   "wordings": [
+    "nested git repositories discovery",
+    "scan depth",
+    "maxDepth",
+    "workspace repo detection"
+   ]
+  },
+  {
+   "id": "caddy-01",
+   "target": "caddy",
+   "query": "How does a flaky backend get remembered as failing for only a limited period and then forgiven again?",
+   "answers": [
+    {
+     "file": "caddy/modules/caddyhttp/reverseproxy/healthchecks.go",
+     "start": 588,
+     "end": 645
+    },
+    {
+     "file": "caddy/modules/caddyhttp/reverseproxy/healthchecks.go",
+     "start": 232,
+     "end": 240
+    }
+   ],
+   "why": "countFailure counts a failure then forgets it after fail_duration; config doc.",
+   "paraphrase": true,
+   "wordings": [
+    "passive health checks",
+    "fail_duration",
+    "max_fails",
+    "unhealthy upstream"
+   ]
+  },
+  {
+   "id": "caddy-02",
+   "target": "caddy",
+   "query": "How is a returning visitor kept on the same backend using a signed browser cookie, and what if that backend is gone?",
+   "answers": [
+    {
+     "file": "caddy/modules/caddyhttp/reverseproxy/selectionpolicies.go",
+     "start": 665,
+     "end": 720
+    }
+   ],
+   "why": "CookieHashSelection.Select.",
+   "paraphrase": true,
+   "wordings": [
+    "lb_policy cookie",
+    "sticky session",
+    "HMAC signed cookie",
+    "fallback policy"
+   ]
+  },
+  {
+   "id": "caddy-03",
+   "target": "caddy",
+   "query": "What status code and target does the automatic upgrade from plain http to secure use, and when is a port number appended?",
+   "answers": [
+    {
+     "file": "caddy/modules/caddyhttp/autohttps.go",
+     "start": 544,
+     "end": 575
+    }
+   ],
+   "why": "makeRedirRoute builds a 308 redirect and only appends non-standard ports.",
+   "paraphrase": true,
+   "wordings": [
+    "automatic HTTPS redirect",
+    "308 Permanent Redirect",
+    "HTTPS port",
+    "Location header"
+   ]
+  },
+  {
+   "id": "caddy-04",
+   "target": "caddy",
+   "query": "What happens to the stored running configuration if applying a newly submitted one fails partway?",
+   "answers": [
+    {
+     "file": "caddy/caddy.go",
+     "start": 245,
+     "end": 273
+    }
+   ],
+   "why": "changeConfig restores old raw config on failure.",
+   "paraphrase": true,
+   "wordings": [
+    "config rollback",
+    "admin API load",
+    "autosave.json",
+    "revert on error"
+   ]
+  },
+  {
+   "id": "caddy-05",
+   "target": "caddy",
+   "query": "What is the smallest response size that gets compressed, and where is that threshold enforced while writing?",
+   "answers": [
+    {
+     "file": "caddy/modules/caddyhttp/encode/encode.go",
+     "start": 55,
+     "end": 56
+    },
+    {
+     "file": "caddy/modules/caddyhttp/encode/encode.go",
+     "start": 699,
+     "end": 700
+    },
+    {
+     "file": "caddy/modules/caddyhttp/encode/encode.go",
+     "start": 397,
+     "end": 412
+    }
+   ],
+   "why": "MinLength field, default of 512, and the check in Write.",
+   "paraphrase": true,
+   "wordings": [
+    "gzip min_length",
+    "encode handler",
+    "responseWriter WriteHeader",
+    "minimum length 512"
+   ]
+  },
+  {
+   "id": "caddy-06",
+   "target": "caddy",
+   "query": "How does the file server pick a precompressed sidecar file and what header does it add for caches?",
+   "answers": [
+    {
+     "file": "caddy/modules/caddyhttp/fileserver/staticfiles.go",
+     "start": 466,
+     "end": 530
+    }
+   ],
+   "why": "ServeHTTP precompressed lookup and Vary: Accept-Encoding.",
+   "paraphrase": false,
+   "wordings": [
+    "precompressed .gz .br",
+    "file_server precompressed",
+    "Vary Accept-Encoding",
+    "Content-Encoding"
+   ]
+  },
+  {
+   "id": "caddy-07",
+   "target": "caddy",
+   "query": "How can a time span in the config be given as a number of days when Go's own parser has no such unit?",
+   "answers": [
+    {
+     "file": "caddy/caddy.go",
+     "start": 884,
+     "end": 914
+    }
+   ],
+   "why": "ParseDuration adds the d unit.",
+   "paraphrase": true,
+   "wordings": [
+    "caddy.Duration",
+    "ParseDuration days",
+    "d suffix",
+    "duration unmarshal"
+   ]
+  },
+  {
+   "id": "caddy-08",
+   "target": "caddy",
+   "query": "How does the server decide whether the connecting peer is a proxy it trusts and then pull out the original visitor address?",
+   "answers": [
+    {
+     "file": "caddy/modules/caddyhttp/server.go",
+     "start": 1864,
+     "end": 1916
+    },
+    {
+     "file": "caddy/modules/caddyhttp/server.go",
+     "start": 1926,
+     "end": 1968
+    }
+   ],
+   "why": "determineTrustedProxy and trustedRealClientIP.",
+   "paraphrase": true,
+   "wordings": [
+    "trusted_proxies",
+    "client_ip",
+    "X-Forwarded-For",
+    "CIDR ranges"
+   ]
+  },
+  {
+   "id": "git-01",
+   "target": "git-docs",
+   "query": "Why do I keep re-resolving the same conflicts when I repeatedly fold a long-running branch into main by flattening its commits?",
+   "answers": [
+    {
+     "file": "git-docs/Documentation/gitfaq.adoc",
+     "start": 367,
+     "end": 394
+    }
+   ],
+   "why": "gitfaq squash merge problems.",
+   "paraphrase": true,
+   "wordings": [
+    "squash merge repeated conflicts",
+    "long-lived branch",
+    "rerere",
+    "merge vs squash"
+   ]
+  },
+  {
+   "id": "git-02",
+   "target": "git-docs",
+   "query": "Will raising http.postBuffer fix my failing pushes over HTTPS, and what does it cost in memory?",
+   "answers": [
+    {
+     "file": "git-docs/Documentation/gitfaq.adoc",
+     "start": 28,
+     "end": 48
+    }
+   ],
+   "why": "gitfaq http.postBuffer.",
+   "paraphrase": false,
+   "wordings": [
+    "http.postBuffer",
+    "HTTP 411 chunked",
+    "large push fails",
+    "RPC failed"
+   ]
+  },
+  {
+   "id": "git-03",
+   "target": "git-docs",
+   "query": "I changed a line on two branches and undid it on one of them, so why does merging still bring the change back?",
+   "answers": [
+    {
+     "file": "git-docs/Documentation/gitfaq.adoc",
+     "start": 396,
+     "end": 415
+    }
+   ],
+   "why": "gitfaq revert on one branch merge.",
+   "paraphrase": true,
+   "wordings": [
+    "revert merge",
+    "criss-cross",
+    "merge base",
+    "reintroduces change"
+   ]
+  },
+  {
+   "id": "git-04",
+   "target": "git-docs",
+   "query": "What should I do if a big design debate on the mailing list stalls and nobody can tell whether people agree?",
+   "answers": [
+    {
+     "file": "git-docs/Documentation/DecisionMaking.adoc",
+     "start": 39,
+     "end": 43
+    }
+   ],
+   "why": "DecisionMaking: restart with an RFC patch series.",
+   "paraphrase": true,
+   "wordings": [
+    "mailing list discussion",
+    "consensus",
+    "summarize thread",
+    "SubmittingPatches"
+   ]
+  },
+  {
+   "id": "git-05",
+   "target": "git-docs",
+   "query": "How can a server-side hook see the extra strings the pusher supplied on the command line?",
+   "answers": [
+    {
+     "file": "git-docs/Documentation/githooks.adoc",
+     "start": 290,
+     "end": 297
+    },
+    {
+     "file": "git-docs/Documentation/githooks.adoc",
+     "start": 439,
+     "end": 446
+    }
+   ],
+   "why": "pre-receive and post-receive describe GIT_PUSH_OPTION env variables.",
+   "paraphrase": true,
+   "wordings": [
+    "push options",
+    "GIT_PUSH_OPTION_COUNT",
+    "receive.advertisePushOptions",
+    "pre-receive hook"
+   ]
+  },
+  {
+   "id": "git-06",
+   "target": "git-docs",
+   "query": "How can I make Git stamp each checked-out file with its content hash inside a keyword placeholder?",
+   "answers": [
+    {
+     "file": "git-docs/Documentation/gitattributes.adoc",
+     "start": 395,
+     "end": 403
+    }
+   ],
+   "why": "gitattributes ident.",
+   "paraphrase": true,
+   "wordings": [
+    "ident attribute",
+    "$Id$",
+    "gitattributes",
+    "filter smudge clean"
+   ]
+  },
+  {
+   "id": "git-07",
+   "target": "git-docs",
+   "query": "Is it acceptable to send the Git project a patch that was written by a code-generating assistant?",
+   "answers": [
+    {
+     "file": "git-docs/Documentation/SubmittingPatches",
+     "start": 580,
+     "end": 606
+    }
+   ],
+   "why": "SubmittingPatches AI policy.",
+   "paraphrase": true,
+   "wordings": [
+    "AI generated patch",
+    "LLM assistant",
+    "Signed-off-by DCO",
+    "code generating tools policy"
+   ]
+  },
+  {
+   "id": "git-08",
+   "target": "git-docs",
+   "query": "How should I cite an older commit from a stable branch inside my own commit message?",
+   "answers": [
+    {
+     "file": "git-docs/Documentation/SubmittingPatches",
+     "start": 396,
+     "end": 430
+    }
+   ],
+   "why": "SubmittingPatches commit reference format.",
+   "paraphrase": true,
+   "wordings": [
+    "commit reference format",
+    "git show -s --pretty=reference",
+    "abbreviated hash date subject",
+    "cite commit"
+   ]
+  },
+  {
+   "id": "sqlite-01",
+   "target": "sqlite/sqlite3.c",
+   "query": "What causes the random byte generator to be seeded from the operating system instead of continuing from its own internal state?",
+   "answers": [
+    {
+     "file": "sqlite/sqlite3.c",
+     "start": 3618,
+     "end": 3639
+    },
+    {
+     "file": "sqlite/sqlite3.c",
+     "start": 34533,
+     "end": 34604
+    }
+   ],
+   "why": "API doc and implementation of sqlite3_randomness seeding rules.",
+   "paraphrase": true,
+   "wordings": [
+    "sqlite3_randomness",
+    "PRNG reseed",
+    "xRandomness",
+    "isInit"
+   ]
+  },
+  {
+   "id": "sqlite-02",
+   "target": "sqlite/sqlite3.c",
+   "query": "After how many failed attempts does a reader of the log-based journaling mode conclude another process is ignoring the locking rules?",
+   "answers": [
+    {
+     "file": "sqlite/sqlite3.c",
+     "start": 68798,
+     "end": 68821
+    },
+    {
+     "file": "sqlite/sqlite3.c",
+     "start": 68846,
+     "end": 68855
+    }
+   ],
+   "why": "walTryBeginRead retry counter and SQLITE_PROTOCOL after limit.",
+   "paraphrase": true,
+   "wordings": [
+    "WAL read retry",
+    "WAL_RETRY_PROTOCOL_LIMIT",
+    "walTryBeginRead",
+    "SQLITE_PROTOCOL"
+   ]
+  },
+  {
+   "id": "sqlite-03",
+   "target": "sqlite/sqlite3.c",
+   "query": "How does the compact binary encoding of JSON record the length of an element's content when it is too big for the first byte?",
+   "answers": [
+    {
+     "file": "sqlite/sqlite3.c",
+     "start": 207912,
+     "end": 207938
+    }
+   ],
+   "why": "JSONB header size encoding explanation.",
+   "paraphrase": true,
+   "wordings": [
+    "JSONB header",
+    "size bytes encoding",
+    "jsonbPayloadSize",
+    "element type nibble"
+   ]
+  },
+  {
+   "id": "sqlite-04",
+   "target": "sqlite/sqlite3.c",
+   "query": "How are cells redistributed among a page and its neighbours so they end up about equally full, and who handles an overflowing parent?",
+   "answers": [
+    {
+     "file": "sqlite/sqlite3.c",
+     "start": 79692,
+     "end": 79729
+    }
+   ],
+   "why": "balance_nonroot header comment.",
+   "paraphrase": true,
+   "wordings": [
+    "balance_nonroot",
+    "balance_quick",
+    "redistribute cells siblings",
+    "apCell"
+   ]
+  },
+  {
+   "id": "sqlite-05",
+   "target": "sqlite/sqlite3.c",
+   "query": "Under what conditions is a leftover rollback file judged to need replaying after a crash?",
+   "answers": [
+    {
+     "file": "sqlite/sqlite3.c",
+     "start": 63145,
+     "end": 63174
+    }
+   ],
+   "why": "hasHotJournal header comment listing criteria.",
+   "paraphrase": true,
+   "wordings": [
+    "hot journal",
+    "hasHotJournal",
+    "pager_playback",
+    "journal header"
+   ]
+  },
+  {
+   "id": "sqlite-06",
+   "target": "sqlite/sqlite3.c",
+   "query": "Why can a spatial index tree never be deeper than forty levels, and what is the minimum number of entries per node?",
+   "answers": [
+    {
+     "file": "sqlite/sqlite3.c",
+     "start": 213716,
+     "end": 213736
+    }
+   ],
+   "why": "R-tree node min cells and depth bound comment.",
+   "paraphrase": true,
+   "wordings": [
+    "RTREE_MAX_DEPTH",
+    "rtree 40 levels",
+    "min cells per node",
+    "rtree.c"
+   ]
+  },
+  {
+   "id": "origin-01",
+   "target": "origin/origin-of-species.txt",
+   "query": "A calculation of how quickly the slowest breeding big mammal would fill the world starting from a single pair.",
+   "answers": [
+    {
+     "file": "origin/origin-of-species.txt",
+     "start": 2161,
+     "end": 2175
+    }
+   ],
+   "why": "Elephant increase estimate and other examples of geometric increase.",
+   "paraphrase": true,
+   "wordings": [
+    "elephant",
+    "slowest breeder",
+    "geometrical ratio of increase",
+    "fifteen million elephants"
+   ]
+  },
+  {
+   "id": "origin-02",
+   "target": "origin/origin-of-species.txt",
+   "query": "Which ant species is so dependent on captive workers that its masters starved when none were present?",
+   "answers": [
+    {
+     "file": "origin/origin-of-species.txt",
+     "start": 6708,
+     "end": 6727
+    }
+   ],
+   "why": "Formica rufescens passage on Huber's observations.",
+   "paraphrase": true,
+   "wordings": [
+    "Formica sanguinea",
+    "slave-making ants",
+    "Formica rufescens",
+    "slaves"
+   ]
+  },
+  {
+   "id": "origin-03",
+   "target": "origin/origin-of-species.txt",
+   "query": "Why is it presumptuous to assume the maker of the eye reasoned like a human instrument builder, and what slow process is imagined instead?",
+   "answers": [
+    {
+     "file": "origin/origin-of-species.txt",
+     "start": 5798,
+     "end": 5823
+    }
+   ],
+   "why": "Eye and telescope analogy paragraph.",
+   "paraphrase": true,
+   "wordings": [
+    "eye organ of extreme perfection",
+    "spectacle maker",
+    "optical instrument",
+    "natural selection slow"
+   ]
+  },
+  {
+   "id": "origin-04",
+   "target": "origin/origin-of-species.txt",
+   "query": "Description of how strikingly different the fancy pigeon breeds look, such as carrier beaks, tumblers, pouters and fantails.",
+   "answers": [
+    {
+     "file": "origin/origin-of-species.txt",
+     "start": 873,
+     "end": 901
+    }
+   ],
+   "why": "Pigeon breed diversity paragraph.",
+   "paraphrase": false,
+   "wordings": [
+    "fancy pigeons",
+    "carriers tumblers pouters fantails",
+    "rock-pigeon descent",
+    "domestic breeds"
+   ]
+  },
+  {
+   "id": "origin-05",
+   "target": "origin/origin-of-species.txt",
+   "query": "The comparison of the fossil record to a book of history with most volumes, pages and lines missing.",
+   "answers": [
+    {
+     "file": "origin/origin-of-species.txt",
+     "start": 9363,
+     "end": 9378
+    }
+   ],
+   "why": "Lyell metaphor of imperfectly kept history.",
+   "paraphrase": true,
+   "wordings": [
+    "geological record",
+    "imperfection",
+    "history of the world imperfectly kept",
+    "few lines"
+   ]
+  },
+  {
+   "id": "rfc-01",
+   "target": "rfc8881/rfc8881.txt",
+   "query": "Can a server throw away a session that has sat idle for too long, and what is the shortest idle period it may use?",
+   "answers": [
+    {
+     "file": "rfc8881/rfc8881.txt",
+     "start": 3814,
+     "end": 3827
+    }
+   ],
+   "why": "Session inactivity timer section.",
+   "paraphrase": true,
+   "wordings": [
+    "Max-Forwards",
+    "TRACE OPTIONS hop count",
+    "session idle lease timeout",
+    "SEQ4_STATUS"
+   ]
+  },
+  {
+   "id": "rfc-02",
+   "target": "rfc8881/rfc8881.txt",
+   "query": "What error is returned when a retried request reuses the same slot and sequence numbers but has different content or a different user?",
+   "answers": [
+    {
+     "file": "rfc8881/rfc8881.txt",
+     "start": 2786,
+     "end": 2818
+    },
+    {
+     "file": "rfc8881/rfc8881.txt",
+     "start": 18555,
+     "end": 18560
+    }
+   ],
+   "why": "False retry section and error definition.",
+   "paraphrase": false,
+   "wordings": [
+    "automatic retry idempotent",
+    "connection closed before response",
+    "NFS4ERR_SEQ_FALSE_RETRY",
+    "slot sequenceid replay"
+   ]
+  },
+  {
+   "id": "rfc-03",
+   "target": "rfc8881/rfc8881.txt",
+   "query": "How does a client work out that a server's recall of a delegation overtook the reply to the request that granted it?",
+   "answers": [
+    {
+     "file": "rfc8881/rfc8881.txt",
+     "start": 2873,
+     "end": 2927
+    },
+    {
+     "file": "rfc8881/rfc8881.txt",
+     "start": 29790,
+     "end": 29796
+    }
+   ],
+   "why": "Callback race section; CB_SEQUENCE referring call lists.",
+   "paraphrase": true,
+   "wordings": [
+    "qvalue weight",
+    "q=0 not acceptable",
+    "CB_RECALL delegation race",
+    "stateid seqid"
+   ]
+  },
+  {
+   "id": "rfc-04",
+   "target": "rfc8881/rfc8881.txt",
+   "query": "What are the trade-offs between choosing a short lease period versus a long one for the server?",
+   "answers": [
+    {
+     "file": "rfc8881/rfc8881.txt",
+     "start": 8754,
+     "end": 8773
+    }
+   ],
+   "why": "Short and long leases section.",
+   "paraphrase": false,
+   "wordings": [
+    "Expect 100-continue",
+    "417 Expectation Failed",
+    "lease time tradeoff",
+    "lease_time attribute"
+   ]
+  },
+  {
+   "id": "rfc-05",
+   "target": "rfc8881/rfc8881.txt",
+   "query": "Why might a read from a striped file immediately after extending it return end-of-file with no bytes, and how should the client treat that?",
+   "answers": [
+    {
+     "file": "rfc8881/rfc8881.txt",
+     "start": 17189,
+     "end": 17221
+    }
+   ],
+   "why": "13.10 component file size on data servers.",
+   "paraphrase": true,
+   "wordings": [
+    "Content-Range PUT",
+    "partial PUT",
+    "pNFS striping read EOF",
+    "LAYOUTCOMMIT"
+   ]
+  },
+  {
+   "id": "meeting-01",
+   "target": "text:meeting",
+   "query": "What date and time was finally agreed for switching over to the new managed database?",
+   "answers": [
+    {
+     "file": "meeting",
+     "start": 11,
+     "end": 11
+    }
+   ],
+   "why": "Tomasz settles on Sunday September 14 at 2am Eastern after rejecting others.",
+   "paraphrase": false,
+   "wordings": [
+    "cutover window",
+    "migration date",
+    "maintenance window",
+    "managed database"
+   ]
+  },
+  {
+   "id": "meeting-02",
+   "target": "text:meeting",
+   "query": "Who decides whether to abort and revert if replication has not caught up at the ninety-minute mark?",
+   "answers": [
+    {
+     "file": "meeting",
+     "start": 19,
+     "end": 19
+    }
+   ],
+   "why": "Priya owns the runbook and the go or no-go call.",
+   "paraphrase": true,
+   "wordings": [
+    "go/no-go",
+    "rollback decision",
+    "replication lag",
+    "ninety minutes"
+   ]
+  },
+  {
+   "id": "meeting-03",
+   "target": "text:meeting",
+   "query": "What was the final negotiated price for the log aggregation renewal and how much lower is it than their first quote?",
+   "answers": [
+    {
+     "file": "meeting",
+     "start": 27,
+     "end": 27
+    }
+   ],
+   "why": "Hannah gives $212k, about 38 percent under quote.",
+   "paraphrase": false,
+   "wordings": [
+    "Splunk Datadog renewal",
+    "negotiated price",
+    "discount from initial quote",
+    "contract renewal"
+   ]
+  },
+  {
+   "id": "incident-01",
+   "target": "text:incident",
+   "query": "Why was the internal certificate authority not renewed automatically before it ran out?",
+   "answers": [
+    {
+     "file": "incident",
+     "start": 29,
+     "end": 29
+    }
+   ],
+   "why": "Root cause paragraph: renewal job used a stale API token and failed silently.",
+   "paraphrase": true,
+   "wordings": [
+    "internal CA expiry",
+    "cert-manager",
+    "manual renewal",
+    "root certificate"
+   ]
+  },
+  {
+   "id": "incident-02",
+   "target": "text:incident",
+   "query": "Why did the automated alert not lead anyone to respond in the first half hour?",
+   "answers": [
+    {
+     "file": "incident",
+     "start": 35,
+     "end": 35
+    }
+   ],
+   "why": "Alert routed to a pager schedule with no members; synthetic check too shallow.",
+   "paraphrase": true,
+   "wordings": [
+    "alert routing",
+    "pager",
+    "on-call missed page",
+    "notification channel muted"
+   ]
+  },
+  {
+   "id": "incident-03",
+   "target": "text:incident",
+   "query": "Who is responsible for adding expiry alerts for the internal certificate authorities, and by what date?",
+   "answers": [
+    {
+     "file": "incident",
+     "start": 63,
+     "end": 63
+    }
+   ],
+   "why": "Action item 1: Jamal Whitcombe, due April 4.",
+   "paraphrase": false,
+   "wordings": [
+    "action items",
+    "owner and due date",
+    "certificate expiry monitoring",
+    "postmortem"
+   ]
+  }
+ ]
+}

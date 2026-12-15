@@ -1,0 +1,66 @@
+{
+ "t3code": {
+  "kind": "tar",
+  "url": "https://codeload.github.com/pingdotgg/t3code/tar.gz/807abdda6bb596de4049c96857d9e159cd9c7c57",
+  "only": [
+   "apps/",
+   "packages/",
+   "docs/"
+  ]
+ },
+ "caddy": {
+  "kind": "tar",
+  "url": "https://codeload.github.com/caddyserver/caddy/tar.gz/23ef0d17ecbf79da414e48e2918886d4d1356d34"
+ },
+ "git-docs": {
+  "kind": "tar",
+  "url": "https://codeload.github.com/git/git/tar.gz/effcdde351a5f37d13f21ce6d2af9c61f156cfe6",
+  "only": [
+   "Documentation/"
+  ]
+ },
+ "sqlite": {
+  "kind": "zip",
+  "url": "https://sqlite.org/2025/sqlite-amalgamation-3500400.zip",
+  "member": "sqlite3.c",
+  "sha256": "1d3049dd0f830a025a53105fc79fd2ab9431aea99e137809d064d8ee8356b032"
+ },
+ "origin": {
+  "kind": "file",
+  "url": "https://www.gutenberg.org/files/1228/1228-0.txt",
+  "member": "origin-of-species.txt",
+  "sha256": "ff6f6f4d08831ae2bcf583e7559799243f1672c82457db1c176ee06af08779ff"
+ },
+ "rfc8881": {
+  "kind": "file",
+  "url": "https://www.rfc-editor.org/rfc/rfc8881.txt",
+  "member": "rfc8881.txt",
+  "sha256": "3b7750c792f5e507cd69289cd1132034aed5ceadc03f5ddf24779426ea42474d"
+ },
+ "dev-flask": {
+  "kind": "tar",
+  "url": "https://codeload.github.com/pallets/flask/tar.gz/49943b5a94413a530761350f04e896f76e8d620e"
+ },
+ "dev-ripgrep": {
+  "kind": "tar",
+  "url": "https://codeload.github.com/BurntSushi/ripgrep/tar.gz/3e85c6c148fdce38a99ceeb9d2780dc7b03b4a4f"
+ },
+ "dev-miniaudio": {
+  "kind": "file",
+  "url": "https://raw.githubusercontent.com/mackron/miniaudio/0.11.22/miniaudio.h",
+  "member": "miniaudio.h",
+  "sha256": "9019743287e443c55e5737a7297f38e5e358561701d6db2d905afb114390c410"
+ },
+ "dev-smith": {
+  "kind": "file",
+  "url": "https://www.gutenberg.org/files/3300/3300-0.txt",
+  "member": "wealth-of-nations.txt",
+  "sha256": "fe05629110d3eafcd4ab86c36511a5b9d4d9b9e8152daaa816cd9cc2dbc603fe"
+ },
+ "dev-rfc9110": {
+  "kind": "file",
+  "url": "https://www.rfc-editor.org/rfc/rfc9110.txt",
+  "member": "rfc9110.txt",
+  "sha256": "21c1cdce6ab0e5509b04d84a28000836c7a087cf786efe6f04877ebfff47232a"
+ }
+}
