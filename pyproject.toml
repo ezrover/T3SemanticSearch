@@ -1,0 +1,24 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "t3-semantic-search"
+version = "0.2.0"
+description = "Local semantic search over folders, files and pasted text for T3 Code agents"
+readme = "README.md"
+license-files = ["LICENSE", "THIRD_PARTY_NOTICES.md"]
+requires-python = ">=3.11,<3.14"
+dependencies = [
+    "semble[mcp]==0.9.1",
+    "onnxruntime>=1.20; sys_platform != 'darwin' or platform_machine != 'x86_64'",
+    "onnxruntime>=1.20,<1.24; sys_platform == 'darwin' and platform_machine == 'x86_64'",
+    "tokenizers",
+    "huggingface-hub",
+]
+
+[project.scripts]
+t3-semantic-search = "t3_semantic_search.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/t3_semantic_search"]

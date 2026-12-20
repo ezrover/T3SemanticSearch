@@ -1,0 +1,7 @@
+{
+ "payload": {
+  "tool_name": "Read",
+  "cwd": "{cwd}"
+ },
+ "expect": "allow"
+}

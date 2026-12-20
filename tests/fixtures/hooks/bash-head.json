@@ -1,0 +1,10 @@
+{
+ "payload": {
+  "tool_name": "Bash",
+  "tool_input": {
+   "command": "head -n 20 {file}"
+  },
+  "cwd": "{cwd}"
+ },
+ "expect": "allow"
+}

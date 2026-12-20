@@ -1,0 +1,1010 @@
+{
+ "texts": {
+  "interview": "Customer interview transcript: Brightloaf Wholesale, operations manager (recorded call, 41 minutes, lightly edited for length)\n\nMaya (interviewer): Thanks for making time, Tomas. As I said in the invite, this is purely about how your day actually runs, not a sales call. Could you start by describing what Brightloaf does and how many vehicles you send out?\n\nTomas: Sure. We bake bread, rolls and a lot of laminated pastry in two ovens on the north side of town and we wholesale to about two hundred and ten accounts: cafes, a few hotels, two hospital canteens and a handful of grocery stores. Nine vans go out every morning. The first one leaves the yard at 3:40 and the last returns around noon.\n\nMaya: And Routewise is how you plan those nine vans?\n\nTomas: It is how we plan them, yes. Dispatch builds the next day's runs the afternoon before, usually between two and four. We drag stops between vans, set the delivery windows each account asked for, and publish. The drivers see their list on the phone app when they badge in at the yard.\n\nMaya: How does dispatch decide which account goes on which van?\n\nTomas: Mostly habit, honestly. Van three has always done the harbour cafes, van six does the hospital runs because those need a driver with a security pass. We tried the automatic route optimisation for two months last spring and the drivers ignored it. It would put a bakery in the old town ahead of a hotel that wants its rolls by five, because the map said it was shorter. A person who knows the streets is simply better at this than the tool, so I would never pay extra for that feature.\n\nMaya: Understood. What about the loading side, before the vans leave?\n\nTomas: Loading is a paper pick list that Dariusz prints at three in the morning. He ticks crates as they go onto each van, and a second person counts them again at the yard door. That double count at the door is the only check we do on the way out. Routewise does not know anything about it.\n\nMaya: Would you want it to?\n\nTomas: Maybe one day. It is not the thing that hurts us, though. The pick list errors are rare because Dariusz has done it for eleven years.\n\nMaya: What does hurt?\n\nTomas: Short deliveries and disputes about them. A cafe says they ordered forty rolls and got thirty, and by the time I hear about it the driver has gone home and the crates are washed. So here is what we do now, and it is awkward. Every driver photographs the signed paper delivery note for each stop and drops the picture into a shared chat channel when they get back to the yard. The next morning before eight, Imogen in the office reads each photo and types the returned crate counts and any shortfalls into a spreadsheet. That is how we find under-deliveries, a day late, by hand. Routewise has a returns field in the app but the drivers will not use it with gloves on and a queue of vans behind them.\n\nMaya: Does the spreadsheet feed anything else?\n\nTomas: It feeds the credit notes. If a cafe was short, Imogen raises a credit for the difference on Friday along with everything else.\n\nMaya: Let's talk about invoicing. How does that connect?\n\nTomas: Invoices come out of our accounting package, not Routewise. We export a CSV of delivered stops every Friday afternoon and Hamid in finance imports it. It works but the CSV uses the order date, not the delivery date, so after a bank holiday half the lines land in the wrong week. I have asked about that twice.\n\nMaya: And the proof-of-delivery photos in the app, do you use those?\n\nTomas: Yes, the doorstep photo is genuinely useful. If a hotel claims the rolls never arrived, I can show a picture of the crate by their back door with a timestamp. That has settled maybe six arguments this year. It is a different photo from the paper note, by the way. One proves where the crate was left, the other proves what the customer signed for.\n\nMaya: Switching to what happens on the road. Are there places with poor signal?\n\nTomas: The hospital car park is a dead spot and so is the tunnel on the ring road. The app keeps working offline, which is good, and it syncs when the van comes out the other side. The one thing that bit us is that a stop marked complete offline sometimes showed up as still open in dispatch for ten minutes and I would phone the driver for no reason.\n\nMaya: How do customers learn that their delivery is on the way?\n\nTomas: Today they do not, unless the driver calls. I would like a text message thirty minutes out. A competitor of Routewise offers that for free on their basic plan, and I have mentioned it to your account manager. I would not pay a lot for it, maybe a few euros a month. It is a courtesy, not a revenue thing.\n\nMaya: What would you pay for?\n\nTomas: Honestly, temperature. We supply cream cakes, filled croissants and sandwiches to the hospital canteens, and the hospitals audit us on cold chain. Right now the drivers write the van temperature on the same paper delivery note at each stop, with a pen, and half the time it is rounded to whatever number looks right. If Routewise logged the temperature at every stop from a probe in the van, with a timestamp I could hand to an auditor, I would pay perhaps twenty percent more on the monthly plan. That is the only addition where I would not even need to ask the owner.\n\nMaya: That is very specific, thank you. What do you pay today?\n\nTomas: Three hundred and forty a month for nine vehicles. Anything over four hundred I would have to take to Liesel, the owner, and she asks what we stop paying for in return.\n\nMaya: Fair. Tell me about onboarding. How did you get started?\n\nTomas: Painful, honestly. Your onboarding person was lovely but the import template wanted account addresses split into six columns and ours were in one. Hamid and I spent a whole weekend cleaning two hundred and ten rows. After that it was easy.\n\nMaya: Did the drivers need training on the phone app?\n\nTomas: Twenty minutes in the yard. Two of the older drivers were nervous about it and asked for printed screenshots, so I laminated a sheet and taped it into each cab. They stopped asking after a week.\n\nMaya: You mentioned another vendor earlier, before the call. Was Routewise your first tool?\n\nTomas: No, we used Fleetmate for about three years. I will tell you exactly why we left, because it was not the product. It was the contract. It renewed automatically for a full twelve months unless you cancelled in writing at least ninety days before the anniversary. We decided to switch in March, which sounded early enough, but the anniversary had been in February. We missed the notice date by nine days and paid for a year of software that nobody opened. It still makes me angry. I now read the renewal clause before anything else.\n\nMaya: Were there product problems as well?\n\nTomas: A few. Their mobile app was slow and looked ten years old, and support took two days to answer. But we would have put up with that. A fair exit would have kept us on good terms.\n\nMaya: How does your support experience with Routewise compare?\n\nTomas: Faster. Usually an answer inside a working day, and one time Corinne rang me back within the hour when a van's list disappeared at four in the morning. That mattered more than any feature.\n\nMaya: What was the cause of the missing list?\n\nTomas: A driver had badged in on two phones at once. It was our mistake. Still, someone picked up.\n\nMaya: If you could change one thing in the next three months, what would it be?\n\nTomas: Fix the CSV date. Then maybe the returns field with big buttons. Then the temperature probe. In that order, because the first one is just a bug.\n\nMaya: And the contract with us. Any concerns about the renewal terms?\n\nTomas: I checked. Monthly, cancel with thirty days' notice. That is the reason I signed. Please do not change it.\n\nMaya: We will not. Is there anything I have not asked that I should have?\n\nTomas: One thing. The driver rota. We keep a separate whiteboard of who is on holiday, and when someone is off, dispatch has to remember to move their stops. If the tool knew the rota, it could warn me when a van has no driver. Small thing, but it has caused two late mornings.\n\nMaya: Thank you, that is really helpful. I will send you a short written summary by Friday so you can correct anything I got wrong.\n\nTomas: Perfect. Send it to Imogen too, she will have opinions about the spreadsheet part.",
+  "decision": "Architecture decision discussion: publishing order events through a message broker (design review thread, edited into one document, sections kept in the order they were raised)\n\nParticipants: Lena (staff engineer, orders), Ravi (platform), Sofia (data contracts), Marcus (fulfillment), Dev (SRE).\n\nLena: Context for everyone joining late. Today the orders service writes a row, and fulfillment, billing and the notification service each poll a shared events table every few seconds. It has worked for three years, but the table is now 400 million rows and every consumer runs its own cursor logic. I propose we publish order events to a managed message broker and retire the polling. The question for this review is whether we do that, how we roll it out, and what rules we put around it.\n\nRavi: I support the broker in principle, but I want the alternatives on the record. Option one is a broker. Option two is keeping the table and adding change-data-capture on top of it. Option three is leaving everything as it is and just partitioning the table. I would like us to justify why not two and three before we vote.\n\nLena: Fair. Partitioning fixes the size problem but not the cursor duplication, and every consumer still reads the orders database directly. Change-data-capture removes the polling but still couples consumers to the table layout. The broker gives us a published contract instead of a shared schema, which is why I prefer it.\n\nMarcus: That coupling is my main worry as a consumer. Last quarter a column rename in the events table broke fulfillment for forty minutes, because nobody told us. Whatever we choose must make that kind of change visible before it ships.\n\nSofia: That is my team's concern too. I would like to propose the rules for event definitions now rather than after the fact. Event names are past tense and shaped as entity dot action, for example order.shipped or order.refund_requested. Topics are one per domain, in lowercase with hyphens, so orders, payments, shipping. Field names stay snake case, as they are today.\n\nDev: Those are style rules. Who decides when someone wants to break one?\n\nSofia: My team owns the schema registry. Any change that could break a consumer, such as removing a field or changing a type, needs a registry review from us, and the owning team must announce it to every subscribed consumer at least two weeks before it ships. Additive changes need no review as long as the new field is optional. That is the rule Marcus is asking for.\n\nMarcus: Two weeks is acceptable for fulfillment. Billing might say otherwise.\n\nRavi: I will bring that to the billing lead. Moving on to delivery guarantees. The broker gives us at-least-once delivery, so consumers must be idempotent. I propose the orders service uses the outbox pattern: the event row is written in the same transaction as the order, and a relay process publishes it to the broker. That avoids the dual-write problem where the order commits but the publish fails.\n\nLena: Agreed on the outbox. The relay is small, around two hundred lines, and we can reuse the one platform already runs for invoices.\n\nDev: Now retries, because I have seen three different retry schemes proposed in the thread and I want one per layer. Let me write down what I think we agreed. For internal background jobs, such as the relay publishing to the broker, three attempts with exponential delay starting at ten seconds, then the job is parked and alerts the on-call. For consumers reading from the broker, a message is redelivered up to eight times and then moves to the dead-letter topic for that consumer group. For the client libraries, two retries on connection errors only, with one second between them.\n\nLena: And customer-facing webhooks, which are the fourth case. External endpoints are often down for hours, so that policy has to be much more patient than the internal ones.\n\nRavi: Right. For customer webhooks I propose five attempts on a widening schedule: the first retry after one minute, then five minutes, then thirty minutes, then two hours, and the last one after twelve hours. If the fifth retry also fails, we mark the endpoint as disabled, stop sending, and email the account owner with a link to re-enable it. Every attempt carries the same event id, so receivers can deduplicate.\n\nSofia: Please add that disabled endpoints keep their undelivered events for seven days, so re-enabling can replay them.\n\nRavi: Added. That is the webhook policy, then. It is deliberately separate from the internal ones.\n\nDev: Good, that settles retries. Next is capacity. In the load test the broker handled twelve thousand messages per second with a publish latency under forty milliseconds at the median. Production peak is about eight hundred per second, so we have plenty of headroom. I would still alert when disk usage on the broker passes seventy percent, which is a different alert from the rollout criteria below.\n\nLena: Let me move to rollout. We do not flip everything at once. The plan is to run in shadow mode for two weeks: the relay publishes to the broker while consumers continue to poll the table, and we compare both streams for missing or duplicate events. Then we migrate consumers one at a time, notification service first because its failure is the least costly, then billing, then fulfillment last.\n\nMarcus: Why does fulfillment go last?\n\nLena: Because a bad day for fulfillment means parcels do not ship, while a bad day for notifications means an email is late. We build confidence on the cheap consumer first.\n\nRavi: Each consumer gets a feature flag, so we can send it back to polling without a deploy.\n\nDev: Which brings me to the rollback criteria, and I want numbers rather than feelings. During any wave, if the p99 publish latency stays above two hundred and fifty milliseconds for ten consecutive minutes, or consumer lag exceeds five thousand messages for ten minutes, the on-call flips the flag back and files an incident. We do not debate it at three in the morning. The flag goes back first, the investigation comes after.\n\nLena: I like that. Does anyone object to those thresholds?\n\nMarcus: Five thousand messages is about six seconds of peak traffic. That feels tight for fulfillment, but I accept it because rolling back is cheap.\n\nSofia: Separately, the general error alerting threshold stays at one percent failed publishes over five minutes. That pages the team, but it is not a rollback trigger by itself.\n\nDev: Correct. Alerting and rollback are different tools. I will keep them in separate runbook sections so nobody confuses them.\n\nRavi: A question on ordering. Some consumers need events for one order in sequence. Do we need a single partition?\n\nLena: No. We key messages by order id, so all events for one order land on the same partition and keep their order, while different orders spread across partitions. Consumers that need global ordering do not exist today, and I would rather not create them.\n\nMarcus: Fine for fulfillment. We only care within an order.\n\nSofia: One more governance point. API versioning for the public REST interface is a separate matter and stays with the existing process. This review only covers internal events and the webhook payloads derived from them.\n\nRavi: Yes, and the webhook payloads must carry a version field so that we can evolve them without surprising customers. I will draft that in the next doc.\n\nDev: Data retention on the broker: seven days for most topics, thirty days for payments because of the reconciliation job. That is a cost number, not a safety one, so we can revisit it.\n\nMarcus: Can we also agree how a new consumer joins? Last time someone just started reading the table and nobody noticed for a month.\n\nSofia: Yes. A new consumer registers its subscription in the registry, names an owner and an on-call alias, and passes a replay test in staging before it receives production traffic. That is a checklist item, not a gate on the rest of this proposal.\n\nDev: For local development, engineers run a single-node broker in a container and replay a sample file of anonymised events. Nobody should need production credentials to test a consumer.\n\nRavi: And the dead-letter topics need an owner as well. I suggest each consumer team reviews its own dead letters every Monday and clears or replays them.\n\nLena: Summary of decisions so far. We adopt the broker with the outbox pattern. Sofia's team owns the registry with a two-week notice for breaking changes. Retry policy is defined per layer, with the webhook schedule as Ravi described. Rollout is shadow mode, then notifications, billing and fulfillment, each behind a flag with the rollback thresholds Dev stated. Retention is seven and thirty days. Anything missing?\n\nMarcus: A date.\n\nLena: Shadow mode starts the first Monday of next month. If it is clean, the notification migration follows two weeks later. I will put it in the tracker and we will review again at the end of shadow mode.\n\nRavi: Then I move that we accept the proposal as written.\n\nSofia: Seconded.\n\nDev: No objection from SRE, provided the runbook sections exist before the first wave.\n\nLena: Accepted. Thank you all. I will publish the final record to the architecture log today."
+ },
+ "evals": [
+  {
+   "id": "t3code-21",
+   "target": "t3code",
+   "query": "what is the longest single spoken clip that dictation will accept before it stops by itself",
+   "answers": [
+    {
+     "file": "t3code/docs/user/voice-input.md",
+     "start": 28,
+     "end": 28
+    }
+   ],
+   "why": "States the max recording length of 5 minutes for dictation",
+   "paraphrase": true,
+   "wordings": [
+    "maximum recording duration",
+    "voice dictation limit seconds",
+    "auto-stop recording"
+   ]
+  },
+  {
+   "id": "t3code-22",
+   "target": "t3code",
+   "query": "warning that shows up when the remote machine is running short on RAM or storage, and how to snooze it",
+   "answers": [
+    {
+     "file": "t3code/docs/user/background-service.md",
+     "start": 57,
+     "end": 73
+    }
+   ],
+   "why": "Describes host pressure notices (low memory, disk, overload) and hide options",
+   "paraphrase": true,
+   "wordings": [
+    "low memory disk space warning",
+    "dismiss resource warning",
+    "host resource pressure snooze"
+   ]
+  },
+  {
+   "id": "t3code-23",
+   "target": "t3code",
+   "query": "after upgrading, an imported conversation looks empty; how can I inspect the old database without risking it",
+   "answers": [
+    {
+     "file": "t3code/docs/user/thread-migration.md",
+     "start": 14,
+     "end": 38
+    }
+   ],
+   "why": "Recovery copy section with read-only sqlite3 queries for legacy threads",
+   "paraphrase": true,
+   "wordings": [
+    "imported thread empty after update",
+    "open database read-only copy",
+    "sqlite migration troubleshooting"
+   ]
+  },
+  {
+   "id": "t3code-24",
+   "target": "t3code",
+   "query": "what happens if an administrator sets up both a device configuration profile and a JSON file for the app on one computer",
+   "answers": [
+    {
+     "file": "t3code/docs/user/managed-policy.md",
+     "start": 34,
+     "end": 36
+    },
+    {
+     "file": "t3code/docs/user/managed-policy.md",
+     "start": 52,
+     "end": 52
+    }
+   ],
+   "why": "Use one policy source only; both prevents startup",
+   "paraphrase": true,
+   "wordings": [
+    "managed configuration precedence",
+    "MDM profile and JSON file",
+    "enterprise policy conflict"
+   ]
+  },
+  {
+   "id": "t3code-25",
+   "target": "t3code",
+   "query": "jump between the sidebar, chat and input box using only the keyboard, and what to press when the browser grabs the function key",
+   "answers": [
+    {
+     "file": "t3code/docs/user/keyboard-focus.md",
+     "start": 7,
+     "end": 9
+    }
+   ],
+   "why": "F6 cycles workspace areas; mod+F6 in browsers",
+   "paraphrase": true,
+   "wordings": [
+    "keyboard shortcuts focus",
+    "focus sidebar composer",
+    "F6 pane navigation alternative"
+   ]
+  },
+  {
+   "id": "t3code-26",
+   "target": "t3code",
+   "query": "which Linux desktop environments are supported for grabbing a window screenshot and what gets installed on GNOME",
+   "answers": [
+    {
+     "file": "t3code/docs/user/snap-shot.md",
+     "start": 19,
+     "end": 25
+    }
+   ],
+   "why": "Linux Wayland desktops section listing GNOME, KDE, Hyprland, Niri",
+   "paraphrase": false,
+   "wordings": [
+    "Linux window screenshot support",
+    "Wayland X11 GNOME portal",
+    "install gnome-screenshot"
+   ]
+  },
+  {
+   "id": "t3code-27",
+   "target": "t3code",
+   "query": "the address for my remote host stopped answering; how long do old name-lookup caches linger and how do I re-link it",
+   "answers": [
+    {
+     "file": "t3code/docs/user/t3-connect-troubleshooting.md",
+     "start": 33,
+     "end": 39
+    }
+   ],
+   "why": "Address does not resolve section: stale DNS clears in ~30 min, relink steps",
+   "paraphrase": true,
+   "wordings": [
+    "DNS cache TTL",
+    "re-pair remote environment",
+    "host unreachable reconnect"
+   ]
+  },
+  {
+   "id": "t3code-28",
+   "target": "t3code",
+   "query": "environment variables handed to the custom script that builds a per-thread workspace, and how long it may run",
+   "answers": [
+    {
+     "file": "t3code/docs/user/multi-repo-projects.md",
+     "start": 53,
+     "end": 62
+    },
+    {
+     "file": "t3code/packages/contracts/src/t3ProjectFile.ts",
+     "start": 117,
+     "end": 117,
+     "added": true
+    }
+   ],
+   "why": "worktreeLayout create command env vars table and 10-minute timeout",
+   "paraphrase": false,
+   "wordings": [
+    "worktree setup script env",
+    "script timeout minutes",
+    "environment variables passed to script"
+   ]
+  },
+  {
+   "id": "t3code-29",
+   "target": "t3code",
+   "query": "how can I stop a vendored nested git repository from being picked up by a project, on every machine",
+   "answers": [
+    {
+     "file": "t3code/docs/user/multi-repo-projects.md",
+     "start": 16,
+     "end": 22
+    },
+    {
+     "file": "t3code/docs/user/t3-json.md",
+     "start": 60,
+     "end": 60
+    }
+   ],
+   "why": "ignoreRepositories in t3.json (explained in multi-repo doc and schema table)",
+   "paraphrase": true,
+   "wordings": [
+    "ignore nested git repo",
+    "gitignore vendored submodule",
+    "exclude from project discovery"
+   ]
+  },
+  {
+   "id": "t3code-30",
+   "target": "t3code",
+   "query": "saving a settings file on Windows fails because another program has it open; how many times and how often is the rename tried again",
+   "answers": [
+    {
+     "file": "t3code/packages/shared/src/atomicWrite.ts",
+     "start": 10,
+     "end": 19
+    },
+    {
+     "file": "t3code/packages/shared/src/atomicWrite.ts",
+     "start": 95,
+     "end": 123
+    }
+   ],
+   "why": "Locked-rename retry constants and loop in atomic write",
+   "paraphrase": false,
+   "wordings": [
+    "EBUSY EPERM rename retry",
+    "atomic write settings Windows",
+    "retry attempts delay ms"
+   ]
+  },
+  {
+   "id": "t3code-31",
+   "target": "t3code",
+   "query": "why is the wait for starting a remote server for the first time so generous, given it downloads and unpacks an archive",
+   "answers": [
+    {
+     "file": "t3code/packages/ssh/src/tunnel.ts",
+     "start": 72,
+     "end": 78
+    },
+    {
+     "file": "t3code/packages/ssh/src/tunnel.ts",
+     "start": 94,
+     "end": 111
+    }
+   ],
+   "why": "Cold archive launch timeout constants and derivation comments",
+   "paraphrase": true,
+   "wordings": [
+    "bootstrap timeout remote server",
+    "first install download extract tarball",
+    "generous startup timeout"
+   ]
+  },
+  {
+   "id": "t3code-32",
+   "target": "t3code",
+   "query": "does opening a shared URL that prefills a message send it automatically or change my branch or permissions",
+   "answers": [
+    {
+     "file": "t3code/docs/user/prompt-links.md",
+     "start": 3,
+     "end": 5
+    }
+   ],
+   "why": "Prompt links never auto-send or change permission mode, branch or worktree",
+   "paraphrase": true,
+   "wordings": [
+    "deep link prefill prompt",
+    "t3:// URL draft message",
+    "does not auto-send"
+   ]
+  },
+  {
+   "id": "caddy-21",
+   "target": "caddy",
+   "query": "a map that counts references to shared values so a resource is opened once and torn down only when the last holder releases it",
+   "answers": [
+    {
+     "file": "caddy/usagepool.go",
+     "start": 23,
+     "end": 61
+    }
+   ],
+   "why": "UsagePool doc comment describing reference counting and Destruct",
+   "paraphrase": true,
+   "wordings": [
+    "reference counted pool",
+    "usagePool refcount Delete",
+    "shared resource unload last reference"
+   ]
+  },
+  {
+   "id": "caddy-22",
+   "target": "caddy",
+   "query": "why do contributors have to avoid slashes in branch names if they want others to fetch their work through go get",
+   "answers": [
+    {
+     "file": "caddy/AGENTS.md",
+     "start": 120,
+     "end": 124
+    }
+   ],
+   "why": "Branch naming section on Go module proxy rejecting slash branches",
+   "paraphrase": true,
+   "wordings": [
+    "branch naming slash",
+    "go get module version pseudo-version",
+    "contributing guidelines branch"
+   ]
+  },
+  {
+   "id": "caddy-23",
+   "target": "caddy",
+   "query": "can I make a running server re-read its config file from disk by sending it a Unix signal, and when is that ignored",
+   "answers": [
+    {
+     "file": "caddy/sigtrap_posix.go",
+     "start": 51,
+     "end": 76
+    },
+    {
+     "file": "caddy/caddy.go",
+     "start": 1235,
+     "end": 1255
+    },
+    {
+     "file": "caddy/cmd/commandfuncs.go",
+     "start": 267,
+     "end": 278
+    }
+   ],
+   "why": "SIGUSR1 reload handler, stored last config, and registration in run command",
+   "paraphrase": false,
+   "wordings": [
+    "SIGUSR1 reload config",
+    "signal handling config reload",
+    "caddy run --watch"
+   ]
+  },
+  {
+   "id": "caddy-24",
+   "target": "caddy",
+   "query": "how does the server check with my application before it fetches a certificate for an unknown hostname during a TLS handshake",
+   "answers": [
+    {
+     "file": "caddy/modules/caddytls/ondemand.go",
+     "start": 75,
+     "end": 92
+    }
+   ],
+   "why": "PermissionByHTTP ask endpoint contract",
+   "paraphrase": true,
+   "wordings": [
+    "on-demand TLS ask endpoint",
+    "permission module on_demand_tls",
+    "approve domain certificate"
+   ]
+  },
+  {
+   "id": "caddy-25",
+   "target": "caddy",
+   "query": "load balancing method that samples a few backends at random and then takes the least busy one",
+   "answers": [
+    {
+     "file": "caddy/modules/caddyhttp/reverseproxy/selectionpolicies.go",
+     "start": 172,
+     "end": 179
+    }
+   ],
+   "why": "RandomChoiceSelection doc and Choose field",
+   "paraphrase": true,
+   "wordings": [
+    "power of two choices",
+    "random choose least connections",
+    "lb_policy random choose"
+   ]
+  },
+  {
+   "id": "caddy-26",
+   "target": "caddy",
+   "query": "when does the sticky-session cookie get marked secure with cross-site allowed, versus the default lax setting",
+   "answers": [
+    {
+     "file": "caddy/modules/caddyhttp/reverseproxy/selectionpolicies.go",
+     "start": 666,
+     "end": 699
+    }
+   ],
+   "why": "CookieHashSelection Select sets Secure/SameSite=None for TLS or trusted https proxy",
+   "paraphrase": true,
+   "wordings": [
+    "lb_policy cookie SameSite None",
+    "Secure attribute session affinity",
+    "cookie policy sticky"
+   ]
+  },
+  {
+   "id": "caddy-27",
+   "target": "caddy",
+   "query": "does the built-in certificate authority renew its root certificate automatically or only the intermediate",
+   "answers": [
+    {
+     "file": "caddy/modules/caddypki/maintain.go",
+     "start": 62,
+     "end": 102
+    }
+   ],
+   "why": "renewCertsForCA: root renewal not implemented, intermediate renewed",
+   "paraphrase": true,
+   "wordings": [
+    "PKI root certificate rotation",
+    "internal CA intermediate renewal",
+    "root_lifetime intermediate_lifetime"
+   ]
+  },
+  {
+   "id": "caddy-28",
+   "target": "caddy",
+   "query": "when a module emits an event, in what order are subscribers notified and how can a handler stop it spreading further",
+   "answers": [
+    {
+     "file": "caddy/modules/caddyevents/app.go",
+     "start": 43,
+     "end": 50
+    },
+    {
+     "file": "caddy/modules/caddyevents/app.go",
+     "start": 92,
+     "end": 98
+    }
+   ],
+   "why": "Events propagate DOM-like up the module path; Aborted stops propagation",
+   "paraphrase": true,
+   "wordings": [
+    "event emit handlers order",
+    "events app subscribe Aborted",
+    "event propagation abort"
+   ]
+  },
+  {
+   "id": "git-docs-21",
+   "target": "git-docs",
+   "query": "how can a file edited in place right after staging still look unmodified because its cached stat data is unchanged",
+   "answers": [
+    {
+     "file": "git-docs/Documentation/technical/racy-git.adoc",
+     "start": 57,
+     "end": 79
+    }
+   ],
+   "why": "Racy Git problem explanation",
+   "paraphrase": true,
+   "wordings": [
+    "racy git problem",
+    "index timestamp racy entry",
+    "stat info unchanged same mtime"
+   ]
+  },
+  {
+   "id": "git-docs-22",
+   "target": "git-docs",
+   "query": "what baseline must an obscure operating system meet before the project will even consider keeping it supported",
+   "answers": [
+    {
+     "file": "git-docs/Documentation/technical/platform-support.adoc",
+     "start": 21,
+     "end": 39
+    }
+   ],
+   "why": "Minimum Requirements section",
+   "paraphrase": true,
+   "wordings": [
+    "platform support policy",
+    "minimum requirements new platform",
+    "supported platforms criteria"
+   ]
+  },
+  {
+   "id": "git-docs-23",
+   "target": "git-docs",
+   "query": "why might the traversal for finding common ancestors visit a parent before its child when generation values are missing or saturated",
+   "answers": [
+    {
+     "file": "git-docs/Documentation/technical/paint-down-to-common.adoc",
+     "start": 70,
+     "end": 95
+    }
+   ],
+   "why": "Unordered region explanation",
+   "paraphrase": true,
+   "wordings": [
+    "generation number corrected commit date",
+    "commit-graph GENERATION_NUMBER_INFINITY",
+    "paint_down_to_common merge-base"
+   ]
+  },
+  {
+   "id": "git-docs-24",
+   "target": "git-docs",
+   "query": "how are future incompatible changes kept behind a build switch so they can be tried before the next major version",
+   "answers": [
+    {
+     "file": "git-docs/Documentation/BreakingChanges.adoc",
+     "start": 72,
+     "end": 77
+    }
+   ],
+   "why": "WITH_BREAKING_CHANGES compile-time switch",
+   "paraphrase": true,
+   "wordings": [
+    "WITH_BREAKING_CHANGES build flag",
+    "breaking changes Git 3.0",
+    "BreakingChanges document"
+   ]
+  },
+  {
+   "id": "git-docs-25",
+   "target": "git-docs",
+   "query": "on macOS or Windows two branch names that differ only in capitalization cannot coexist; which storage format fixes that",
+   "answers": [
+    {
+     "file": "git-docs/Documentation/BreakingChanges.adoc",
+     "start": 125,
+     "end": 132
+    }
+   ],
+   "why": "Reftable avoids case/unicode normalization collisions",
+   "paraphrase": true,
+   "wordings": [
+    "reftable format",
+    "case-insensitive filesystem refs",
+    "files backend loose refs collision"
+   ]
+  },
+  {
+   "id": "git-docs-26",
+   "target": "git-docs",
+   "query": "why did the working-tree writer use child processes instead of threads to speed up checkout",
+   "answers": [
+    {
+     "file": "git-docs/Documentation/technical/parallel-checkout.adoc",
+     "start": 54,
+     "end": 66
+    }
+   ],
+   "why": "Rejected multi-threaded solution section",
+   "paraphrase": true,
+   "wordings": [
+    "parallel checkout workers",
+    "checkout.workers processes",
+    "fork helper processes not threads"
+   ]
+  },
+  {
+   "id": "git-docs-27",
+   "target": "git-docs",
+   "query": "how does git recognise a previously resolved conflict even when the branches were merged in the opposite order",
+   "answers": [
+    {
+     "file": "git-docs/Documentation/technical/rerere.adoc",
+     "start": 9,
+     "end": 23
+    }
+   ],
+   "why": "Conflict normalization for rerere",
+   "paraphrase": true,
+   "wordings": [
+    "rerere conflict hash",
+    "reuse recorded resolution",
+    "normalized conflict ordering"
+   ]
+  },
+  {
+   "id": "git-docs-28",
+   "target": "git-docs",
+   "query": "why does object lookup slow down when a repository has many pack files, and what single index addresses that",
+   "answers": [
+    {
+     "file": "git-docs/Documentation/technical/multi-pack-index.adoc",
+     "start": 4,
+     "end": 30
+    }
+   ],
+   "why": "MIDX motivation and contents",
+   "paraphrase": true,
+   "wordings": [
+    "multi-pack-index",
+    "midx many packfiles",
+    "object lookup pack count"
+   ]
+  },
+  {
+   "id": "sqlite-21",
+   "target": "sqlite/sqlite3.c",
+   "query": "which calendar does the date code assume for very old dates, and what range of years can be represented",
+   "answers": [
+    {
+     "file": "sqlite/sqlite3.c",
+     "start": 24734,
+     "end": 24750
+    }
+   ],
+   "why": "Date/time header comment on Julian day and Gregorian calendar limits",
+   "paraphrase": true,
+   "wordings": [
+    "proleptic Gregorian calendar",
+    "julian day number range",
+    "date year 0000 9999"
+   ]
+  },
+  {
+   "id": "sqlite-22",
+   "target": "sqlite/sqlite3.c",
+   "query": "random number generator state shared by all threads, built on a stream cipher block function",
+   "answers": [
+    {
+     "file": "sqlite/sqlite3.c",
+     "start": 34495,
+     "end": 34528
+    }
+   ],
+   "why": "PRNG state struct and ChaCha20 block function",
+   "paraphrase": true,
+   "wordings": [
+    "PRNG ChaCha20 block",
+    "sqlite3_randomness global state",
+    "randomness seed mutex"
+   ]
+  },
+  {
+   "id": "sqlite-23",
+   "target": "sqlite/sqlite3.c",
+   "query": "why does a prefix pattern match range scan run twice, once for text and once for binary data",
+   "answers": [
+    {
+     "file": "sqlite/sqlite3.c",
+     "start": 160597,
+     "end": 160613
+    }
+   ],
+   "why": "LIKE optimization string/BLOB two-pass fixup comment",
+   "paraphrase": true,
+   "wordings": [
+    "LIKE optimization range",
+    "prefix constraint BLOB and TEXT",
+    "likeoptimization two passes"
+   ]
+  },
+  {
+   "id": "sqlite-24",
+   "target": "sqlite/sqlite3.c",
+   "query": "meaning of each number in the planner statistics string stored for an index",
+   "answers": [
+    {
+     "file": "sqlite/sqlite3.c",
+     "start": 120138,
+     "end": 120165
+    },
+    {
+     "file": "sqlite/sqlite3.c",
+     "start": 120937,
+     "end": 120963,
+     "added": true
+    }
+   ],
+   "why": "Format of sqlite_stat1 stat column",
+   "paraphrase": true,
+   "wordings": [
+    "sqlite_stat1 stat column",
+    "aiRowLogEst index",
+    "analyze statistics string integers"
+   ]
+  },
+  {
+   "id": "sqlite-25",
+   "target": "sqlite/sqlite3.c",
+   "query": "how changes to the planner statistics table, which has no primary key, are recorded in a changeset and what happens to NULL index names",
+   "answers": [
+    {
+     "file": "sqlite/sqlite3.c",
+     "start": 11725,
+     "end": 11752
+    }
+   ],
+   "why": "Special sqlite_stat1 handling in session extension",
+   "paraphrase": true,
+   "wordings": [
+    "sessions extension sqlite_stat1",
+    "changeset no PRIMARY KEY",
+    "idx NULL stat1 changeset"
+   ]
+  },
+  {
+   "id": "sqlite-26",
+   "target": "sqlite/sqlite3.c",
+   "query": "how can an application that opens untrusted database files cap resource usage such as statement length per connection",
+   "answers": [
+    {
+     "file": "sqlite/sqlite3.c",
+     "start": 4547,
+     "end": 4579
+    }
+   ],
+   "why": "sqlite3_limit documentation with untrusted-database use case",
+   "paraphrase": true,
+   "wordings": [
+    "sqlite3_limit SQLITE_LIMIT_SQL_LENGTH",
+    "defensive mode untrusted database",
+    "SQLITE_LIMIT per connection"
+   ]
+  },
+  {
+   "id": "origin-21",
+   "target": "origin/origin-of-species.txt",
+   "query": "how the number of house cats near an English village can influence the abundance of certain wild flowers",
+   "answers": [
+    {
+     "file": "origin/origin-of-species.txt",
+     "start": 2447,
+     "end": 2467
+    }
+   ],
+   "why": "Cats, field-mice, humble-bees and heartsease/clover chain",
+   "paraphrase": true,
+   "wordings": [
+    "cats mice humble-bees clover",
+    "heartsease red clover fertilised",
+    "field mice destroy combs"
+   ]
+  },
+  {
+   "id": "origin-22",
+   "target": "origin/origin-of-species.txt",
+   "query": "calculation showing that even the slowest reproducing large mammal would fill the world within a few centuries",
+   "answers": [
+    {
+     "file": "origin/origin-of-species.txt",
+     "start": 2161,
+     "end": 2175
+    }
+   ],
+   "why": "Elephant geometric increase calculation",
+   "paraphrase": true,
+   "wordings": [
+    "geometrical ratio of increase",
+    "elephant slowest breeder",
+    "progeny after 500 years"
+   ]
+  },
+  {
+   "id": "origin-23",
+   "target": "origin/origin-of-species.txt",
+   "query": "explanation for why animals living in dark underground caverns lost their eyes, with one exception that grew larger ones",
+   "answers": [
+    {
+     "file": "origin/origin-of-species.txt",
+     "start": 4309,
+     "end": 4324
+    }
+   ],
+   "why": "Cave animals blind through disuse; cave-rat exception",
+   "paraphrase": true,
+   "wordings": [
+    "blind cave animals Proteus",
+    "disuse of eyes",
+    "Tucotuco blind rodent"
+   ]
+  },
+  {
+   "id": "origin-24",
+   "target": "origin/origin-of-species.txt",
+   "query": "the author's estimate of how many years the sea would need to wear away the chalk hills between the two downs in south-east England",
+   "answers": [
+    {
+     "file": "origin/origin-of-species.txt",
+     "start": 8634,
+     "end": 8674
+    }
+   ],
+   "why": "Denudation of the Weald estimate of 300 million years",
+   "paraphrase": true,
+   "wordings": [
+    "denudation of the Weald",
+    "Wealden erosion 300 million years",
+    "North and South Downs"
+   ]
+  },
+  {
+   "id": "origin-25",
+   "target": "origin/origin-of-species.txt",
+   "query": "comparison of the relationships among all living and extinct species to a growing plant whose old limbs die off",
+   "answers": [
+    {
+     "file": "origin/origin-of-species.txt",
+     "start": 4077,
+     "end": 4109
+    }
+   ],
+   "why": "Great tree simile for affinities",
+   "paraphrase": true,
+   "wordings": [
+    "great Tree of Life",
+    "budding twigs branches limbs",
+    "green and budding twigs"
+   ]
+  },
+  {
+   "id": "rfc8881-21",
+   "target": "rfc8881/rfc8881.txt",
+   "query": "how much earlier than expiry must a client renew its lease when network latency is a couple hundred milliseconds",
+   "answers": [
+    {
+     "file": "rfc8881/rfc8881.txt",
+     "start": 8775,
+     "end": 8803
+    }
+   ],
+   "why": "Section 8.7 propagation delay and lease calculation",
+   "paraphrase": true,
+   "wordings": [
+    "lease renewal time margin",
+    "lease_time round trip latency",
+    "RENEW before lease expires"
+   ]
+  },
+  {
+   "id": "rfc8881-22",
+   "target": "rfc8881/rfc8881.txt",
+   "query": "pros and cons of choosing a short versus long time period for server-granted lock validity",
+   "answers": [
+    {
+     "file": "rfc8881/rfc8881.txt",
+     "start": 8756,
+     "end": 8773
+    }
+   ],
+   "why": "Section 8.6 short and long leases",
+   "paraphrase": true,
+   "wordings": [
+    "lease period trade-offs",
+    "short lease time vs long",
+    "lease renewal traffic recovery delay"
+   ]
+  },
+  {
+   "id": "rfc8881-23",
+   "target": "rfc8881/rfc8881.txt",
+   "query": "requirements for keeping user and group identities consistent when several servers present one combined namespace",
+   "answers": [
+    {
+     "file": "rfc8881/rfc8881.txt",
+     "start": 11813,
+     "end": 11852
+    }
+   ],
+   "why": "Section 11.7 users and groups in multi-server namespace",
+   "paraphrase": true,
+   "wordings": [
+    "fs_locations uid gid mapping",
+    "owner and owner_group strings",
+    "multi-server namespace identity"
+   ]
+  },
+  {
+   "id": "rfc8881-24",
+   "target": "rfc8881/rfc8881.txt",
+   "query": "how long can a client reuse cached results of earlier name lookups and how does it detect another client changing the directory",
+   "answers": [
+    {
+     "file": "rfc8881/rfc8881.txt",
+     "start": 10661,
+     "end": 10695
+    }
+   ],
+   "why": "Section 10.8.1 name caching",
+   "paraphrase": true,
+   "wordings": [
+    "directory delegation dnlc",
+    "change attribute cached lookups",
+    "name cache revalidation"
+   ]
+  },
+  {
+   "id": "rfc8881-25",
+   "target": "rfc8881/rfc8881.txt",
+   "query": "two simultaneous opens by the same owner turn out to be the same file through hard links; how does the client tell their order",
+   "answers": [
+    {
+     "file": "rfc8881/rfc8881.txt",
+     "start": 9303,
+     "end": 9325
+    }
+   ],
+   "why": "Section 9.10 parallel OPENs",
+   "paraphrase": true,
+   "wordings": [
+    "open owner seqid",
+    "stateid hard link same file",
+    "OPEN race sequence ordering"
+   ]
+  },
+  {
+   "id": "interview-21",
+   "target": "text:interview",
+   "query": "how does the company currently discover, a day late, that a cafe received fewer items than it ordered",
+   "answers": [
+    {
+     "file": "interview",
+     "start": 25,
+     "end": 25
+    }
+   ],
+   "why": "Paper delivery note photos typed into a spreadsheet next morning",
+   "paraphrase": true,
+   "wordings": [
+    "short delivery discovered next day",
+    "shortage reported morning after",
+    "missing cases complaint"
+   ]
+  },
+  {
+   "id": "interview-22",
+   "target": "text:interview",
+   "query": "would the customer pay a premium for monitoring how cold the goods stay at each drop-off",
+   "answers": [
+    {
+     "file": "interview",
+     "start": 49,
+     "end": 49
+    }
+   ],
+   "why": "Would pay ~20% more for per-stop temperature logging",
+   "paraphrase": true,
+   "wordings": [
+    "temperature monitoring premium",
+    "cold chain sensor willing to pay",
+    "logger per stop price"
+   ]
+  },
+  {
+   "id": "interview-23",
+   "target": "text:interview",
+   "query": "why did the customer end up paying for a year of software at the previous vendor that they had already stopped using",
+   "answers": [
+    {
+     "file": "interview",
+     "start": 65,
+     "end": 65
+    }
+   ],
+   "why": "Auto-renewal with 90-day notice missed by nine days",
+   "paraphrase": true,
+   "wordings": [
+    "annual contract auto-renewed",
+    "old vendor locked in year",
+    "paid for unused software"
+   ]
+  },
+  {
+   "id": "decision-21",
+   "target": "text:decision",
+   "query": "after how long and how many times does the system retry delivery to a customer's endpoint, and what happens when all attempts fail",
+   "answers": [
+    {
+     "file": "decision",
+     "start": 29,
+     "end": 29
+    }
+   ],
+   "why": "Five attempt widening schedule, then endpoint disabled and owner emailed",
+   "paraphrase": true,
+   "wordings": [
+    "webhook retry backoff",
+    "exponential backoff attempts dead letter",
+    "failed deliveries DLQ"
+   ]
+  },
+  {
+   "id": "decision-22",
+   "target": "text:decision",
+   "query": "under what measured conditions does the on-call put consumers back on the old approach during the migration waves",
+   "answers": [
+    {
+     "file": "decision",
+     "start": 45,
+     "end": 45
+    }
+   ],
+   "why": "Rollback thresholds: p99 latency 250 ms or lag 5000 for ten minutes",
+   "paraphrase": true,
+   "wordings": [
+    "rollback criteria thresholds",
+    "error rate latency revert to legacy",
+    "migration wave rollback trigger"
+   ]
+  },
+  {
+   "id": "decision-23",
+   "target": "text:decision",
+   "query": "who has to review a change that could break subscribers, and how much advance warning must be given",
+   "answers": [
+    {
+     "file": "decision",
+     "start": 17,
+     "end": 17
+    },
+    {
+     "file": "decision",
+     "start": 75,
+     "end": 75
+    }
+   ],
+   "why": "Registry review by Sofia's team and two-week notice (also restated in the summary)",
+   "paraphrase": true,
+   "wordings": [
+    "breaking change approval",
+    "schema change review deprecation notice",
+    "notice period days subscribers"
+   ]
+  }
+ ]
+}

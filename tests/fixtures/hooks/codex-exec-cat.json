@@ -1,0 +1,10 @@
+{
+ "payload": {
+  "tool_name": "exec_command",
+  "tool_input": {
+   "cmd": "cat {file}",
+   "workdir": "{cwd}"
+  }
+ },
+ "expect": "deny"
+}

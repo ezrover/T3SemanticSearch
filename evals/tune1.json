@@ -1,0 +1,1047 @@
+{
+ "texts": {
+  "prd": "Project Lantern - Notification Preferences Revamp - Requirements Discussion Notes\nAttendees: Maria (product), Tomas (backend), Priya (mobile), Jun (design), Ahmed (data), Elena\n(support lead)\n\nMaria: Thanks for joining. The goal today is to agree on the requirements for the first release of\nthe new notification preferences page. Right now users get every alert from every channel and the\nunsubscribe rate on our weekly summary email has reached eleven percent, which is far too high. We\nwant people to choose what they hear about, where, and when.\n\nMaria: Scope for release one covers three channels: email, mobile push, and in-app. SMS stays out of\nscope for now because the carrier fees would eat most of the margin on the lower pricing tiers. We\ncan revisit SMS after we see how many people ask for it in the feedback form.\n\nJun: On the design side, I propose one grid with notification types as rows and channels as columns,\neach cell being a simple toggle. Users told us in the interviews that they hate nested menus. I\nwould also add a single master switch at the top that pauses everything for a chosen period, similar\nto what chat apps do.\n\nPriya: For mobile push, the main risk is notification fatigue. I would like batching: if more than\nfive push notifications would fire within ten minutes, we collapse them into one summary push saying\nhow many items are waiting. Android supports grouped notifications natively and on iOS we can use\nthe thread identifier for the same effect.\n\nTomas: Batching on the server is cleaner than relying on client grouping. I can hold events in a\nqueue for up to ten minutes per user and flush them as a single payload. The cost is a small delay\nfor the first alert, which I think is acceptable except for security alerts. Security alerts must\nalways bypass batching and quiet hours.\n\nMaria: Agreed, security alerts, password resets and billing failure notices are mandatory and cannot\nbe switched off. They should appear in the grid as locked rows with a short explanation. Elena, does\nsupport see any legal issue with locked rows?\n\nElena: No legal issue as long as the locked messages are transactional and not promotional. Our\ncounsel confirmed that last quarter. Every promotional email still needs a working one-click\nunsubscribe link in the footer, and the opt-out must be honored within two business days, although\nwe should aim for immediate.\n\nAhmed: For the email digest, current data shows that users who receive a daily digest open it about\ntwice as often as users receiving individual emails. I recommend offering three frequencies:\ninstant, daily digest at eight in the morning local time, and weekly digest on Monday. The default\nfor new accounts should be the daily digest.\n\nJun: Instead of a fixed eight o'clock, could users choose their own digest hour? That adds one more\ndropdown, but people with night shifts will otherwise get the digest while they sleep.\n\nTomas: Custom digest hours are fine technically. The scheduler already works per time zone bucket,\nso adding an hour setting only multiplies the buckets by twenty-four. I would limit the choices to\nwhole hours to keep the job count manageable.\n\nMaria: Let us record that: digest hour is selectable in whole hours, default eight, and the default\nfrequency for new accounts is daily. Existing accounts keep their current behavior until they visit\nthe page, so nobody is surprised by a sudden change.\n\nPriya: Quiet hours are the next topic. Users want to say, for example, do not disturb me between ten\nat night and seven in the morning. The question is which time zone to use. The device time zone\nchanges when people travel, while the profile time zone stays fixed unless they edit it.\n\nTomas: My suggestion is to use the profile time zone, because the server already stores it and it\ndoes not depend on a device reporting in. If a person flies from Berlin to New York and forgets to\nupdate the profile, quiet hours would still follow Berlin time, which can be confusing.\n\nJun: We could show a small banner when the device time zone differs from the profile time zone for\nmore than twenty-four hours, asking whether to update the profile. That keeps quiet hours\npredictable but still lets travelers fix the mismatch with one tap.\n\nMaria: Decision on quiet hours: they follow the profile time zone, and the app prompts the user\nafter a twenty-four hour mismatch with the device. Notifications held during quiet hours are\ndelivered in a single summary when the window ends, except the locked security category.\n\nAhmed: About measurement. I want to log four events: preference page viewed, toggle changed, digest\nfrequency changed, and quiet hours enabled. Each event should carry the channel and notification\ntype, but no message content, so we stay clear of privacy review.\n\nElena: Support wants a read-only view of a customer's preferences inside the admin tool. Last month\nthree tickets were about people who believed they were unsubscribed but still got push messages, and\nwe could not verify what the settings were without asking for screenshots.\n\nTomas: Notification history is the other piece. We store every sent notification so the in-app inbox\ncan show past items and support can answer where did that message go questions. I propose keeping\nthe full history for ninety days, then deleting the content and keeping only a small metadata\nrecord.\n\nAhmed: Why ninety and not one year? Storage is cheap, and longer history would help with trend\nanalysis.\n\nTomas: Ninety days matches the retention rule in our data policy for message content, and the\nstorage estimate for one year is about four terabytes after indexing. Metadata without content,\nmeaning timestamps, channel and type, is kept for thirteen months for analytics. Audit logs of\npreference changes are a separate thing and stay for two years.\n\nMaria: Good. To summarize retention: message content ninety days, metadata thirteen months,\npreference change audit log two years, and push device tokens expire after thirty days of\ninactivity. Priya, please confirm the token period works for the mobile side.\n\nPriya: Thirty days of inactivity for tokens is fine, since the platform vendors invalidate stale\ntokens anyway. I also want a retry rule: if a push fails with a temporary error, retry three times\nwith exponential backoff starting at one minute, then drop it and mark the notification as\nundelivered in the inbox.\n\nElena: One more request from support: a plain-language explanation next to each notification type,\nfor example what triggers it and how often it can fire. Many tickets come from people who do not\nknow what a mention alert is versus a comment alert.\n\nJun: I can write short helper text for each row, about twelve words, and show an example on hover.\nThe copy will go through the content team before launch. Accessibility is covered because all\ntoggles are native switches with labels and keyboard focus states.\n\nAhmed: Rollout plan. I suggest a staged launch: first five percent of new accounts for one week,\nthen twenty-five percent, then everyone. The gating metric to expand from the first stage is that\nthe support ticket rate about notifications must not rise by more than ten percent compared with the\ncontrol group.\n\nMaria: I prefer to start with internal employees for three days before the five percent stage,\nbecause dogfooding catches the embarrassing bugs. After that we follow Ahmed's staging. A rollback\nmust be possible by a feature flag within minutes and without a deployment.\n\nTomas: The feature flag is easy. The harder part is migrating existing preferences. I will write a\none-time job that maps the old three on-off settings to the new grid, and run it in dry-run mode\nfirst so we can inspect the counts before anything changes.\n\nPriya: Localization: the page needs to ship in English, German and Spanish. Strings must be\nextracted early because German text runs about thirty percent longer and will break the grid on\nsmall phones if we hard-code widths.\n\nTomas: Rate limiting deserves its own line in the requirements. Even with batching, a runaway\nintegration could flood a user. I propose a hard cap of twenty push notifications per user per hour\nand fifty emails per user per day, excluding the locked security category. Anything above the cap is\ndropped from push and folded into the next digest.\n\nElena: Support also keeps its own copies of customer emails for dispute handling. Those are not part\nof this project, but customers often confuse the two. The support mailbox archive is kept for one\nyear, separate from the notification history, and the helper text on the page should not suggest\notherwise.\n\nPriya: On time zones for the digest: the eight o'clock digest should follow the same profile time\nzone as quiet hours, otherwise we get a strange mixture where one setting follows the phone and\nanother follows the profile. I would rather keep one rule for everything time-based.\n\nAhmed: For the earlier experiment on the pricing page, we used a ten percent holdout group and a\nfour week window, but this launch is different, because notification settings affect retention only\nslowly. I will therefore compare ticket rates weekly and look at unsubscribe rates after two weeks.\n\nJun: One open design question is empty states. A brand new account has no notification history, so\nthe inbox is blank. I suggest a friendly illustration with a short sentence and a link to the\npreferences page, so people discover the grid early.\n\nMaria: Action items. Jun produces the grid mockups by Friday. Tomas drafts the batching and quiet\nhours design by next Wednesday. Ahmed sets up the event schema. Elena collects the top ten confusing\nnotification types. Priya validates the token and retry rules. We meet again in one week.\n",
+  "support": "Helpdesk transcript export - Billing and Account queue - shift B\nAgents on shift: Nora, Kwame, Lucia. Export includes six consecutive conversations. Customer names\nare changed.\n\n--- Conversation 1 ---\nCustomer (Dana): Hi, I upgraded from the Starter plan to Team in the middle of the month and now I\nsee two charges on my card statement for the same day. One is 29 dollars and one is 79 dollars. Is\nthat right?\nNora: Hello Dana, sorry for the confusion. Let me check your invoice history. I can see the 29\ndollar charge was a renewal that processed a few hours before you upgraded, and then the 79 dollar\ncharge was created by the upgrade. So you were billed the new price without the old charge being\ncredited automatically.\nCustomer (Dana): So is that a mistake? I did not expect to pay for both plans.\nNora: Yes, it is a duplicate for that period. When an upgrade lands within a few hours of a renewal,\nour system sometimes fails to apply the credit. I have refunded the 29 dollar charge as a full\nrefund. Banks usually need five to seven business days to show it on your statement.\nCustomer (Dana): Thanks. Will I get an email?\nNora: You will receive a refund confirmation email within the hour. If the money has not appeared\nafter seven business days, reply to that email and we will escalate to the payments team.\n\n--- Conversation 2 ---\nCustomer (Hugo): I need our invoices to show our company tax ID. The last three do not have it and\nour accountant is complaining.\nKwame: Hi Hugo. You can add the tax ID in Settings, then Billing details, then Company information.\nNew invoices will include it. For the invoices already issued, I can regenerate them with the tax ID\nincluded.\nCustomer (Hugo): Please regenerate the last three.\nKwame: Done. The regenerated PDFs keep the original invoice numbers and dates, and they are\navailable in the Billing history page. Note that regenerating does not change any payment, it only\nupdates the document.\nCustomer (Hugo): Great, thanks. One more thing, can the invoices be sent to a second email address?\nKwame: Yes, add the address under Billing contacts and every invoice will be copied to it.\n\n--- Conversation 3 ---\nCustomer (Mei): I got a new phone and lost the old one, which had my authenticator app. Now I cannot\nlog in because it asks for a six digit code.\nLucia: I am sorry to hear that, Mei. Do you still have the backup codes that were shown when you\nturned on two-factor authentication? Each code works once.\nCustomer (Mei): I did not save them.\nLucia: No problem. Then we need to verify your identity before we reset the second factor. I will\nsend a verification link to your registered email. After you open it, I will ask you to confirm the\nlast four digits of the card on file and the date of your most recent invoice. When both match, I\ndisable two-factor authentication on the account, and you can enroll the new phone immediately.\nCustomer (Mei): Okay. Is there a waiting period?\nLucia: Only if the details do not match. In that case a security review takes up to two business\ndays. For your safety, we also sign out all active sessions after the reset.\n\n--- Conversation 4 ---\nCustomer (Oskar): I exported my customer list to CSV and the file stops at exactly ten thousand\nrows, but we have almost forty thousand customers.\nNora: Hi Oskar. That is a known limit of the on-screen export: it returns at most ten thousand rows\nper file. To get everything you can use the scheduled export in Reports, which creates the full file\nin the background and emails you a download link that stays valid for seven days.\nCustomer (Oskar): Is there an easier way for a one-off?\nNora: You can apply a filter such as signup date and export in batches, each below the limit.\nAnother option is the API, which pages through results one hundred at a time. Please note the API\nallows sixty requests per minute on your plan.\nCustomer (Oskar): The scheduled export sounds right. Does it include deleted customers?\nNora: No, deleted records are removed after thirty days and are never part of exports.\n\n--- Conversation 5 ---\nCustomer (Beatrix): My card was declined at renewal and now the workspace shows a red banner. Will\nmy data be deleted?\nKwame: Hello Beatrix. No, nothing is deleted. When a payment fails we retry automatically after\nthree days, then after five more days, then after seven more days. During that time the workspace\nstays fully usable, only the banner is shown. If all retries fail, the account switches to read-only\nmode, and data is kept for sixty days.\nCustomer (Beatrix): Can I update the card now and trigger a retry?\nKwame: Yes. Update the card in Billing details and press Retry payment. A successful payment clears\nthe banner within a minute.\nCustomer (Beatrix): Done, it worked. Thank you.\n\n--- Conversation 6 ---\nCustomer (Ivan): I want to cancel my subscription and get a refund for the annual plan I bought last\nweek.\nLucia: Hi Ivan. Annual plans can be refunded in full within fourteen days of purchase, so you are\neligible. I can cancel it now and refund the whole amount to the original card.\nCustomer (Ivan): Will I lose access immediately?\nLucia: Access ends right away when a refund is issued. If you prefer to keep access until the end of\nthe paid period, you can cancel without a refund, and the plan simply will not renew.\nCustomer (Ivan): I will take the refund. Could you also delete my account data?\nLucia: Yes, I have opened a deletion request. It is processed within thirty days and you will get a\nconfirmation email once it is complete.\n\n--- Conversation 7 ---\nCustomer (Farah): I applied a discount coupon at checkout and I was charged the full price anyway.\nThen I see the coupon was used up.\nKwame: Hi Farah. I checked and the coupon was marked as redeemed, but the order total did not\nreflect it, because the coupon was entered after the payment step had already started. I will apply\na partial refund for the discount amount, which is 20 dollars. It will show on your card in three to\nfive business days.\nCustomer (Farah): Is the coupon gone for good?\nKwame: It is consumed, but I added the same discount as an account credit so you will not lose it.\n\n--- Conversation 8 ---\nCustomer (Leon): The text message with my login code never arrives. I have tried five times.\nLucia: Hi Leon. Some carriers delay or block short codes. Please wait ten minutes between attempts,\nbecause each new request cancels the previous code. If it still does not arrive, choose the option\nto receive the code by voice call or switch to an authenticator app in Security settings.\nCustomer (Leon): I switched to the app, it works now.\nLucia: Wonderful. Remember to save the backup codes this time.\n\n--- Conversation 9 ---\nCustomer (Tessa): Your PDF export uses a strange font and my report looks different from the screen.\nNora: Hi Tessa. PDF exports use a fixed fallback font when a custom font is not embedded. We are\nworking on font embedding for the next release. As a workaround, you can print the page to PDF from\nyour browser, which keeps the screen fonts.\nCustomer (Tessa): Okay, I will do that for now.\n\n--- Conversation 10 ---\nCustomer (Ravi): Our integration gets error 429 from the API all of a sudden.\nKwame: Hello Ravi. That error means the request limit was exceeded. On your plan, the limit is one\nhundred and twenty requests per minute for read calls and thirty requests per minute for write\ncalls. The response includes a header telling you how many seconds to wait. I recommend adding\nexponential backoff in the client.\nCustomer (Ravi): Can you raise the limit?\nKwame: Limits can be raised on the Business plan or through a custom agreement with our sales team.\nI can forward your request.\n\n--- Conversation 11 ---\nCustomer (Chloe): I am on the monthly plan and want a refund for this month because I did not use\nthe product.\nLucia: Hi Chloe. Monthly plans are not refundable after the billing date, but you can cancel any\ntime and keep access until the end of the current period. I can also pause your subscription for up\nto three months if you need a break.\nCustomer (Chloe): Pausing sounds good.\nLucia: I have paused it starting next renewal. You will not be charged until the pause ends.\n\n--- Conversation 12 ---\nCustomer (Anika): I changed my email address in the profile but invoices still go to the old one,\nwhich no longer exists.\nNora: Hi Anika. The profile email is only used for login and product messages. Invoices go to the\nbilling contact, which is a separate setting. I have updated the billing contact to your new address\nand resent the last invoice there. If you want every invoice copied to several people, add them as\nadditional billing contacts.\nCustomer (Anika): That solves it, thanks for the clear explanation.\n"
+ },
+ "evals": [
+  {
+   "id": "flask-01",
+   "target": "dev-flask",
+   "query": "What is the worst-case amount of memory one submitted form can occupy with the default multipart limits?",
+   "answers": [
+    {
+     "file": "dev-flask/docs/web-security.rst",
+     "start": 25,
+     "end": 35
+    }
+   ],
+   "why": "Security page lists form size limits and computes the 500MB worst case.",
+   "paraphrase": false,
+   "wordings": [
+    "MAX_FORM_MEMORY_SIZE",
+    "MAX_CONTENT_LENGTH",
+    "MAX_FORM_PARTS"
+   ]
+  },
+  {
+   "id": "flask-02",
+   "target": "dev-flask",
+   "query": "Populate app settings from shell variables that share a common name start, parsing values into booleans and numbers, including nested dicts",
+   "answers": [
+    {
+     "file": "dev-flask/src/flask/config.py",
+     "start": 126,
+     "end": 183
+    },
+    {
+     "file": "dev-flask/docs/config.rst",
+     "start": 592,
+     "end": 624
+    }
+   ],
+   "why": "from_prefixed_env implementation and its docs section.",
+   "paraphrase": true,
+   "wordings": [
+    "from_prefixed_env",
+    "FLASK_ prefix",
+    "config from environment variables",
+    "__ nested keys"
+   ]
+  },
+  {
+   "id": "flask-03",
+   "target": "dev-flask",
+   "query": "When does a response carry a refreshed login cookie even though nothing in the user's stored data changed?",
+   "answers": [
+    {
+     "file": "dev-flask/src/flask/sessions.py",
+     "start": 233,
+     "end": 247
+    },
+    {
+     "file": "dev-flask/docs/config.rst",
+     "start": 233,
+     "end": 240
+    }
+   ],
+   "why": "should_set_cookie and the refresh-each-request setting.",
+   "paraphrase": true,
+   "wordings": [
+    "session.permanent",
+    "SESSION_REFRESH_EACH_REQUEST",
+    "Set-Cookie session refreshed",
+    "Vary: Cookie"
+   ]
+  },
+  {
+   "id": "flask-04",
+   "target": "dev-flask",
+   "query": "How does the command line tool pick which application object to launch when I only name a module?",
+   "answers": [
+    {
+     "file": "dev-flask/src/flask/cli.py",
+     "start": 41,
+     "end": 85
+    },
+    {
+     "file": "dev-flask/docs/cli.rst",
+     "start": 21,
+     "end": 32
+    }
+   ],
+   "why": "find_best_app logic and the doc summary of auto-detection.",
+   "paraphrase": false,
+   "wordings": [
+    "FLASK_APP",
+    "--app option",
+    "create_app factory",
+    "find_best_app"
+   ]
+  },
+  {
+   "id": "flask-05",
+   "target": "dev-flask",
+   "query": "Why is it risky to save an uploaded file under the name the browser sent, and what sanitizes it?",
+   "answers": [
+    {
+     "file": "dev-flask/docs/patterns/fileuploads.rst",
+     "start": 77,
+     "end": 102
+    }
+   ],
+   "why": "Explains never trusting filenames and what secure_filename does.",
+   "paraphrase": true,
+   "wordings": [
+    "secure_filename",
+    "werkzeug.utils",
+    "file upload security",
+    "request.files save"
+   ]
+  },
+  {
+   "id": "flask-06",
+   "target": "dev-flask",
+   "query": "Make the incoming request data available inside a function I run on a background worker spawned from a view",
+   "answers": [
+    {
+     "file": "dev-flask/src/flask/ctx.py",
+     "start": 154,
+     "end": 197
+    },
+    {
+     "file": "dev-flask/docs/gevent.rst",
+     "start": 51,
+     "end": 54
+    }
+   ],
+   "why": "Decorator that runs a function inside the copied request context.",
+   "paraphrase": true,
+   "wordings": [
+    "copy_current_request_context",
+    "with_appcontext",
+    "thread greenlet context",
+    "request context copy"
+   ]
+  },
+  {
+   "id": "flask-07",
+   "target": "dev-flask",
+   "query": "What is the sequence of steps from the web server calling the app until cleanup after the response goes out?",
+   "answers": [
+    {
+     "file": "dev-flask/docs/lifecycle.rst",
+     "start": 110,
+     "end": 158
+    }
+   ],
+   "why": "Numbered list of the request handling lifecycle.",
+   "paraphrase": true,
+   "wordings": [
+    "wsgi_app",
+    "full_dispatch_request",
+    "teardown_request",
+    "request lifecycle"
+   ]
+  },
+  {
+   "id": "flask-08",
+   "target": "dev-flask",
+   "query": "Why shouldn't I hand a database model instance to a queued background job, and what should I pass instead?",
+   "answers": [
+    {
+     "file": "dev-flask/docs/patterns/celery.rst",
+     "start": 220,
+     "end": 242
+    }
+   ],
+   "why": "Passing data to tasks: pass the id, not the object.",
+   "paraphrase": true,
+   "wordings": [
+    "pass id not object",
+    "Celery task arguments",
+    "serialize model instance",
+    "app context in worker"
+   ]
+  },
+  {
+   "id": "flask-09",
+   "target": "dev-flask",
+   "query": "Serve a file requested by the client from a folder without letting them escape into parent directories",
+   "answers": [
+    {
+     "file": "dev-flask/src/flask/helpers.py",
+     "start": 543,
+     "end": 583
+    }
+   ],
+   "why": "send_from_directory uses safe_join so paths cannot leave the directory.",
+   "paraphrase": true,
+   "wordings": [
+    "send_from_directory",
+    "safe_join",
+    "path traversal",
+    "send_file"
+   ]
+  },
+  {
+   "id": "flask-10",
+   "target": "dev-flask",
+   "query": "Which kinds of values can a view return and how is each converted into an HTTP response?",
+   "answers": [
+    {
+     "file": "dev-flask/src/flask/app.py",
+     "start": 1267,
+     "end": 1319
+    },
+    {
+     "file": "dev-flask/docs/quickstart.rst",
+     "start": 633,
+     "end": 662
+    }
+   ],
+   "why": "make_response docstring and the quickstart conversion rules.",
+   "paraphrase": false,
+   "wordings": [
+    "make_response",
+    "view return values",
+    "tuple status headers",
+    "jsonify dict"
+   ]
+  },
+  {
+   "id": "flask-11",
+   "target": "dev-flask",
+   "query": "Why does my custom 404 page for a section's blueprint not show for mistyped URLs under its prefix?",
+   "answers": [
+    {
+     "file": "dev-flask/docs/blueprints.rst",
+     "start": 284,
+     "end": 314
+    },
+    {
+     "file": "dev-flask/docs/errorhandling.rst",
+     "start": 391,
+     "end": 432
+    }
+   ],
+   "why": "Blueprint 404/405 handlers only fire for raise/abort inside its views.",
+   "paraphrase": true,
+   "wordings": [
+    "errorhandler 404 blueprint",
+    "app_errorhandler",
+    "blueprint url_prefix",
+    "routing exception"
+   ]
+  },
+  {
+   "id": "flask-12",
+   "target": "dev-flask",
+   "query": "My proxy only lets GET and POST through; how can clients tunnel PATCH or DELETE requests?",
+   "answers": [
+    {
+     "file": "dev-flask/docs/patterns/methodoverrides.rst",
+     "start": 1,
+     "end": 42
+    }
+   ],
+   "why": "Method override header middleware.",
+   "paraphrase": true,
+   "wordings": [
+    "HTTP method override middleware",
+    "X-HTTP-Method-Override",
+    "_method form field",
+    "WSGI middleware"
+   ]
+  },
+  {
+   "id": "rg-01",
+   "target": "dev-ripgrep",
+   "query": "Why would reading files through mapped memory never be used on a Mac?",
+   "answers": [
+    {
+     "file": "dev-ripgrep/crates/searcher/src/searcher/mmap.rs",
+     "start": 58,
+     "end": 79
+    }
+   ],
+   "why": "open() returns None on macOS.",
+   "paraphrase": true,
+   "wordings": [
+    "memory map mmap",
+    "--mmap",
+    "macOS performance",
+    "heuristic choose mmap"
+   ]
+  },
+  {
+   "id": "rg-02",
+   "target": "dev-ripgrep",
+   "query": "Walk a parsed regex syntax tree and fail if any literal or single-character class equals a forbidden ASCII byte",
+   "answers": [
+    {
+     "file": "dev-ripgrep/crates/regex/src/ban.rs",
+     "start": 7,
+     "end": 53
+    }
+   ],
+   "why": "check() recursion over Hir variants.",
+   "paraphrase": false,
+   "wordings": [
+    "regex-syntax HIR",
+    "Hir visit",
+    "Literal Class check",
+    "forbidden byte NUL"
+   ]
+  },
+  {
+   "id": "rg-03",
+   "target": "dev-ripgrep",
+   "query": "Which directory entries become searchable inputs, and why are symlinks and non-regular files dropped unless the user named them?",
+   "answers": [
+    {
+     "file": "dev-ripgrep/crates/core/haystack.rs",
+     "start": 44,
+     "end": 79
+    }
+   ],
+   "why": "HaystackBuilder::build filtering.",
+   "paraphrase": false,
+   "wordings": [
+    "walker follow_links",
+    "file_type is_file",
+    "DirEntry filter",
+    "explicit path argument"
+   ]
+  },
+  {
+   "id": "rg-04",
+   "target": "dev-ripgrep",
+   "query": "Searching for a pattern starting with a slash in a Unix-like shell on Windows turns it into a drive path; how to avoid that?",
+   "answers": [
+    {
+     "file": "dev-ripgrep/FAQ.md",
+     "start": 363,
+     "end": 381
+    }
+   ],
+   "why": "FAQ on cygwin path translation and fixes.",
+   "paraphrase": true,
+   "wordings": [
+    "MSYS path conversion",
+    "Cygwin Git Bash",
+    "MSYS_NO_PATHCONV",
+    "leading slash pattern"
+   ]
+  },
+  {
+   "id": "rg-05",
+   "target": "dev-ripgrep",
+   "query": "Running the search command ends up executing something unrelated like a Rails generator; how do I stop that?",
+   "answers": [
+    {
+     "file": "dev-ripgrep/FAQ.md",
+     "start": 757,
+     "end": 780
+    }
+   ],
+   "why": "FAQ on rg alias conflicts.",
+   "paraphrase": true,
+   "wordings": [
+    "rg alias conflict",
+    "rails generate rg",
+    "Spring gem rg",
+    "shell alias"
+   ]
+  },
+  {
+   "id": "rg-06",
+   "target": "dev-ripgrep",
+   "query": "Can I let an unsupervised AI bot send patches to this repository?",
+   "answers": [
+    {
+     "file": "dev-ripgrep/AI_POLICY.md",
+     "start": 20,
+     "end": 23
+    }
+   ],
+   "why": "Policy forbids autonomous agents contributing.",
+   "paraphrase": true,
+   "wordings": [
+    "AI policy contributing",
+    "LLM generated code",
+    "CONTRIBUTING.md",
+    "automated contributions"
+   ]
+  },
+  {
+   "id": "rg-07",
+   "target": "dev-ripgrep",
+   "query": "How is the location of the user's global ignore list worked out, considering environment overrides and home or XDG config?",
+   "answers": [
+    {
+     "file": "dev-ripgrep/crates/ignore/src/gitignore.rs",
+     "start": 636,
+     "end": 658
+    }
+   ],
+   "why": "gitconfig_excludes_path precedence.",
+   "paraphrase": false,
+   "wordings": [
+    "core.excludesFile",
+    "XDG_CONFIG_HOME",
+    "global gitignore",
+    "$HOME/.config/git/ignore"
+   ]
+  },
+  {
+   "id": "rg-08",
+   "target": "dev-ripgrep",
+   "query": "Accented characters piped from PowerShell arrive as question marks; what setting fixes the input encoding?",
+   "answers": [
+    {
+     "file": "dev-ripgrep/FAQ.md",
+     "start": 860,
+     "end": 885
+    }
+   ],
+   "why": "FAQ on OutputEncoding.",
+   "paraphrase": true,
+   "wordings": [
+    "PowerShell OutputEncoding",
+    "UTF-8 pipeline",
+    "[Console]::OutputEncoding",
+    "chcp 65001"
+   ]
+  },
+  {
+   "id": "rg-09",
+   "target": "dev-ripgrep",
+   "query": "When the read buffer is full, how much more space is allocated and when does it give up with an error?",
+   "answers": [
+    {
+     "file": "dev-ripgrep/crates/searcher/src/line_buffer.rs",
+     "start": 495,
+     "end": 522
+    }
+   ],
+   "why": "ensure_capacity doubling and limit error.",
+   "paraphrase": true,
+   "wordings": [
+    "LineBuffer capacity",
+    "buffer doubling",
+    "BufferAllocation",
+    "heap limit error"
+   ]
+  },
+  {
+   "id": "rg-10",
+   "target": "dev-ripgrep",
+   "query": "After pressing Ctrl-C my terminal text stays in the wrong color; how do I restore it?",
+   "answers": [
+    {
+     "file": "dev-ripgrep/FAQ.md",
+     "start": 337,
+     "end": 361
+    }
+   ],
+   "why": "FAQ on resetting foreground color.",
+   "paraphrase": true,
+   "wordings": [
+    "SIGINT handler",
+    "reset color escape",
+    "termcolor reset",
+    "ctrlc"
+   ]
+  },
+  {
+   "id": "rg-11",
+   "target": "dev-ripgrep",
+   "query": "Why must the version tag be pushed only after the main branch build succeeds?",
+   "answers": [
+    {
+     "file": "dev-ripgrep/RELEASE-CHECKLIST.md",
+     "start": 31,
+     "end": 37
+    }
+   ],
+   "why": "Checklist explains tag push ordering and CI.",
+   "paraphrase": true,
+   "wordings": [
+    "release process",
+    "push tag after CI",
+    "git tag release",
+    "GitHub Actions release workflow"
+   ]
+  },
+  {
+   "id": "rg-12",
+   "target": "dev-ripgrep",
+   "query": "How does the binary support file paths longer than 260 characters on Windows?",
+   "answers": [
+    {
+     "file": "dev-ripgrep/build.rs",
+     "start": 6,
+     "end": 28
+    },
+    {
+     "file": "dev-ripgrep/pkg/windows/README.md",
+     "start": 1,
+     "end": 12
+    }
+   ],
+   "why": "Manifest with longPathAware embedded by build script.",
+   "paraphrase": false,
+   "wordings": [
+    "long path prefix \\\\?\\",
+    "MAX_PATH",
+    "manifest longPathAware",
+    "Windows paths"
+   ]
+  },
+  {
+   "id": "rg-13",
+   "target": "dev-ripgrep",
+   "query": "How does the program decide whether a file counts as hidden on Windows compared to other systems?",
+   "answers": [
+    {
+     "file": "dev-ripgrep/crates/ignore/src/pathutil.rs",
+     "start": 5,
+     "end": 39
+    },
+    {
+     "file": "dev-ripgrep/crates/ignore/src/pathutil.rs",
+     "start": 41,
+     "end": 79
+    }
+   ],
+   "why": "is_hidden platform behavior.",
+   "paraphrase": false,
+   "wordings": [
+    "FILE_ATTRIBUTE_HIDDEN",
+    "is_hidden dot prefix",
+    "hidden files Windows",
+    "ignore crate"
+   ]
+  },
+  {
+   "id": "rg-14",
+   "target": "dev-ripgrep",
+   "query": "Turn on native-code compilation for PCRE patterns but quietly continue without it when the platform lacks support",
+   "answers": [
+    {
+     "file": "dev-ripgrep/crates/pcre2/src/matcher.rs",
+     "start": 263,
+     "end": 276
+    }
+   ],
+   "why": "jit_if_available falls back silently.",
+   "paraphrase": true,
+   "wordings": [
+    "--pcre2",
+    "JIT enabled",
+    "pcre2 jit fallback",
+    "JIT unavailable"
+   ]
+  },
+  {
+   "id": "ma-01",
+   "target": "dev-miniaudio/miniaudio.h",
+   "query": "Which sample bit-depth reductions get noise added to hide quantization artifacts, and what happens if I request it for others?",
+   "answers": [
+    {
+     "file": "dev-miniaudio/miniaudio.h",
+     "start": 2735,
+     "end": 2757
+    }
+   ],
+   "why": "Dithering doc lists conversions and ignored modes.",
+   "paraphrase": true,
+   "wordings": [
+    "dither mode",
+    "ma_dither_mode_triangle",
+    "f32 to s16",
+    "ma_pcm_convert"
+   ]
+  },
+  {
+   "id": "ma-02",
+   "target": "dev-miniaudio/miniaudio.h",
+   "query": "What is the largest size I can make a circular audio buffer, and why is there that cap?",
+   "answers": [
+    {
+     "file": "dev-miniaudio/miniaudio.h",
+     "start": 3602,
+     "end": 3604
+    }
+   ],
+   "why": "Ring buffer max size due to loop flag bit.",
+   "paraphrase": true,
+   "wordings": [
+    "ma_rb",
+    "MA_RB max subbuffer size",
+    "ring buffer",
+    "0x7FFFFFFF"
+   ]
+  },
+  {
+   "id": "ma-03",
+   "target": "dev-miniaudio/miniaudio.h",
+   "query": "Why is low-latency shared mode lost on Windows when I ask for my own sample rate, and how do I work around it?",
+   "answers": [
+    {
+     "file": "dev-miniaudio/miniaudio.h",
+     "start": 3643,
+     "end": 3649
+    }
+   ],
+   "why": "WASAPI note about noAutoConvertSRC.",
+   "paraphrase": true,
+   "wordings": [
+    "WASAPI AUDCLNT_STREAMFLAGS_AUTOCONVERTPCM",
+    "noAutoConvertSRC",
+    "low latency shared mode",
+    "IAudioClient3"
+   ]
+  },
+  {
+   "id": "ma-04",
+   "target": "dev-miniaudio/miniaudio.h",
+   "query": "Recording from the microphone on a phone fails; which permission entry does the app manifest need?",
+   "answers": [
+    {
+     "file": "dev-miniaudio/miniaudio.h",
+     "start": 3657,
+     "end": 3660
+    }
+   ],
+   "why": "Android note about RECORD_AUDIO.",
+   "paraphrase": true,
+   "wordings": [
+    "RECORD_AUDIO permission",
+    "AndroidManifest.xml",
+    "OpenSL AAudio",
+    "microphone"
+   ]
+  },
+  {
+   "id": "ma-05",
+   "target": "dev-miniaudio/miniaudio.h",
+   "query": "Playback in a web page will not start until the user has interacted with it; why does starting the device fail?",
+   "answers": [
+    {
+     "file": "dev-miniaudio/miniaudio.h",
+     "start": 3698,
+     "end": 3701
+    }
+   ],
+   "why": "Web Audio autoplay policy note.",
+   "paraphrase": true,
+   "wordings": [
+    "Web Audio AudioContext",
+    "autoplay policy",
+    "user gesture resume",
+    "Emscripten"
+   ]
+  },
+  {
+   "id": "ma-06",
+   "target": "dev-miniaudio/miniaudio.h",
+   "query": "Compute a volume multiplier that falls off as a power of the distance ratio, clamped between a near and far range",
+   "answers": [
+    {
+     "file": "dev-miniaudio/miniaudio.h",
+     "start": 50131,
+     "end": 50138
+    }
+   ],
+   "why": "ma_attenuation_exponential.",
+   "paraphrase": true,
+   "wordings": [
+    "ma_attenuation_model",
+    "ma_attenuation_model_exponential",
+    "rolloff",
+    "minDistance maxDistance gain"
+   ]
+  },
+  {
+   "id": "sm-01",
+   "target": "dev-smith/wealth-of-nations.txt",
+   "query": "How splitting a trade into many specialized steps lets a handful of workers make thousands of items a day, shown with a tiny factory",
+   "answers": [
+    {
+     "file": "dev-smith/wealth-of-nations.txt",
+     "start": 225,
+     "end": 258
+    }
+   ],
+   "why": "Smith's pin-maker division of labour example.",
+   "paraphrase": true,
+   "wordings": [
+    "division of labour",
+    "pin manufactory",
+    "eighteen distinct operations",
+    "48000 pins a day"
+   ]
+  },
+  {
+   "id": "sm-02",
+   "target": "dev-smith/wealth-of-nations.txt",
+   "query": "We expect our dinner from tradesmen's regard for their own interest rather than their kindness",
+   "answers": [
+    {
+     "file": "dev-smith/wealth-of-nations.txt",
+     "start": 546,
+     "end": 556
+    }
+   ],
+   "why": "Butcher, brewer and baker passage.",
+   "paraphrase": true,
+   "wordings": [
+    "butcher brewer baker",
+    "self-love",
+    "benevolence",
+    "regard to their own interest"
+   ]
+  },
+  {
+   "id": "sm-03",
+   "target": "dev-smith/wealth-of-nations.txt",
+   "query": "Why something essential like water sells for almost nothing while a glittering stone fetches a fortune",
+   "answers": [
+    {
+     "file": "dev-smith/wealth-of-nations.txt",
+     "start": 1002,
+     "end": 1012
+    }
+   ],
+   "why": "Value in use versus value in exchange.",
+   "paraphrase": true,
+   "wordings": [
+    "value in use value in exchange",
+    "water diamond",
+    "paradox of value",
+    "scarcely anything"
+   ]
+  },
+  {
+   "id": "sm-04",
+   "target": "dev-smith/wealth-of-nations.txt",
+   "query": "A merchant favouring home investment only for his own security ends up serving society without meaning to",
+   "answers": [
+    {
+     "file": "dev-smith/wealth-of-nations.txt",
+     "start": 15886,
+     "end": 15899
+    }
+   ],
+   "why": "Invisible hand passage.",
+   "paraphrase": true,
+   "wordings": [
+    "invisible hand",
+    "domestic industry",
+    "intends only his own gain",
+    "public interest"
+   ]
+  },
+  {
+   "id": "sm-05",
+   "target": "dev-smith/wealth-of-nations.txt",
+   "query": "A levy should be collected at a time and in a form that suits the person who has to pay it",
+   "answers": [
+    {
+     "file": "dev-smith/wealth-of-nations.txt",
+     "start": 29730,
+     "end": 29740
+    }
+   ],
+   "why": "Third maxim of taxation.",
+   "paraphrase": true,
+   "wordings": [
+    "maxims of taxation",
+    "convenience",
+    "every tax ought to be levied",
+    "certain not arbitrary"
+   ]
+  },
+  {
+   "id": "sm-06",
+   "target": "dev-smith/wealth-of-nations.txt",
+   "query": "Why do people overestimate their chances of winning and underestimate the risk of losing, as seen in lotteries and insurance?",
+   "answers": [
+    {
+     "file": "dev-smith/wealth-of-nations.txt",
+     "start": 3856,
+     "end": 3890
+    }
+   ],
+   "why": "Over-valued chance of gain and under-valued chance of loss.",
+   "paraphrase": false,
+   "wordings": [
+    "over-weening conceit",
+    "chance of gain",
+    "lottery",
+    "absurd presumption"
+   ]
+  },
+  {
+   "id": "rfc-01",
+   "target": "dev-rfc9110/rfc9110.txt",
+   "query": "How is the number of proxy hops limited for diagnostic requests, and what must an intermediary do when the counter hits zero?",
+   "answers": [
+    {
+     "file": "dev-rfc9110/rfc9110.txt",
+     "start": 2638,
+     "end": 2662
+    }
+   ],
+   "why": "Max-Forwards section 7.6.2.",
+   "paraphrase": true,
+   "wordings": [
+    "Max-Forwards",
+    "TRACE OPTIONS hop count",
+    "session idle lease timeout",
+    "SEQ4_STATUS"
+   ]
+  },
+  {
+   "id": "rfc-02",
+   "target": "dev-rfc9110/rfc9110.txt",
+   "query": "When may a client automatically resend a request after the connection drops before any response arrived?",
+   "answers": [
+    {
+     "file": "dev-rfc9110/rfc9110.txt",
+     "start": 3861,
+     "end": 3902
+    }
+   ],
+   "why": "Idempotent methods and automatic retry rules.",
+   "paraphrase": false,
+   "wordings": [
+    "automatic retry idempotent",
+    "connection closed before response",
+    "NFS4ERR_SEQ_FALSE_RETRY",
+    "slot sequenceid replay"
+   ]
+  },
+  {
+   "id": "rfc-03",
+   "target": "dev-rfc9110/rfc9110.txt",
+   "query": "What numeric range expresses how much a client prefers one alternative over another, and what does the lowest value mean?",
+   "answers": [
+    {
+     "file": "dev-rfc9110/rfc9110.txt",
+     "start": 5347,
+     "end": 5368
+    }
+   ],
+   "why": "Quality values section 12.4.2.",
+   "paraphrase": true,
+   "wordings": [
+    "qvalue weight",
+    "q=0 not acceptable",
+    "CB_RECALL delegation race",
+    "stateid seqid"
+   ]
+  },
+  {
+   "id": "rfc-04",
+   "target": "dev-rfc9110/rfc9110.txt",
+   "query": "How can a client check whether the server will accept a huge upload before sending the body?",
+   "answers": [
+    {
+     "file": "dev-rfc9110/rfc9110.txt",
+     "start": 4416,
+     "end": 4455
+    }
+   ],
+   "why": "Expect: 100-continue.",
+   "paraphrase": true,
+   "wordings": [
+    "Expect 100-continue",
+    "417 Expectation Failed",
+    "lease time tradeoff",
+    "lease_time attribute"
+   ]
+  },
+  {
+   "id": "rfc-05",
+   "target": "dev-rfc9110/rfc9110.txt",
+   "query": "Can I replace just part of a stored resource by sending a byte offset along with a PUT?",
+   "answers": [
+    {
+     "file": "dev-rfc9110/rfc9110.txt",
+     "start": 6673,
+     "end": 6692
+    }
+   ],
+   "why": "Section 14.5 Partial PUT.",
+   "paraphrase": true,
+   "wordings": [
+    "Content-Range PUT",
+    "partial PUT",
+    "pNFS striping read EOF",
+    "LAYOUTCOMMIT"
+   ]
+  },
+  {
+   "id": "rfc-06",
+   "target": "dev-rfc9110/rfc9110.txt",
+   "query": "How could a site abuse caching validators to recognize a returning visitor?",
+   "answers": [
+    {
+     "file": "dev-rfc9110/rfc9110.txt",
+     "start": 8847,
+     "end": 8867
+    }
+   ],
+   "why": "Validator retention privacy risk, section 17.14.",
+   "paraphrase": true,
+   "wordings": [
+    "ETag tracking",
+    "supercookie",
+    "privacy considerations",
+    "validators fingerprint"
+   ]
+  },
+  {
+   "id": "prd-01",
+   "target": "text:prd",
+   "query": "How long do we keep the text of sent alerts, and why was a full year not chosen?",
+   "answers": [
+    {
+     "file": "prd",
+     "start": 78,
+     "end": 89
+    }
+   ],
+   "why": "History retention discussion: ninety days for content.",
+   "paraphrase": true,
+   "wordings": [
+    "retention period",
+    "alert history 90 days",
+    "storage cost",
+    "data retention"
+   ]
+  },
+  {
+   "id": "prd-02",
+   "target": "text:prd",
+   "query": "Which clock decides when do-not-disturb windows start for someone who is travelling and whose phone clock differs from their account?",
+   "answers": [
+    {
+     "file": "prd",
+     "start": 54,
+     "end": 68
+    }
+   ],
+   "why": "Quiet hours follow profile time zone with a mismatch prompt.",
+   "paraphrase": true,
+   "wordings": [
+    "quiet hours",
+    "timezone account vs device",
+    "DND schedule",
+    "user timezone setting"
+   ]
+  },
+  {
+   "id": "prd-03",
+   "target": "text:prd",
+   "query": "What limit on support ticket growth must hold before the launch expands beyond the first small group of accounts?",
+   "answers": [
+    {
+     "file": "prd",
+     "start": 108,
+     "end": 115
+    }
+   ],
+   "why": "Staged rollout and gating metric.",
+   "paraphrase": true,
+   "wordings": [
+    "ticket volume guardrail",
+    "rollout gate",
+    "pilot accounts",
+    "support load threshold"
+   ]
+  },
+  {
+   "id": "sup-01",
+   "target": "text:support",
+   "query": "A customer was billed twice on the same day after switching plans mid-month; how was it resolved and when will the money return?",
+   "answers": [
+    {
+     "file": "support",
+     "start": 5,
+     "end": 19
+    }
+   ],
+   "why": "Conversation 1: duplicate charge refund.",
+   "paraphrase": true,
+   "wordings": [
+    "duplicate charge",
+    "prorated refund",
+    "plan change billing",
+    "refund 5-10 business days"
+   ]
+  },
+  {
+   "id": "sup-02",
+   "target": "text:support",
+   "query": "A user lost the phone holding their authenticator and has no saved recovery codes; how do we get them back in?",
+   "answers": [
+    {
+     "file": "support",
+     "start": 34,
+     "end": 46
+    }
+   ],
+   "why": "Conversation 3: identity verification and 2FA reset.",
+   "paraphrase": true,
+   "wordings": [
+    "lost 2FA device",
+    "MFA reset",
+    "backup codes",
+    "identity verification"
+   ]
+  },
+  {
+   "id": "sup-03",
+   "target": "text:support",
+   "query": "A downloaded list cuts off at a fixed number of rows though we have many more records; what are the ways to get everything?",
+   "answers": [
+    {
+     "file": "support",
+     "start": 48,
+     "end": 59
+    }
+   ],
+   "why": "Conversation 4: export row limit and workarounds.",
+   "paraphrase": true,
+   "wordings": [
+    "export row limit",
+    "CSV truncated 10,000 rows",
+    "API pagination",
+    "scheduled export"
+   ]
+  }
+ ]
+}

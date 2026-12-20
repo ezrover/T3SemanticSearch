@@ -1,0 +1,230 @@
+{
+ "name": "32m-cpu-int8",
+ "set": "tune1",
+ "model": "cross-encoder/ettin-reranker-32m-v1",
+ "revision": "b33e5ceb5110773ea9cf5e00c9bedc83a8c2afdd",
+ "onnx_file": "onnx/model_qint8_avx512_vnni.onnx",
+ "onnxruntime": "1.32.0",
+ "providers": [
+  "CPUExecutionProvider"
+ ],
+ "hardware": {
+  "os": "Windows 11",
+  "cpu": "AMD Ryzen 9 7940HS w/ Radeon 780M Graphics",
+  "gpu": [
+   "AMD Radeon 780M Graphics"
+  ],
+  "ram_gb": 47.8
+ },
+ "top1": 46,
+ "top3": 48,
+ "top5": 49,
+ "top10": 49,
+ "n": 50,
+ "median_search_s": 3.6,
+ "rerank_total_s": 171,
+ "passages": 7437,
+ "peak_ram_mb": 1679,
+ "rows": [
+  {
+   "id": "flask-01",
+   "rank": 1
+  },
+  {
+   "id": "flask-02",
+   "rank": 1
+  },
+  {
+   "id": "flask-03",
+   "rank": 1
+  },
+  {
+   "id": "flask-04",
+   "rank": 1
+  },
+  {
+   "id": "flask-05",
+   "rank": 1
+  },
+  {
+   "id": "flask-06",
+   "rank": 1
+  },
+  {
+   "id": "flask-07",
+   "rank": 1
+  },
+  {
+   "id": "flask-08",
+   "rank": 1
+  },
+  {
+   "id": "flask-09",
+   "rank": 1
+  },
+  {
+   "id": "flask-10",
+   "rank": 1
+  },
+  {
+   "id": "flask-11",
+   "rank": 1
+  },
+  {
+   "id": "flask-12",
+   "rank": 1
+  },
+  {
+   "id": "rg-01",
+   "rank": 1
+  },
+  {
+   "id": "rg-02",
+   "rank": 3
+  },
+  {
+   "id": "rg-03",
+   "rank": 1
+  },
+  {
+   "id": "rg-04",
+   "rank": 1
+  },
+  {
+   "id": "rg-05",
+   "rank": 1
+  },
+  {
+   "id": "rg-06",
+   "rank": 1
+  },
+  {
+   "id": "rg-07",
+   "rank": 1
+  },
+  {
+   "id": "rg-08",
+   "rank": 1
+  },
+  {
+   "id": "rg-09",
+   "rank": 1
+  },
+  {
+   "id": "rg-10",
+   "rank": 5
+  },
+  {
+   "id": "rg-11",
+   "rank": 1
+  },
+  {
+   "id": "rg-12",
+   "rank": 1
+  },
+  {
+   "id": "rg-13",
+   "rank": 1
+  },
+  {
+   "id": "rg-14",
+   "rank": 1
+  },
+  {
+   "id": "ma-01",
+   "rank": null
+  },
+  {
+   "id": "ma-02",
+   "rank": 1
+  },
+  {
+   "id": "ma-03",
+   "rank": 1
+  },
+  {
+   "id": "ma-04",
+   "rank": 1
+  },
+  {
+   "id": "ma-05",
+   "rank": 1
+  },
+  {
+   "id": "ma-06",
+   "rank": 2
+  },
+  {
+   "id": "sm-01",
+   "rank": 1
+  },
+  {
+   "id": "sm-02",
+   "rank": 1
+  },
+  {
+   "id": "sm-03",
+   "rank": 1
+  },
+  {
+   "id": "sm-04",
+   "rank": 1
+  },
+  {
+   "id": "sm-05",
+   "rank": 1
+  },
+  {
+   "id": "sm-06",
+   "rank": 1
+  },
+  {
+   "id": "rfc-01",
+   "rank": 1
+  },
+  {
+   "id": "rfc-02",
+   "rank": 1
+  },
+  {
+   "id": "rfc-03",
+   "rank": 1
+  },
+  {
+   "id": "rfc-04",
+   "rank": 1
+  },
+  {
+   "id": "rfc-05",
+   "rank": 1
+  },
+  {
+   "id": "rfc-06",
+   "rank": 1
+  },
+  {
+   "id": "prd-01",
+   "rank": 1
+  },
+  {
+   "id": "prd-02",
+   "rank": 1
+  },
+  {
+   "id": "prd-03",
+   "rank": 1
+  },
+  {
+   "id": "sup-01",
+   "rank": 1
+  },
+  {
+   "id": "sup-02",
+   "rank": 1
+  },
+  {
+   "id": "sup-03",
+   "rank": 1
+  }
+ ]
+}

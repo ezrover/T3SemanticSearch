@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Accuracy | T3SemanticSearch</title>
+<meta name="description" content="Measured results and limits.">
+<meta property="og:title" content="Accuracy | T3SemanticSearch">
+<meta property="og:description" content="Measured results and limits.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%234f46e5'/><path d='M7 24V13l6 4v-4l6 4V8h6v16z' fill='white'/></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header>
+  <button id="menu" aria-label="Menu" aria-expanded="false">&#9776;</button>
+  <a class="brand" href="index.html">T3SemanticSearch</a>
+  <div class="search"><input id="q" type="search" placeholder="Search docs" aria-label="Search docs"><div id="results"></div></div>
+  <a href="https://github.com/ezrover/T3SemanticSearch">GitHub</a>
+</header>
+<div class="layout">
+  <nav id="nav"><h2>Start here</h2><a href="index.html">Overview</a><a href="install.html">Install</a><h2>Using it</h2><a href="usage.html">Using it</a><a href="operations.html">Setup and health</a><h2>Reference</h2><a href="reference.html">Technical reference</a><a href="how-it-works.html">How it works</a><a href="models.html">Models and hardware</a><a href="accuracy.html" aria-current="page">Accuracy</a><a href="benchmarks.html">Run the benchmarks</a><a href="design.html">Design notes</a><a href="development.html">Development</a><h2>Help</h2><a href="troubleshooting.html">Troubleshooting</a></nav>
+  <main id="content">
+    <article><h1 id="accuracy-and-speed">Accuracy and speed</h1>
+<h2 id="accuracy">Accuracy</h2>
+<p>A search counts as correct when a passage that answers the question
+is among the 5 results.</p>
+<div class="scroll"><table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th>50 held-out questions</th>
+<th>Top 1</th>
+<th>Top 3</th>
+<th>Top 5</th>
+<th>Top 10</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>With wordings, as agents call it</td>
+<td>82%</td>
+<td>96%</td>
+<td><strong>98%</strong> (49 of 50)</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>Question alone</td>
+<td>80%</td>
+<td>88%</td>
+<td>90% (45 of 50)</td>
+<td>94%</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>The 95% range for 49 of 50 is 90-100%, so 98% is the measured score,
+not a guarantee.</li>
+<li>The questions cover a 9,500-file TypeScript repo, a Go server, Git's
+documentation, SQLite's 9 MB source file, a book, a 1.5 MB specification
+and two pasted texts. 46 of the 50 avoid the wording of the
+passage.</li>
+<li>They were written by Claude agents that had not seen the tool. A
+second agent checked the labels, a third wrote the wordings from the
+questions alone, and the set was scored once, after the design was
+fixed.</li>
+<li>Your own files may score lower, above all where the vocabulary is
+private to your team.</li>
+</ul>
+<p><a href="design.html">docs/design.md</a> has the full measurements,
+including the first design, which scored 74% on questions it had not
+seen.</p>
+<h3 id="run-the-evals">Run the evals</h3>
+<pre><code>git clone https://github.com/ezrover/T3SemanticSearch &amp;&amp; cd T3SemanticSearch
+uv sync
+python3 evals/fetch.py            # downloads the test files (245 MB unpacked) to ~/.cache
+uv run python evals/run.py        # 50 held-out questions, about 10 minutes; fails below 98%
+uv run python tests/test_search.py
+uv run python tests/test_mcp_ops.py
+python3 tests/test_ops.py        # setup, hooks, doctor, journal; no models</code></pre>
+<p><code>evals/run.py tune1 tune2</code> scores the 100 questions used
+for tuning, and <code>--no-wordings</code> shows the score for the
+question alone.</p>
+<h2 id="speed-and-limits">Speed and limits</h2>
+<ul>
+<li><strong>First search of a folder</strong> builds an index: about 5
+seconds for 1,000 files and 50 seconds for 9,500 files on a busy 2019
+Intel MacBook Pro. If a call takes longer than 45 seconds, the tool asks
+the agent to call again and carries on in the background. Later searches
+read each eligible file to check its contents and re-index only changed
+files.</li>
+<li><strong>Each search</strong> took 5 to 13 seconds on that machine,
+always with other heavy work running. It has not been timed on an idle
+or newer machine.</li>
+<li><strong>Skipped in folders:</strong> anything in
+<code>.gitignore</code>, dependency and build folders, binary files, and
+data files such as JSON, CSV and SVG. Pass such a text file by its own
+path to search it.</li>
+<li><strong>Size limit:</strong> 50 MB per file. Set
+<code>T3_SEMANTIC_SEARCH_MAX_FILE_BYTES</code> to change it. PDF and
+Word files must be converted to text first.</li>
+<li><strong>Language:</strong> tested in English only.</li>
+<li><strong>Storage:</strong> indexes contain the text of your files and
+stay in <code>~/.cache/t3-semantic-search</code>. Set
+<code>T3_SEMANTIC_SEARCH_CACHE</code> to move it, and delete the folder
+to clear it.</li>
+</ul>
+</article>
+    <div class="pager"><a href="models.html"><small>Previous</small>Models and hardware</a><a class="next" href="benchmarks.html"><small>Next</small>Run the benchmarks</a></div>
+    <footer>Copyright © 2026 <a href="https://HMI2.com">HMI2.com</a> · MIT licensed · <a href="accuracy.md">This page as Markdown</a> · <a href="llms.txt">llms.txt</a></footer>
+  </main>
+  <aside><h2>On this page</h2><a href="#accuracy">Accuracy</a><a href="#speed-and-limits">Speed and limits</a></aside>
+</div>
+<script src="search.js"></script>
+<script src="site.js"></script>
+</body>
+</html>

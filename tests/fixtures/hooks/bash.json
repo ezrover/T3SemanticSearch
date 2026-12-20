@@ -1,0 +1,10 @@
+{
+ "payload": {
+  "tool_name": "Bash",
+  "tool_input": {
+   "command": "ls -la {cwd}"
+  },
+  "cwd": "{cwd}"
+ },
+ "expect": "allow"
+}

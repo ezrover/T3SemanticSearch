@@ -1,0 +1,10 @@
+{
+ "payload": {
+  "tool_name": "Read",
+  "tool_input": {
+   "file_path": "{binary}"
+  },
+  "cwd": "{cwd}"
+ },
+ "expect": "allow"
+}

@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Install | T3SemanticSearch</title>
+<meta name="description" content="Install, connect to T3 Code, update and remove.">
+<meta property="og:title" content="Install | T3SemanticSearch">
+<meta property="og:description" content="Install, connect to T3 Code, update and remove.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%234f46e5'/><path d='M7 24V13l6 4v-4l6 4V8h6v16z' fill='white'/></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header>
+  <button id="menu" aria-label="Menu" aria-expanded="false">&#9776;</button>
+  <a class="brand" href="index.html">T3SemanticSearch</a>
+  <div class="search"><input id="q" type="search" placeholder="Search docs" aria-label="Search docs"><div id="results"></div></div>
+  <a href="https://github.com/ezrover/T3SemanticSearch">GitHub</a>
+</header>
+<div class="layout">
+  <nav id="nav"><h2>Start here</h2><a href="index.html">Overview</a><a href="install.html" aria-current="page">Install</a><h2>Using it</h2><a href="usage.html">Using it</a><a href="operations.html">Setup and health</a><h2>Reference</h2><a href="reference.html">Technical reference</a><a href="how-it-works.html">How it works</a><a href="models.html">Models and hardware</a><a href="accuracy.html">Accuracy</a><a href="benchmarks.html">Run the benchmarks</a><a href="design.html">Design notes</a><a href="development.html">Development</a><h2>Help</h2><a href="troubleshooting.html">Troubleshooting</a></nav>
+  <main id="content">
+    <article><h1 id="install-and-set-up">Install and set up</h1>
+<h2 id="requirements">Requirements</h2>
+<ul>
+<li><a
+href="https://docs.astral.sh/uv/getting-started/installation/">uv</a>.
+It installs a suitable Python (3.11 to 3.13) if needed.</li>
+<li>Access to the <a
+href="https://github.com/ezrover/T3SemanticSearch">GitHub
+repository</a>.</li>
+<li>About 150 MB for the models, downloaded on first use.</li>
+</ul>
+<h2 id="1-install-the-program">1. Install the program</h2>
+<pre class="sh"><code>uv tool install git+https://github.com/ezrover/T3SemanticSearch</code></pre>
+<p>With SSH keys set up for GitHub you can use
+<code>git+ssh://git@github.com/ezrover/T3SemanticSearch</code>
+instead.</p>
+<h2 id="2-check-that-it-works">2. Check that it works</h2>
+<pre class="sh"><code>echo &quot;The committee meets on Tuesdays.&quot; | t3-semantic-search &quot;when does the group get together&quot; -</code></pre>
+<p>The first run downloads the models. You should see the sentence you
+piped in, labelled <code>text:1-1</code> with a score.</p>
+<h2 id="3-add-it-to-t3-code">3. Add it to T3 Code</h2>
+<p>Get the full path of the program:</p>
+<pre class="sh"><code>which t3-semantic-search</code></pre>
+<p>Then use one of these:</p>
+<ul>
+<li>Ask an agent in a Full access thread: "Add an MCP server named
+semantic-search with the command <code>&lt;full path&gt;</code> and the
+argument <code>--mcp</code>".</li>
+<li>Add it yourself where T3 Code lists MCP servers in Settings, with
+the same name, command and argument.</li>
+</ul>
+<p>Start a new thread afterwards. Threads that were already open do not
+see the new tool.</p>
+<h2 id="use-it-without-t3-code">Use it without T3 Code</h2>
+<pre class="sh"><code>claude mcp add -s user semantic-search -- &quot;$(which t3-semantic-search)&quot; --mcp
+codex mcp add semantic-search -- &quot;$(which t3-semantic-search)&quot; --mcp</code></pre>
+<h2 id="update">Update</h2>
+<pre class="sh"><code>uv tool upgrade t3-semantic-search</code></pre>
+<h2 id="remove">Remove</h2>
+<pre class="sh"><code>uv tool uninstall t3-semantic-search
+rm -rf ~/.cache/t3-semantic-search</code></pre>
+<p>The downloaded models are kept by Hugging Face in
+<code>~/.cache/huggingface/hub</code>: delete the folders
+<code>models--cross-encoder--ettin-reranker-32m-v1</code>,
+<code>models--minishlab--blink-code-16M-int8</code> and
+<code>models--minishlab--shimmer</code> if nothing else uses them.</p>
+<p>Also remove the MCP server entry from T3 Code or your agent.</p>
+</article>
+    <div class="pager"><a href="index.html"><small>Previous</small>Overview</a><a class="next" href="usage.html"><small>Next</small>Using it</a></div>
+    <footer>Copyright © 2026 <a href="https://HMI2.com">HMI2.com</a> · MIT licensed · <a href="install.md">This page as Markdown</a> · <a href="llms.txt">llms.txt</a></footer>
+  </main>
+  <aside><h2>On this page</h2><a href="#requirements">Requirements</a><a href="#1-install-the-program">1. Install the program</a><a href="#2-check-that-it-works">2. Check that it works</a><a href="#3-add-it-to-t3-code">3. Add it to T3 Code</a><a href="#use-it-without-t3-code">Use it without T3 Code</a><a href="#update">Update</a><a href="#remove">Remove</a></aside>
+</div>
+<script src="search.js"></script>
+<script src="site.js"></script>
+</body>
+</html>

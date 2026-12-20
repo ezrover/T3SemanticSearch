@@ -1,0 +1,13 @@
+{
+ "payload": {
+  "tool_name": "shell",
+  "tool_input": {
+   "command": [
+    "cat",
+    "{file}"
+   ]
+  },
+  "cwd": "{cwd}"
+ },
+ "expect": "deny"
+}

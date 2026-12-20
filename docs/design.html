@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design notes | T3SemanticSearch</title>
+<meta name="description" content="Model choice and what changed.">
+<meta property="og:title" content="Design notes | T3SemanticSearch">
+<meta property="og:description" content="Model choice and what changed.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%234f46e5'/><path d='M7 24V13l6 4v-4l6 4V8h6v16z' fill='white'/></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header>
+  <button id="menu" aria-label="Menu" aria-expanded="false">&#9776;</button>
+  <a class="brand" href="index.html">T3SemanticSearch</a>
+  <div class="search"><input id="q" type="search" placeholder="Search docs" aria-label="Search docs"><div id="results"></div></div>
+  <a href="https://github.com/ezrover/T3SemanticSearch">GitHub</a>
+</header>
+<div class="layout">
+  <nav id="nav"><h2>Start here</h2><a href="index.html">Overview</a><a href="install.html">Install</a><h2>Using it</h2><a href="usage.html">Using it</a><a href="operations.html">Setup and health</a><h2>Reference</h2><a href="reference.html">Technical reference</a><a href="how-it-works.html">How it works</a><a href="models.html">Models and hardware</a><a href="accuracy.html">Accuracy</a><a href="benchmarks.html">Run the benchmarks</a><a href="design.html" aria-current="page">Design notes</a><a href="development.html">Development</a><h2>Help</h2><a href="troubleshooting.html">Troubleshooting</a></nav>
+  <main id="content">
+    <article><h1 id="design-and-measurements">Design and measurements</h1>
+<p>Built 2026-12-12. Measured on a 2019 Intel MacBook Pro (8 cores, no
+GPU used).</p>
+<p>The held-out and tuning eval results are saved in
+<code>bench/results/</code>. The comparison figures below were noted
+during tuning and their raw results were not saved; the scripts in
+<code>bench/</code> rerun them.</p>
+<h2 id="choosing-the-model">Choosing the model</h2>
+<p>Published benchmarks and licences gave the shortlist. Each re-ranker
+was then tested on 50 tuning questions, on the same candidate passages
+(up to 60 per question).</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Setup</th>
+<th>Top 1</th>
+<th>Top 3</th>
+<th>Top 5</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Semble's own ranking, no re-ranker</td>
+<td>19</td>
+<td>29</td>
+<td>34</td>
+</tr>
+<tr>
+<td>ms-marco-MiniLM-L6 (23 MB)</td>
+<td>27</td>
+<td>37</td>
+<td>41</td>
+</tr>
+<tr>
+<td>hs-rerank-1 (160 MB)</td>
+<td>36</td>
+<td>42</td>
+<td>45</td>
+</tr>
+<tr>
+<td><strong>ettin-reranker-32m (128 MB)</strong></td>
+<td>36</td>
+<td>44</td>
+<td>46</td>
+</tr>
+</tbody>
+</table></div>
+<p>With a wider pool of candidates, the 32M model reached 48 in the top
+5 and the 150M version 49, at 3.9 and 26 seconds a question. Using the
+150M model for only the second look gave no better top 5 than the 32M
+model, so the small one stayed.</p>
+<p>Not tested: embedding every passage with a transformer such as
+EmbeddingGemma 2 or Qwen3-Embedding. At the speed measured here, the
+180,000 passages of the largest test folder would take hours to index on
+this machine.</p>
+<h2 id="what-changed-along-the-way">What changed along the way</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Design</th>
+<th>Questions it had not seen</th>
+<th>Top 5</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>First design</td>
+<td><code>tune2</code> (then the held-out set)</td>
+<td>37 of 50 (74%)</td>
+</tr>
+<tr>
+<td>Final design</td>
+<td><code>holdout</code> (written afterwards)</td>
+<td>49 of 50 (98%)</td>
+</tr>
+</tbody>
+</table></div>
+<p>The first design scored 96% on the questions it was tuned on and 74%
+on new ones. The misses had three causes:</p>
+<ol type="1">
+<li><strong>Lost text.</strong> Semble 0.9.1 drops text that its parser
+leaves outside every syntax node: 55% of Git's AsciiDoc documentation
+and up to 25% of some YAML files. It also skips files with unknown or no
+extension. Both are fixed here, and <code>tests/test_search.py</code>
+checks that no text is lost.</li>
+<li><strong>Crowding.</strong> In a folder of 180,000 passages, code
+pushed the right docs page out of the candidates. Docs, source and
+secondary files (tests, examples, vendored and generated code) are now
+ranked apart.</li>
+<li><strong>Vocabulary.</strong> Some questions share no words with the
+answer, such as "stamp each file with its content hash" for Git's
+<code>ident</code> attribute. The agent making the call usually knows
+the likely terms, so the tool takes them as <code>wordings</code>. With
+them, the right passage was among the candidates for all 100 tuning
+questions (96 without), and letting the re-ranker read them raised top 5
+from 92 to 97.</li>
+</ol>
+<p>That set was then used for tuning, and new questions were written for
+the final score.</p>
+<h2 id="how-the-held-out-set-was-made">How the held-out set was
+made</h2>
+<ol type="1">
+<li>A Claude agent wrote 50 questions and marked every passage that
+answers each. It was told not to look at the tool. 46 questions avoid
+the passage's wording.</li>
+<li>A second agent checked each label and looked for other valid
+answers. It added one answer to each of two questions
+(<code>"added": true</code>).</li>
+<li>A third agent (Claude Sonnet) wrote the <code>wordings</code> from
+the questions alone, with no access to the files.</li>
+<li>The labels, wordings and design were committed before the set was
+scored, and it was scored once.</li>
+</ol>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Held-out result</th>
+<th>Top 1</th>
+<th>Top 3</th>
+<th>Top 5</th>
+<th>Top 10</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>With wordings</td>
+<td>41</td>
+<td>48</td>
+<td>49</td>
+<td>50</td>
+</tr>
+<tr>
+<td>Question alone</td>
+<td>40</td>
+<td>44</td>
+<td>45</td>
+<td>47</td>
+</tr>
+</tbody>
+</table></div>
+<p>On the 28 questions about folders, plain Semble found 15 in the top
+5; this tool found 27. Plain Semble had no wordings, and its passages of
+100 lines or more were not counted.</p>
+<p>The one miss, <code>caddy-24</code>, was ranked seventh.</p>
+<p>After scoring, indexing was moved to several processes. It produces
+identical passages, which was checked on two folders.</p>
+<h2 id="what-the-score-does-and-does-not-show">What the score does and
+does not show</h2>
+<ul>
+<li>49 of 50 has a 95% range of 90-100%. Telling 98% from 95% reliably
+would take several hundred questions.</li>
+<li>The final test uses the same folders and files as
+<code>tune2</code>, with new questions. Other projects may score
+differently.</li>
+<li>Claude models wrote both the questions and the wordings. Real
+questions may be vaguer.</li>
+<li>The wordings come from a model that knows public projects such as
+SQLite. On private code its guesses will be weaker, and the
+question-alone score of 90% is the safer expectation.</li>
+<li>A result counts when it overlaps an answer passage. The longest
+result was 82 lines.</li>
+</ul>
+<h2 id="settings">Settings</h2>
+<p>All in <code>src/t3_semantic_search/engine.py</code>. Semble is
+pinned to 0.9.1 because <code>chunks.py</code> and <code>files.py</code>
+replace parts of it; rerun the tests and evals before changing that
+version.</p>
+</article>
+    <div class="pager"><a href="benchmarks.html"><small>Previous</small>Run the benchmarks</a><a class="next" href="development.html"><small>Next</small>Development</a></div>
+    <footer>Copyright © 2026 <a href="https://HMI2.com">HMI2.com</a> · MIT licensed · <a href="design.md">This page as Markdown</a> · <a href="llms.txt">llms.txt</a></footer>
+  </main>
+  <aside><h2>On this page</h2><a href="#choosing-the-model">Choosing the model</a><a href="#what-changed-along-the-way">What changed along the way</a><a href="#how-the-held-out-set-was-made">How the held-out set was
+made</a><a href="#what-the-score-does-and-does-not-show">What the score does and
+does not show</a><a href="#settings">Settings</a></aside>
+</div>
+<script src="search.js"></script>
+<script src="site.js"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+{
+ "payload": {
+  "tool_name": "Read",
+  "tool_input": {
+   "file_path": "{cwd}/nope.txt"
+  },
+  "cwd": "{cwd}"
+ },
+ "expect": "allow"
+}

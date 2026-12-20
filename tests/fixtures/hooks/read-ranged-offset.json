@@ -1,0 +1,12 @@
+{
+ "payload": {
+  "tool_name": "Read",
+  "tool_input": {
+   "file_path": "{file}",
+   "offset": 10,
+   "limit": 50
+  },
+  "cwd": "{cwd}"
+ },
+ "expect": "allow"
+}

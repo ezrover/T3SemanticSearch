@@ -1,0 +1,128 @@
+{
+ "name": "T3SemanticSearch",
+ "repo": "https://github.com/ezrover/T3SemanticSearch",
+ "pages": [
+  {
+   "group": "Start here",
+   "slug": "index",
+   "nav": "Overview",
+   "title": "T3SemanticSearch",
+   "desc": "Local semantic search for T3 Code agents.",
+   "parts": [
+    "overview.md"
+   ]
+  },
+  {
+   "group": "Start here",
+   "slug": "install",
+   "nav": "Install",
+   "title": "Install and set up",
+   "desc": "Install, connect to T3 Code, update and remove.",
+   "parts": [
+    "install.md"
+   ]
+  },
+  {
+   "group": "Using it",
+   "slug": "usage",
+   "nav": "Using it",
+   "title": "Using semantic search",
+   "desc": "Ask questions from an agent or the command line.",
+   "parts": [
+    "usage.md"
+   ]
+  },
+  {
+   "group": "Using it",
+   "slug": "operations",
+   "nav": "Setup and health",
+   "title": "Setup, hooks and health checks",
+   "desc": "Register agents, install hooks, check the install, search history, upgrade and purge.",
+   "parts": [
+    "operations.md"
+   ]
+  },
+  {
+   "group": "Reference",
+   "slug": "reference",
+   "nav": "Technical reference",
+   "title": "Technical reference",
+   "desc": "Tool inputs, CLI flags, environment variables, Python API.",
+   "parts": [
+    "reference.md"
+   ]
+  },
+  {
+   "group": "Reference",
+   "slug": "how-it-works",
+   "nav": "How it works",
+   "title": "How it works",
+   "desc": "Chunking, retrieval and re-ranking.",
+   "parts": [
+    "how.md"
+   ]
+  },
+  {
+   "group": "Reference",
+   "slug": "models",
+   "nav": "Models and hardware",
+   "title": "Models and hardware",
+   "desc": "Models tried, why the defaults, and what to try on a stronger machine.",
+   "parts": [
+    "models.md"
+   ]
+  },
+  {
+   "group": "Reference",
+   "slug": "accuracy",
+   "nav": "Accuracy",
+   "title": "Accuracy and speed",
+   "desc": "Measured results and limits.",
+   "parts": [
+    "README.md#Accuracy",
+    "README.md#Speed and limits"
+   ]
+  },
+  {
+   "group": "Reference",
+   "slug": "benchmarks",
+   "nav": "Run the benchmarks",
+   "title": "Run the benchmarks on your computer",
+   "desc": "Repeat the model tests and analyse the results.",
+   "parts": [
+    "evals/local/README.md"
+   ]
+  },
+  {
+   "group": "Reference",
+   "slug": "design",
+   "nav": "Design notes",
+   "title": "Design and measurements",
+   "desc": "Model choice and what changed.",
+   "parts": [
+    "docs/design.md"
+   ]
+  },
+  {
+   "group": "Reference",
+   "slug": "development",
+   "nav": "Development",
+   "title": "Development",
+   "desc": "Tests, evals and benchmarks.",
+   "parts": [
+    "develop.md",
+    "bench/README.md"
+   ]
+  },
+  {
+   "group": "Help",
+   "slug": "troubleshooting",
+   "nav": "Troubleshooting",
+   "title": "Troubleshooting",
+   "desc": "Common problems.",
+   "parts": [
+    "trouble.md"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Troubleshooting | T3SemanticSearch</title>
+<meta name="description" content="Common problems.">
+<meta property="og:title" content="Troubleshooting | T3SemanticSearch">
+<meta property="og:description" content="Common problems.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%234f46e5'/><path d='M7 24V13l6 4v-4l6 4V8h6v16z' fill='white'/></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header>
+  <button id="menu" aria-label="Menu" aria-expanded="false">&#9776;</button>
+  <a class="brand" href="index.html">T3SemanticSearch</a>
+  <div class="search"><input id="q" type="search" placeholder="Search docs" aria-label="Search docs"><div id="results"></div></div>
+  <a href="https://github.com/ezrover/T3SemanticSearch">GitHub</a>
+</header>
+<div class="layout">
+  <nav id="nav"><h2>Start here</h2><a href="index.html">Overview</a><a href="install.html">Install</a><h2>Using it</h2><a href="usage.html">Using it</a><a href="operations.html">Setup and health</a><h2>Reference</h2><a href="reference.html">Technical reference</a><a href="how-it-works.html">How it works</a><a href="models.html">Models and hardware</a><a href="accuracy.html">Accuracy</a><a href="benchmarks.html">Run the benchmarks</a><a href="design.html">Design notes</a><a href="development.html">Development</a><h2>Help</h2><a href="troubleshooting.html" aria-current="page">Troubleshooting</a></nav>
+  <main id="content">
+    <article><h1 id="troubleshooting">Troubleshooting</h1>
+<div class="scroll"><table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>What you see</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>t3-semantic-search: command not found</code></td>
+<td>Run <code>uv tool update-shell</code>, then open a new
+terminal.</td>
+</tr>
+<tr>
+<td>The agent has no <code>semantic_search</code> tool</td>
+<td>Start a new thread. Check that the MCP entry uses the full path and
+the argument <code>--mcp</code>.</td>
+</tr>
+<tr>
+<td>"Search is still running in the background"</td>
+<td>Repeat the call with the same arguments to collect the result.</td>
+</tr>
+<tr>
+<td>"... is relative; pass an absolute path"</td>
+<td>Give the tool full paths.</td>
+</tr>
+<tr>
+<td>"... is larger than 50,000,000 bytes"</td>
+<td>Raise <code>T3_SEMANTIC_SEARCH_MAX_FILE_BYTES</code>.</td>
+</tr>
+<tr>
+<td>"... is a binary file"</td>
+<td>Convert PDF and Word files to text first.</td>
+</tr>
+<tr>
+<td>A JSON or CSV file is not found in a folder search</td>
+<td>Data files are skipped in folders. Pass the file by its own
+path.</td>
+</tr>
+<tr>
+<td>A file is missing from results</td>
+<td>Files ignored by <code>.gitignore</code> and dependency folders are
+skipped.</td>
+</tr>
+<tr>
+<td>Results look stale or wrong</td>
+<td>Delete <code>~/.cache/t3-semantic-search</code> and search again.
+The models are cached separately and stay.</td>
+</tr>
+</tbody>
+</table></div>
+</article>
+    <div class="pager"><a href="development.html"><small>Previous</small>Development</a></div>
+    <footer>Copyright © 2026 <a href="https://HMI2.com">HMI2.com</a> · MIT licensed · <a href="troubleshooting.md">This page as Markdown</a> · <a href="llms.txt">llms.txt</a></footer>
+  </main>
+  <aside></aside>
+</div>
+<script src="search.js"></script>
+<script src="site.js"></script>
+</body>
+</html>

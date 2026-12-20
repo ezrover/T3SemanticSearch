@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Setup and health | T3SemanticSearch</title>
+<meta name="description" content="Register agents, install hooks, check the install, search history, upgrade and purge.">
+<meta property="og:title" content="Setup and health | T3SemanticSearch">
+<meta property="og:description" content="Register agents, install hooks, check the install, search history, upgrade and purge.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%234f46e5'/><path d='M7 24V13l6 4v-4l6 4V8h6v16z' fill='white'/></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header>
+  <button id="menu" aria-label="Menu" aria-expanded="false">&#9776;</button>
+  <a class="brand" href="index.html">T3SemanticSearch</a>
+  <div class="search"><input id="q" type="search" placeholder="Search docs" aria-label="Search docs"><div id="results"></div></div>
+  <a href="https://github.com/ezrover/T3SemanticSearch">GitHub</a>
+</header>
+<div class="layout">
+  <nav id="nav"><h2>Start here</h2><a href="index.html">Overview</a><a href="install.html">Install</a><h2>Using it</h2><a href="usage.html">Using it</a><a href="operations.html" aria-current="page">Setup and health</a><h2>Reference</h2><a href="reference.html">Technical reference</a><a href="how-it-works.html">How it works</a><a href="models.html">Models and hardware</a><a href="accuracy.html">Accuracy</a><a href="benchmarks.html">Run the benchmarks</a><a href="design.html">Design notes</a><a href="development.html">Development</a><h2>Help</h2><a href="troubleshooting.html">Troubleshooting</a></nav>
+  <main id="content">
+    <article><h1 id="setup-hooks-and-health-checks">Setup, hooks and health
+checks</h1>
+<h2 id="set-up-your-agents">Set up your agents</h2>
+<p><code>setup</code> adds the MCP server to the config file of each
+agent it finds, so you do not edit them by hand.</p>
+<pre class="sh"><code>t3-semantic-search setup --dry-run     # show the plan, change nothing
+t3-semantic-search setup               # apply it
+t3-semantic-search setup --remove      # take it out again</code></pre>
+<p>Supported agents: Claude Code, Codex, Gemini CLI, Qwen Code, Kiro,
+OpenCode, VS Code (Copilot) and Copilot CLI. Pick some with
+<code>--agents claude-code,codex</code>.</p>
+<ul>
+<li>It shows a plan first, and saves the original of every file it
+changes under <code>~/.cache/t3-semantic-search/backups</code>.</li>
+<li>If a write fails, the files already written are put back.</li>
+<li>A config file it cannot parse is left alone and reported; the other
+agents are still set up, and the command exits with 1.</li>
+<li>If a file changes between the plan and the write, it is not
+overwritten: run setup again.</li>
+<li>Other servers and settings in the file are kept, and so are extra
+keys you added to this server's own entry. Running it twice changes
+nothing. JSON files keep their line endings, indent style and final
+newline, so <code>--remove</code> restores them; a symbolic link stays a
+link.</li>
+<li>Restart the agent afterwards. Sessions that are already open do not
+see the new tool.</li>
+</ul>
+<h2 id="hooks-claude-code-and-codex">Hooks (Claude Code and Codex)</h2>
+<pre class="sh"><code>t3-semantic-search setup --hooks --agents claude-code,codex      # also registers the MCP server
+t3-semantic-search setup --hooks-only --agents claude-code,codex # hooks only, for agents that already get the server (T3 Code)</code></pre>
+<p>Hooks go into <code>~/.claude/settings.json</code> and
+<code>~/.codex/hooks.json</code>, next to any hooks you already have.
+Codex asks you to trust a new hook the first time.</p>
+<ul>
+<li><strong>Before a file read:</strong> a whole-file <code>Read</code>
+of a text file over 256 KB, or a shell command that is exactly
+<code>cat &lt;that file&gt;</code> (no flags, pipes or redirects), is
+refused with a message that names <code>semantic_search</code>. A read
+with <code>offset</code> or <code>limit</code>, and any other command,
+always goes through. The hook does nothing unless this server is
+registered in Claude Code, T3 Code or Codex. Change the limit with
+<code>T3_SEMANTIC_SEARCH_HOOK_BYTES</code>.</li>
+<li><strong>At session start:</strong> one line that tells the agent the
+tool exists and, when you searched this project before, how many earlier
+searches there are.</li>
+</ul>
+<p>A hook never blocks the agent because of its own problem: on any
+error it allows the call and writes one line to
+<code>hook-errors.log</code> in the cache folder. Turn all hooks off
+with <code>T3_SEMANTIC_SEARCH_HOOKS=0</code>. Other agents are not
+supported yet.</p>
+<h2 id="check-the-install">Check the install</h2>
+<pre class="sh"><code>t3-semantic-search doctor          # a table; each failing row names its fix
+t3-semantic-search doctor --json</code></pre>
+<p>It checks the Python version, the packages, the downloaded models,
+the cache folder, each agent's registration, the hooks and the journal.
+The exit code is 1 when a check fails. Agents can call the
+<code>doctor</code> tool.</p>
+<h2 id="earlier-searches">Earlier searches</h2>
+<p>Each search is noted in <code>journal.db</code> in the cache folder:
+the time, the question, your wordings, the folders, how long it took and
+where the best passage was (<code>path:start-end</code>). The text of
+passages is never stored. Entries older than 90 days are deleted.</p>
+<pre class="sh"><code>t3-semantic-search history          # the latest session; -n 20 for more, --all for every session
+t3-semantic-search stats</code></pre>
+<p>An agent can call <code>search_history</code> to reopen a passage it
+found earlier without searching again. Turn the journal off with
+<code>T3_SEMANTIC_SEARCH_JOURNAL=0</code>.</p>
+<h2 id="upgrade-and-clean-up">Upgrade and clean up</h2>
+<pre class="sh"><code>t3-semantic-search upgrade                 # uv tool upgrade, then doctor
+t3-semantic-search purge --indexes         # saved indexes; the next search rebuilds them
+t3-semantic-search purge --journal
+t3-semantic-search purge --all</code></pre>
+<p><code>purge</code> lists what it will delete and asks first
+(<code>--yes</code> skips the question). It only touches index folders
+and the journal inside the cache folder; the journal is emptied in
+place. The <code>purge</code> tool for agents can only delete saved
+indexes, and only when <code>confirm</code> is true.</p>
+</article>
+    <div class="pager"><a href="usage.html"><small>Previous</small>Using it</a><a class="next" href="reference.html"><small>Next</small>Technical reference</a></div>
+    <footer>Copyright © 2026 <a href="https://HMI2.com">HMI2.com</a> · MIT licensed · <a href="operations.md">This page as Markdown</a> · <a href="llms.txt">llms.txt</a></footer>
+  </main>
+  <aside><h2>On this page</h2><a href="#set-up-your-agents">Set up your agents</a><a href="#hooks-claude-code-and-codex">Hooks (Claude Code and Codex)</a><a href="#check-the-install">Check the install</a><a href="#earlier-searches">Earlier searches</a><a href="#upgrade-and-clean-up">Upgrade and clean up</a></aside>
+</div>
+<script src="search.js"></script>
+<script src="site.js"></script>
+</body>
+</html>

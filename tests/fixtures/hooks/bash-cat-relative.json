@@ -1,0 +1,10 @@
+{
+ "payload": {
+  "tool_name": "Bash",
+  "tool_input": {
+   "command": "cat big.txt"
+  },
+  "cwd": "{cwd}"
+ },
+ "expect": "deny"
+}

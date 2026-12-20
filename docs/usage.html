@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Using it | T3SemanticSearch</title>
+<meta name="description" content="Ask questions from an agent or the command line.">
+<meta property="og:title" content="Using it | T3SemanticSearch">
+<meta property="og:description" content="Ask questions from an agent or the command line.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%234f46e5'/><path d='M7 24V13l6 4v-4l6 4V8h6v16z' fill='white'/></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header>
+  <button id="menu" aria-label="Menu" aria-expanded="false">&#9776;</button>
+  <a class="brand" href="index.html">T3SemanticSearch</a>
+  <div class="search"><input id="q" type="search" placeholder="Search docs" aria-label="Search docs"><div id="results"></div></div>
+  <a href="https://github.com/ezrover/T3SemanticSearch">GitHub</a>
+</header>
+<div class="layout">
+  <nav id="nav"><h2>Start here</h2><a href="index.html">Overview</a><a href="install.html">Install</a><h2>Using it</h2><a href="usage.html" aria-current="page">Using it</a><a href="operations.html">Setup and health</a><h2>Reference</h2><a href="reference.html">Technical reference</a><a href="how-it-works.html">How it works</a><a href="models.html">Models and hardware</a><a href="accuracy.html">Accuracy</a><a href="benchmarks.html">Run the benchmarks</a><a href="design.html">Design notes</a><a href="development.html">Development</a><h2>Help</h2><a href="troubleshooting.html">Troubleshooting</a></nav>
+  <main id="content">
+    <article><h1 id="using-semantic-search">Using semantic search</h1>
+<h2 id="ask-from-an-agent">Ask from an agent</h2>
+<p>Ask as you normally would. Agents pick the tool when they do not know
+the exact wording. To make sure, name it:</p>
+<ul>
+<li>"Use semantic search to find where we refresh expired tokens."</li>
+<li>"Semantic search this log for the first sign of the disk filling up:
+/var/log/app.log"</li>
+<li>"Find the part of this 300-page spec that covers lock
+recovery."</li>
+</ul>
+<p>The tool always returns its closest passages, even when the answer is
+not there. Read the lines before relying on them. If none fit, ask again
+with other words.</p>
+<h2 id="use-the-command-line">Use the command line</h2>
+<p>Search a folder:</p>
+<pre class="sh"><code>t3-semantic-search &quot;where are uploads size-limited&quot; ~/code/my-app</code></pre>
+<p>Search one file, ask for more results and add likely wordings:</p>
+<pre class="sh"><code>t3-semantic-search &quot;why do remote islands have no native frogs&quot; book.txt -k 10 -w &quot;batrachians absent&quot; -w &quot;oceanic islands&quot;</code></pre>
+<p>Search the output of another command:</p>
+<pre class="sh"><code>git log -p | t3-semantic-search &quot;when did we change the retry limit&quot; -</code></pre>
+<p>Search only documentation and print JSON:</p>
+<pre class="sh"><code>t3-semantic-search &quot;how to configure logging&quot; . --content docs --json</code></pre>
+<p>With no path, it searches the current folder.</p>
+<h2 id="write-good-questions">Write good questions</h2>
+<ul>
+<li>Ask one specific question per search. Between 6 and 25 words works
+best.</li>
+<li>Add 2 to 4 wordings (<code>-w</code>) that the passage itself
+probably uses: technical terms, synonyms, identifiers or headings.</li>
+<li>Narrow the folder when you can. It is faster and more precise.</li>
+</ul>
+</article>
+    <div class="pager"><a href="install.html"><small>Previous</small>Install</a><a class="next" href="operations.html"><small>Next</small>Setup and health</a></div>
+    <footer>Copyright © 2026 <a href="https://HMI2.com">HMI2.com</a> · MIT licensed · <a href="usage.md">This page as Markdown</a> · <a href="llms.txt">llms.txt</a></footer>
+  </main>
+  <aside><h2>On this page</h2><a href="#ask-from-an-agent">Ask from an agent</a><a href="#use-the-command-line">Use the command line</a><a href="#write-good-questions">Write good questions</a></aside>
+</div>
+<script src="search.js"></script>
+<script src="site.js"></script>
+</body>
+</html>

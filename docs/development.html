@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Development | T3SemanticSearch</title>
+<meta name="description" content="Tests, evals and benchmarks.">
+<meta property="og:title" content="Development | T3SemanticSearch">
+<meta property="og:description" content="Tests, evals and benchmarks.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%234f46e5'/><path d='M7 24V13l6 4v-4l6 4V8h6v16z' fill='white'/></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header>
+  <button id="menu" aria-label="Menu" aria-expanded="false">&#9776;</button>
+  <a class="brand" href="index.html">T3SemanticSearch</a>
+  <div class="search"><input id="q" type="search" placeholder="Search docs" aria-label="Search docs"><div id="results"></div></div>
+  <a href="https://github.com/ezrover/T3SemanticSearch">GitHub</a>
+</header>
+<div class="layout">
+  <nav id="nav"><h2>Start here</h2><a href="index.html">Overview</a><a href="install.html">Install</a><h2>Using it</h2><a href="usage.html">Using it</a><a href="operations.html">Setup and health</a><h2>Reference</h2><a href="reference.html">Technical reference</a><a href="how-it-works.html">How it works</a><a href="models.html">Models and hardware</a><a href="accuracy.html">Accuracy</a><a href="benchmarks.html">Run the benchmarks</a><a href="design.html">Design notes</a><a href="development.html" aria-current="page">Development</a><h2>Help</h2><a href="troubleshooting.html">Troubleshooting</a></nav>
+  <main id="content">
+    <article><h1 id="development">Development</h1>
+<h2 id="set-up-and-test">Set up and test</h2>
+<pre class="sh"><code>git clone https://github.com/ezrover/T3SemanticSearch &amp;&amp; cd T3SemanticSearch
+uv sync
+uv run python tests/test_search.py</code></pre>
+<p>Most tests use a stand-in re-ranker. The stdio test loads the real
+model and downloads it on first use. Run
+<code>node --test tests/privacy.test.mjs</code> for the Git privacy
+checks.</p>
+<h2 id="run-the-evals">Run the evals</h2>
+<pre class="sh"><code>python3 evals/fetch.py       # downloads the test files (245 MB unpacked)
+uv run python evals/run.py   # 50 held-out questions, about 10 minutes; fails below 98%</code></pre>
+<p><code>evals/run.py tune1 tune2</code> scores the tuning questions,
+<code>--no-wordings</code> scores the question alone, and
+<code>--out FILE</code> saves each result. Rerun the tests and evals
+before changing the semble version.</p>
+<h2 id="rebuild-this-site">Rebuild this site</h2>
+<p>The site in <code>docs/</code> is generated from
+<code>docs/_src/</code>, <code>README.md</code>,
+<code>docs/design.md</code> and <code>bench/README.md</code>. With <a
+href="https://pandoc.org/installing.html">pandoc</a> installed:</p>
+<pre class="sh"><code>python3 docs/_src/build.py</code></pre>
+<h2 id="model-comparisons">Model comparisons</h2>
+<p>These are the experiments behind <a
+href="design.html">docs/design.md</a>. You do not need them to use the
+tool or to run the evals. They read only the tuning questions
+(<code>tune1</code>, <code>tune2</code>), except
+<code>baseline.py</code>, which scores plain Semble on the held-out
+set.</p>
+<pre><code>python3 evals/fetch.py
+bash bench/fetch_models.sh
+mkdir -p /tmp/bench</code></pre>
+<div class="scroll"><table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Command, from the repo root</th>
+<th>Compares</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>uv run python bench/sweep.py /tmp/bench/scores.json</code></td>
+<td>First-stage settings and four re-rankers</td>
+</tr>
+<tr>
+<td><code>uv run python bench/sweep2.py /tmp/bench</code></td>
+<td>Wider candidate pools and passage context</td>
+</tr>
+<tr>
+<td><code>uv run python bench/second_stage.py</code></td>
+<td>Which model takes the second look</td>
+</tr>
+<tr>
+<td><code>uv run python bench/recall.py tune1 tune2</code></td>
+<td>Where right passages are lost before re-ranking</td>
+</tr>
+<tr>
+<td><code>uv run python bench/wordings.py /tmp/bench</code></td>
+<td>What the wordings add to the first stage</td>
+</tr>
+<tr>
+<td><code>uv run python bench/rerank_wordings.py /tmp/bench</code></td>
+<td>Whether the re-ranker should read the wordings</td>
+</tr>
+<tr>
+<td><code>uv run python bench/baseline.py</code></td>
+<td>Plain Semble</td>
+</tr>
+</tbody>
+</table></div>
+<p>The re-ranker runs take from 10 minutes to over an hour on a laptop.
+The early scripts now run on the fixed index, so their numbers will
+differ a little from the table in the design notes, which was measured
+before the fixes.</p>
+<p><code>results/</code> holds the per-question results of the saved
+eval runs. To see where a missed passage was lost, save a run and pass
+it in:</p>
+<pre><code>uv run python evals/run.py tune2 --min 0 --out /tmp/bench/tune2.json
+uv run python bench/diagnose.py tune2 /tmp/bench/tune2.json</code></pre>
+</article>
+    <div class="pager"><a href="design.html"><small>Previous</small>Design notes</a><a class="next" href="troubleshooting.html"><small>Next</small>Troubleshooting</a></div>
+    <footer>Copyright © 2026 <a href="https://HMI2.com">HMI2.com</a> · MIT licensed · <a href="development.md">This page as Markdown</a> · <a href="llms.txt">llms.txt</a></footer>
+  </main>
+  <aside><h2>On this page</h2><a href="#set-up-and-test">Set up and test</a><a href="#run-the-evals">Run the evals</a><a href="#rebuild-this-site">Rebuild this site</a><a href="#model-comparisons">Model comparisons</a></aside>
+</div>
+<script src="search.js"></script>
+<script src="site.js"></script>
+</body>
+</html>

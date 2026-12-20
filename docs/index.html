@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Overview | T3SemanticSearch</title>
+<meta name="description" content="Local semantic search for T3 Code agents.">
+<meta property="og:title" content="Overview | T3SemanticSearch">
+<meta property="og:description" content="Local semantic search for T3 Code agents.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%234f46e5'/><path d='M7 24V13l6 4v-4l6 4V8h6v16z' fill='white'/></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header>
+  <button id="menu" aria-label="Menu" aria-expanded="false">&#9776;</button>
+  <a class="brand" href="index.html">T3SemanticSearch</a>
+  <div class="search"><input id="q" type="search" placeholder="Search docs" aria-label="Search docs"><div id="results"></div></div>
+  <a href="https://github.com/ezrover/T3SemanticSearch">GitHub</a>
+</header>
+<div class="layout">
+  <nav id="nav"><h2>Start here</h2><a href="index.html" aria-current="page">Overview</a><a href="install.html">Install</a><h2>Using it</h2><a href="usage.html">Using it</a><a href="operations.html">Setup and health</a><h2>Reference</h2><a href="reference.html">Technical reference</a><a href="how-it-works.html">How it works</a><a href="models.html">Models and hardware</a><a href="accuracy.html">Accuracy</a><a href="benchmarks.html">Run the benchmarks</a><a href="design.html">Design notes</a><a href="development.html">Development</a><h2>Help</h2><a href="troubleshooting.html">Troubleshooting</a></nav>
+  <main id="content">
+    <article><h1 id="t3semanticsearch">T3SemanticSearch</h1>
+<p>Ask a question in plain words and get the passages that answer it,
+with file paths and line numbers. It searches folders, single files and
+pasted text on your own machine. Nothing is uploaded and there is no API
+key.</p>
+<p><a href="install.html" class="button">Install</a> <a
+href="https://github.com/ezrover/T3SemanticSearch"
+class="button secondary">View on GitHub</a></p>
+<h2 id="what-is-it-for">What is it for?</h2>
+<p>Use it when you know what you mean but not the words the file uses:
+"where do we refresh expired tokens" or "what does this spec say about
+lock recovery". Use grep when you know the exact text or need every
+occurrence.</p>
+<h2 id="which-agents-can-use-it">Which agents can use it?</h2>
+<p>It is an MCP server, so agents in T3 Code (Claude, Codex and others)
+can call it, as can Claude Code and Codex on their own. There is also a
+command line.</p>
+<h2 id="how-accurate-is-it">How accurate is it?</h2>
+<p>On 50 held-out questions, a passage that answers the question was
+among the first 5 results 98% of the time when the agent supplied likely
+wordings, and 90% with the question alone. See <a
+href="accuracy.html">accuracy and limits</a>.</p>
+</article>
+    <div class="pager"><a class="next" href="install.html"><small>Next</small>Install</a></div>
+    <footer>Copyright © 2026 <a href="https://HMI2.com">HMI2.com</a> · MIT licensed · <a href="index.md">This page as Markdown</a> · <a href="llms.txt">llms.txt</a></footer>
+  </main>
+  <aside><h2>On this page</h2><a href="#what-is-it-for">What is it for?</a><a href="#which-agents-can-use-it">Which agents can use it?</a><a href="#how-accurate-is-it">How accurate is it?</a></aside>
+</div>
+<script src="search.js"></script>
+<script src="site.js"></script>
+</body>
+</html>
