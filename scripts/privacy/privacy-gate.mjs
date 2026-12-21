@@ -4,7 +4,7 @@
 import { execFileSync } from "node:child_process";
 import { chmodSync, existsSync, lstatSync, readFileSync, readlinkSync } from "node:fs";
 import { homedir, hostname, userInfo } from "node:os";
-import { join, resolve } from "node:path";
+import { dirname, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { extractPdfText, UNDECODABLE } from "./pdf-text.mjs";
 
@@ -351,7 +351,17 @@ export function scanWorkingTree(repoRoot, opts = {}) {
   const hits = [];
   for (const rel of files) {
     const full = join(repoRoot, rel);
-    const buf = lstatSync(full).isSymbolicLink() ? Buffer.from(readlinkSync(full), "utf8") : readFileSync(full);
+    let buf;
+    if (lstatSync(full).isSymbolicLink()) {
+      const target = readlinkSync(full);
+      const resolved = resolve(dirname(full), target);
+      const rootAbs = resolve(repoRoot);
+      const inside = resolved === rootAbs || resolved.startsWith(rootAbs + sep);
+      const text = inside ? relative(dirname(full), resolved).replace(/\\/g, "/") : target;
+      buf = Buffer.from(text, "utf8");
+    } else {
+      buf = readFileSync(full);
+    }
     hits.push(...scanBuffer(rel, buf, scanOpts));
   }
   return { filesScanned: files.length, hits };

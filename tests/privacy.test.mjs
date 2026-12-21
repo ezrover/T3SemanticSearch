@@ -43,6 +43,7 @@ test("directory symlinks in working tree are scanned by link target without EISD
   writeFileSync(join(root, ".agents", "skills", "SKILL.md"), "clean skill\n");
   mkdirSync(join(root, ".claude"), { recursive: true });
   symlinkSync("../.agents/skills", join(root, ".claude", "skills"));
+  symlinkSync(join(root, ".agents", "skills"), join(root, ".claude", "skills-abs"));
   const result = scanWorkingTree(root, { blocklist: [] });
   assert.equal(result.hits.length, 0);
 });
