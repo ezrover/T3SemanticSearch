@@ -25,7 +25,9 @@
 <h2 id="mcp-tool-semantic_search">MCP tool:
 <code>semantic_search</code></h2>
 <p>Start the server with <code>t3-semantic-search --mcp</code>. It
-speaks MCP over stdio and offers one tool.</p>
+speaks MCP over stdio and exposes <code>semantic_search</code> plus four
+auxiliary tools (<code>search_history</code>, <code>doctor</code>,
+<code>stats</code>, <code>purge</code>).</p>
 <div class="scroll"><table>
 <colgroup>
 <col style="width: 25%" />
@@ -218,7 +220,7 @@ VNNI processors, else <code>onnx/model.onnx</code>.</td>
 <tr>
 <td><code>T3_SEMANTIC_SEARCH_HOOK_BYTES</code></td>
 <td><code>262144</code></td>
-<td>Whole-file reads above this size are refused by the Claude Code
+<td>Whole-file reads above this size are refused by the PreToolUse
 hook.</td>
 </tr>
 </tbody>
@@ -286,7 +288,7 @@ with the reason when it cannot search. Pasted text has the path
 </tr>
 <tr>
 <td><code>src/t3_semantic_search/hooks.py</code></td>
-<td>The Claude Code hooks.</td>
+<td>The Claude Code, Codex and Gemini Antigravity hooks.</td>
 </tr>
 <tr>
 <td><code>src/t3_semantic_search/doctor.py</code></td>

@@ -37,7 +37,7 @@ Subcommands are recognised only as the first argument: `setup`, `doctor`, `upgra
 
 `setup [--agents a,b] [--hooks] [--remove] [--dry-run] [--yes]`
 
-Hosts: `claude-code`, `codex`, `gemini`, `qwen`, `kiro`, `opencode`, `vscode`, `copilot-cli`. Each has a config file and an entry format; the registered server is named `semantic-search`, runs this program's absolute path with the argument `--mcp`.
+Hosts: `claude-code`, `codex`, `antigravity`, `gemini`, `qwen`, `kiro`, `opencode`, `vscode`, `copilot-cli`. Each has a config file and an entry format; the registered server is named `semantic-search`, runs this program's absolute path with the argument `--mcp`.
 
 | ID | Requirement |
 |-|-|
@@ -54,16 +54,16 @@ Hosts: `claude-code`, `codex`, `gemini`, `qwen`, `kiro`, `opencode`, `vscode`, `
 
 ## Hooks (`setup --hooks`, `hook <event>`)
 
-Supported for Claude Code (`~/.claude/settings.json`) and Codex (`~/.codex/hooks.json`; Codex asks you to trust a new hook the first time). Hosts without a verified hook format are named as unsupported in the plan, not silently skipped. `setup --hooks-only` installs hooks without registering the MCP server, for agents that already get it another way (T3 Code).
+Supported for Claude Code (`~/.claude/settings.json`), Codex (`~/.codex/hooks.json`; Codex asks you to trust a new hook the first time) and Gemini Antigravity (`~/.gemini/config/hooks.json`). Hosts without a verified hook format are named as unsupported in the plan, not silently skipped. `setup --hooks-only` installs hooks without registering the MCP server, for agents that already get it another way (T3 Code).
 
 | ID | Requirement |
 |-|-|
-| HOOK-1 | `hook pre-tool-use` reads the host's JSON from stdin and writes the host's reply to stdout. |
-| HOOK-2b | A shell tool call (`Bash`, `shell`, `exec_command` and the other shell tool names Codex uses) that is exactly `cat <one file>`, with no flag, pipe, redirect, substitution or glob, is treated like a whole-file `Read`. Anything else is allowed. |
-| HOOK-2 | A `Read` of a text file larger than `T3_SEMANTIC_SEARCH_HOOK_BYTES` (default 262144) with no `offset` or `limit` is denied with a reason that names `semantic_search` and the ranged `Read`. A read with `offset` or `limit` is allowed. |
-| HOOK-3b | The server counts as present when Claude Code (user, project or `.mcp.json`), T3 Code (`~/.t3/userdata/settings.json`) or Codex (`config.toml`) has it. |
+| HOOK-1 | `hook pre-tool-use` reads the host's JSON from stdin and writes the host's reply to stdout (`hookSpecificOutput` for Claude Code/Codex; protojson `{"decision": "deny", "reason": ...}` for Gemini Antigravity). |
+| HOOK-2b | A shell tool call (`Bash`, `shell`, `exec_command`, `run_command` and the other shell tool names Codex uses) that is exactly `cat <one file>`, with no flag, pipe, redirect, substitution or glob, is treated like a whole-file `Read`. Anything else is allowed. |
+| HOOK-2 | A `Read` (or Antigravity `read_file` / `view_file`) of a text file larger than `T3_SEMANTIC_SEARCH_HOOK_BYTES` (default 262144) with no `offset`/`limit` (or `StartLine`/`EndLine`/`ByteOffset`) is denied with a reason that names `semantic_search` and the ranged read. A ranged read is allowed. |
+| HOOK-3b | The server counts as present when Claude Code (user, project or `.mcp.json`), T3 Code (`~/.t3/userdata/settings.json`), Codex (`config.toml`) or Gemini Antigravity (`~/.gemini/config/mcp_config.json`) has it. |
 | HOOK-3 | A missing file, a small file, a non-`Read` tool, a missing semantic-search server, unparsable input, an empty stdin or any exception results in exit 0 and an allow (empty output). |
-| HOOK-4 | `hook session-start` prints one line of added context that names the tools and, when the journal has entries for the project, how many earlier searches exist. |
+| HOOK-4 | `hook session-start` prints one line of added context (`additionalContext` for Claude Code/Codex; `injectSteps` for Gemini Antigravity) that names the tools and, when the journal has entries for the project, how many earlier searches exist. |
 | HOOK-5 | The hook never writes to stderr or stdout except its reply; errors, including journal errors, go as one line to `<cache>/hook-errors.log`. It finishes in under one second on a cold start (no heavy imports, P5). |
 | HOOK-6 | Hooks are installed into the host's settings by setup, de-duplicated by command, and removed by `setup --remove`. |
 | HOOK-7 | `T3_SEMANTIC_SEARCH_HOOKS=0` makes every hook a no-op. |

@@ -1,0 +1,15 @@
+{
+ "payload": {
+  "hookEventName": "PreToolUse",
+  "conversationId": "conv-1",
+  "cwd": "{cwd}",
+  "toolCall": {
+   "id": "tc-1",
+   "name": "read_file",
+   "args": {
+    "Path": "{file}"
+   }
+  }
+ },
+ "expect": "deny"
+}

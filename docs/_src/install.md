@@ -40,6 +40,7 @@ Start a new thread afterwards. Threads that were already open do not see the new
 ```sh
 claude mcp add -s user semantic-search -- "$(which t3-semantic-search)" --mcp
 codex mcp add semantic-search -- "$(which t3-semantic-search)" --mcp
+t3-semantic-search setup --agents antigravity
 ```
 
 ## Update

@@ -1,4 +1,4 @@
-"""MCP server with one tool, semantic_search."""
+"""MCP server exposing semantic_search and auxiliary operations tools."""
 import asyncio
 import hashlib
 import time

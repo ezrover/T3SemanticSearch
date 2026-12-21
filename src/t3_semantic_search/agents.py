@@ -1,4 +1,4 @@
-"""Register the MCP server (and, for Claude Code, the hooks) in each agent's own config file.
+"""Register the MCP server (and hooks for Claude Code, Codex and Gemini Antigravity) in each agent's own config file.
 
 Every change goes through a plan, a backup of the original bytes and an atomic write. If a write fails, the files
 already written are restored. Standard library only.
@@ -50,6 +50,8 @@ HOSTS: dict[str, Host] = {h.name: h for h in (
          entry=lambda c: {"type": "stdio", "command": c, "args": ["--mcp"], "env": {}}),
     Host("codex", "Codex", lambda h: h / ".codex/config.toml", lambda h: h / ".codex",
          key="mcp_servers", kind="toml"),
+    Host("antigravity", "Gemini Antigravity", lambda h: h / ".gemini/config/mcp_config.json",
+         lambda h: h / ".gemini/config"),
     Host("gemini", "Gemini CLI", lambda h: h / ".gemini/settings.json", lambda h: h / ".gemini"),
     Host("qwen", "Qwen Code", lambda h: h / ".qwen/settings.json", lambda h: h / ".qwen"),
     Host("kiro", "Kiro", lambda h: h / ".kiro/settings/mcp.json", lambda h: h / ".kiro"),
@@ -61,9 +63,18 @@ HOSTS: dict[str, Host] = {h.name: h for h in (
          entry=lambda c: {"type": "local", "command": c, "args": ["--mcp"], "tools": ["*"]}),
 )}
 SHELL_TOOLS = "Bash|shell|local_shell|exec_command|container.exec|exec|shell_command"
-HOOK_HOSTS = ("claude-code", "codex")
-HOOK_FILE = {"claude-code": lambda home: home / ".claude/settings.json", "codex": lambda home: home / ".codex/hooks.json"}
-HOOK_MATCHER = {"claude-code": f"Read|{SHELL_TOOLS}", "codex": SHELL_TOOLS}
+HOOK_HOSTS = ("claude-code", "codex", "antigravity")
+HOOK_FILE = {
+    "claude-code": lambda home: home / ".claude/settings.json",
+    "codex": lambda home: home / ".codex/hooks.json",
+    "antigravity": lambda home: home / ".gemini/config/hooks.json",
+}
+HOOK_MATCHER = {
+    "claude-code": f"Read|{SHELL_TOOLS}",
+    "codex": SHELL_TOOLS,
+    "antigravity": "read_file|view_file|run_command",
+}
+ANTIGRAVITY_HOOK_NAME = settings.NAME
 
 
 @dataclass
@@ -338,6 +349,30 @@ def _without_ours(groups: list) -> list:
     return kept
 
 
+def _antigravity_commands(data: dict) -> list[str]:
+    found: list[str] = []
+    for spec in data.values():
+        if not isinstance(spec, dict):
+            raise ValueError("a hook entry is not an object")
+        pre = spec.get("PreToolUse", [])
+        if not isinstance(pre, list) or not all(isinstance(g, dict) for g in pre):
+            raise ValueError("'PreToolUse' is not a list of objects")
+        for g in pre:
+            inner = g.get("hooks", [])
+            if not isinstance(inner, list) or not all(isinstance(h, dict) for h in inner):
+                raise ValueError("'hooks' is not a list of objects")
+            for h in inner:
+                if is_ours(h.get("command")):
+                    found.append(h["command"])
+        start = spec.get("SessionStart", [])
+        if not isinstance(start, list) or not all(isinstance(h, dict) for h in start):
+            raise ValueError("'SessionStart' is not a list of objects")
+        for h in start:
+            if is_ours(h.get("command")):
+                found.append(h["command"])
+    return found
+
+
 def hook_state(home: Path, host: str = "claude-code") -> tuple[str, str]:
     """(state, detail) for one agent's hooks: absent, present or error."""
     file = HOOK_FILE[host](home)
@@ -345,14 +380,75 @@ def hook_state(home: Path, host: str = "claude-code") -> tuple[str, str]:
         return "absent", ""
     try:
         data = _load(file.read_text(encoding="utf-8") or "{}")
-        commands = [h.get("command") for groups in data.get("hooks", {}).values() for g in groups
-                    for h in g.get("hooks", []) if is_ours(h.get("command"))]
+        if not isinstance(data, dict):
+            raise ValueError("top level is not an object")
+        if host == "antigravity":
+            commands = _antigravity_commands(data)
+        else:
+            commands = [h.get("command") for groups in data.get("hooks", {}).values() for g in groups
+                        for h in g.get("hooks", []) if is_ours(h.get("command"))]
     except (OSError, ValueError, AttributeError, TypeError) as error:
         return "error", f"cannot read {file.name}: {error}"
     return ("present", commands[0]) if commands else ("absent", "")
 
 
+def _plan_antigravity_hooks(home: Path, command: str, remove: bool) -> Change:
+    file = HOOK_FILE["antigravity"](home)
+    label = "antigravity hooks"
+    if (why := _blocked(file)):
+        return Change(label, file, "error", why)
+    try:
+        before = file.read_bytes() if file.exists() else None
+        text = before.decode("utf-8") if before is not None else ""
+        data = _load(text) if text.strip() else {}
+        if not isinstance(data, dict):
+            raise ValueError("top level is not an object")
+        _antigravity_commands(data)  # validate structure of every named hook
+    except (OSError, UnicodeDecodeError, ValueError) as error:
+        return Change(label, file, "error", f"cannot read or parse, left untouched ({error})")
+    original = json.dumps(data, sort_keys=True)
+    had_ours = bool(_antigravity_commands(data))
+    for hook_name in list(data):
+        spec = data[hook_name]
+        changed = False
+        if "PreToolUse" in spec:
+            stripped = _without_ours(spec["PreToolUse"])
+            if len(stripped) != len(spec["PreToolUse"]) or stripped != spec["PreToolUse"]:
+                changed = True
+                if stripped:
+                    spec["PreToolUse"] = stripped
+                else:
+                    spec.pop("PreToolUse", None)
+        if "SessionStart" in spec:
+            stripped = [h for h in spec["SessionStart"] if not is_ours(h.get("command"))]
+            if len(stripped) != len(spec["SessionStart"]):
+                changed = True
+                if stripped:
+                    spec["SessionStart"] = stripped
+                else:
+                    spec.pop("SessionStart", None)
+        if changed and not any(k != "enabled" for k in spec):
+            data.pop(hook_name, None)
+    if not remove:
+        pre_group = {"matcher": HOOK_MATCHER["antigravity"],
+                     "hooks": [{"type": "command", "command": hook_command(command, "PreToolUse")}]}
+        start_item = {"type": "command", "command": hook_command(command, "SessionStart")}
+        existing = data.setdefault(ANTIGRAVITY_HOOK_NAME, {})
+        existing.setdefault("PreToolUse", []).append(pre_group)
+        existing.setdefault("SessionStart", []).append(start_item)
+    if json.dumps(data, sort_keys=True) == original:
+        return Change(label, file, "unchanged", "already installed" if not remove else "not installed", before, before)
+    try:
+        after = _json_dump(data, text)
+    except ValueError as error:
+        return Change(label, file, "error", f"cannot be rewritten safely ({error})", before)
+    action = "remove" if remove else ("add" if not had_ours else "update")
+    return Change(label, file, action, "", before, after)
+
+
 def _plan_hooks(home: Path, command: str, remove: bool, host: str = "claude-code") -> Change:
+    if host == "antigravity":
+        return _plan_antigravity_hooks(home, command, remove)
     file = HOOK_FILE[host](home)
     label = f"{host} hooks"
     if (why := _blocked(file)):
@@ -416,8 +512,9 @@ def plan(home: Path, command: str, names: list[str] | None, hooks: bool, remove:
                 changes.append(_plan_hooks(home, command, remove, name))
         for name in names or []:
             if name not in HOOK_HOSTS:
+                supported = f"{', '.join(HOOK_HOSTS[:-1])} and {HOOK_HOSTS[-1]}"
                 changes.append(Change(f"{name} hooks", HOSTS[name].config(home), "skipped",
-                                      f"hooks are only supported for {' and '.join(HOOK_HOSTS)}"))
+                                      f"hooks are only supported for {supported}"))
     return changes
 
 

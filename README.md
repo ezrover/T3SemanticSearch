@@ -2,7 +2,7 @@
 
 Ask a question in plain words and get the passages that answer it, with file paths and line numbers. It searches folders, single files (tested up to 9 MB) and pasted text, and it runs on your own machine: nothing is uploaded and there is no API key.
 
-It is an MCP server, so every agent in T3 Code can use it: Claude, Codex and the others. There is also a command line.
+It is an MCP server, so every agent in T3 Code can use it: Claude, Codex, Gemini Antigravity and the others. There is also a command line.
 
 ```
 $ t3-semantic-search "why do remote islands have no native frogs" origin-of-species.txt -k 1 \
@@ -45,6 +45,7 @@ To use it outside T3 Code:
 ```
 claude mcp add -s user semantic-search -- "$(which t3-semantic-search)" --mcp
 codex mcp add semantic-search -- "$(which t3-semantic-search)" --mcp
+t3-semantic-search setup --agents antigravity
 ```
 
 Update with `uv tool upgrade t3-semantic-search`. Remove with `uv tool uninstall t3-semantic-search`, then delete `~/.cache/t3-semantic-search` (the indexes). The downloaded models are kept by Hugging Face in `~/.cache/huggingface/hub`: delete the folders `models--cross-encoder--ettin-reranker-32m-v1`, `models--minishlab--blink-code-16M-int8` and `models--minishlab--shimmer` if nothing else uses them.
@@ -83,13 +84,13 @@ With no path it searches the current folder. If you pass `-` alone and the pipe 
 
 ```
 t3-semantic-search setup --dry-run   # register the server in each agent's config; shows the plan first
-t3-semantic-search setup --hooks --agents claude-code,codex   # or --hooks-only where the server is already provided
+t3-semantic-search setup --hooks --agents claude-code,codex,antigravity   # or --hooks-only where the server is already provided
 t3-semantic-search doctor            # checks the install; each failing row names its fix
 t3-semantic-search history           # earlier searches and where the best passage was
 t3-semantic-search stats | upgrade | purge --indexes
 ```
 
-`setup` supports Claude Code, Codex, Gemini CLI, Qwen Code, Kiro, OpenCode, VS Code and Copilot CLI. It saves the original of every file it edits, restores them if a write fails and leaves other servers alone. The Claude Code and Codex hooks refuse a whole-file read (or `cat`) of a large text file and point to `semantic_search`; on any error it allows the call. A local journal of searches (locations only, never passage text) lets an agent reopen a result with the `search_history` tool; `T3_SEMANTIC_SEARCH_JOURNAL=0` turns it off. [Details](docs/operations.md). The requirements are in [SPEC.md](SPEC.md).
+`setup` supports Claude Code, Codex, Gemini Antigravity, Gemini CLI, Qwen Code, Kiro, OpenCode, VS Code and Copilot CLI. It saves the original of every file it edits, restores them if a write fails and leaves other servers alone. The Claude Code, Codex and Gemini Antigravity hooks refuse a whole-file read (or `cat`) of a large text file and point to `semantic_search`; on any error it allows the call. A local journal of searches (locations only, never passage text) lets an agent reopen a result with the `search_history` tool; `T3_SEMANTIC_SEARCH_JOURNAL=0` turns it off. [Details](docs/operations.md). The requirements are in [SPEC.md](SPEC.md).
 
 ## Accuracy
 
@@ -147,6 +148,8 @@ Steps 1 and 2 build on [semble](https://github.com/MinishLab/semble) (MIT). The 
 ## Layout
 
 - `src/t3_semantic_search/`: the search engine, MCP server and command line
+- `.agents/skills/`: agent skills (symlinked from `.claude/skills` for Claude Code; auto-discovered by Gemini Antigravity and Codex)
+- `AGENTS.md` / `CLAUDE.md`: repository rules for coding agents
 - `evals/`: the questions, the test file list and the scorer
 - `tests/`: behaviour tests (`test_search.py`, `test_mcp_ops.py` need the full install; `test_ops.py` needs only Python)
 - `bench/`: the [scripts](bench/README.md) and saved results behind the design choices

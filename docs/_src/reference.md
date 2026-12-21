@@ -1,6 +1,6 @@
 ## MCP tool: `semantic_search`
 
-Start the server with `t3-semantic-search --mcp`. It speaks MCP over stdio and offers one tool.
+Start the server with `t3-semantic-search --mcp`. It speaks MCP over stdio and exposes `semantic_search` plus four auxiliary tools (`search_history`, `doctor`, `stats`, `purge`).
 
 | Input | Type | Default | Meaning |
 |---|---|---|---|
@@ -51,7 +51,7 @@ The exit code is 0 on success, 1 when the search cannot run (for example a missi
 | `T3_SEMANTIC_SEARCH_EVALS` | `<cache>/evals` | Where the eval files are kept. |
 | `T3_SEMANTIC_SEARCH_JOURNAL` | on | `0` stops the search journal. |
 | `T3_SEMANTIC_SEARCH_HOOKS` | on | `0` makes every hook do nothing. |
-| `T3_SEMANTIC_SEARCH_HOOK_BYTES` | `262144` | Whole-file reads above this size are refused by the Claude Code hook. |
+| `T3_SEMANTIC_SEARCH_HOOK_BYTES` | `262144` | Whole-file reads above this size are refused by the PreToolUse hook. |
 
 ## Python
 
@@ -78,7 +78,7 @@ for hit in Engine().search("where is the retry limit", paths=["/path/to/project"
 | `src/t3_semantic_search/cli.py` | The search command line. |
 | `src/t3_semantic_search/ops_cli.py` | The `setup`, `doctor`, `upgrade`, `stats`, `history`, `purge` and `hook` commands. |
 | `src/t3_semantic_search/agents.py` | Each agent's config format, the plan, backup and rollback. |
-| `src/t3_semantic_search/hooks.py` | The Claude Code hooks. |
+| `src/t3_semantic_search/hooks.py` | The Claude Code, Codex and Gemini Antigravity hooks. |
 | `src/t3_semantic_search/doctor.py` | The health checks. |
 | `src/t3_semantic_search/journal.py` | The search journal. |
 | `src/t3_semantic_search/maintenance.py` | Stats, purge and upgrade. |

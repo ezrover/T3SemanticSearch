@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import hashlib
 import os
+import re
 import threading
 import time
 from collections import OrderedDict
@@ -281,16 +282,37 @@ def chunk_offsets(chunks: list[Chunk]) -> list[int]:
     return offsets
 
 
+_QUOTED = re.compile(r'"([^"\n]{2,})"')
+_SYMBOL = re.compile(
+    r"\b[A-Za-z_][A-Za-z0-9_]*(?:::[A-Za-z_][A-Za-z0-9_]*|\.[A-Za-z_][A-Za-z0-9_]*\(\))"
+    r"|\b(?=[A-Za-z0-9_]*[A-Za-z])[A-Za-z_][A-Za-z0-9_]*_[A-Za-z0-9_]+\b"
+    r"|\b[a-z][a-z0-9]*[A-Z][A-Za-z0-9]*\b"
+    r"|\b[A-Z][a-z0-9]+[A-Z][A-Za-z0-9]*\b"
+)
+
+
+def extract_lexical_terms(query: str) -> str:
+    """Pull quoted phrases and code identifiers out of a query for an extra lexical-only pass.
+
+    Returns an empty string for plain-language queries so their retrieval path is unchanged.
+    """
+    terms = list(dict.fromkeys(m.strip() for m in _QUOTED.findall(query) if m.strip()))
+    terms.extend(s for s in dict.fromkeys(_SYMBOL.findall(query)) if s not in terms)
+    return " ".join(terms)
+
+
 def first_stage(query: str, root: str, index: SembleIndex, wordings: tuple[str, ...] = ()) -> list[Candidate]:
     """Passages worth scoring: the best by keyword and by embedding, for the question and for the likely wordings.
 
     Docs, source and secondary files (tests, vendored and generated code) are ranked apart, so that a big code folder
-    cannot crowd out the one page that answers the question.
+    cannot crowd out the one page that answers the question. Quoted phrases and code identifiers get an extra
+    lexical-only pass.
     """
     # Equal chunks on a repeated long line still represent distinct source spans.
     rows = {id(chunk): row for row, chunk in enumerate(index.chunks)}
     offsets = chunk_offsets(index.chunks)
     merged: dict[int, float] = {}
+    lexical = extract_lexical_terms(query)
     for rows_of_kind, depth in strata(index, bool(root)):
         for text in filter(None, (query, " ".join(wordings))):
             for found in (_search_sparse(text, index._sparse_index, index.chunks, depth, rows_of_kind),
@@ -298,6 +320,10 @@ def first_stage(query: str, root: str, index: SembleIndex, wordings: tuple[str, 
                 for rank, result in enumerate(found):
                     row = rows[id(result.chunk)]
                     merged[row] = merged.get(row, 0) + 1 / (RANK_OFFSET + rank)
+        if lexical:
+            for rank, result in enumerate(_search_sparse(lexical, index._sparse_index, index.chunks, depth, rows_of_kind)):
+                row = rows[id(result.chunk)]
+                merged[row] = merged.get(row, 0) + 1 / (RANK_OFFSET + rank)
     best = sorted(merged, key=merged.__getitem__, reverse=True)[:MAX_CANDIDATES]
     return [Candidate.make(root, index, row, offsets[row]) for row in best]
 

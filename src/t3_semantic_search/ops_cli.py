@@ -15,7 +15,8 @@ def _parser(name: str) -> argparse.ArgumentParser:
     if name == "setup":
         parser.description = "Register the MCP server (and optionally hooks) in your agents' config files."
         parser.add_argument("--agents", help=f"comma-separated: {', '.join(agents.HOSTS)} (default: every one found)")
-        parser.add_argument("--hooks", action="store_true", help="also install Claude Code hooks")
+        parser.add_argument("--hooks", action="store_true",
+                            help="also install Claude Code, Codex and Gemini Antigravity hooks")
         parser.add_argument("--hooks-only", action="store_true",
                             help="install only the hooks, not the MCP server (for agents that already get it another way, such as T3 Code)")
         parser.add_argument("--remove", action="store_true", help="remove the server and hooks")

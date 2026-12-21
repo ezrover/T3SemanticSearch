@@ -29,9 +29,9 @@ agent it finds, so you do not edit them by hand.</p>
 <pre class="sh"><code>t3-semantic-search setup --dry-run     # show the plan, change nothing
 t3-semantic-search setup               # apply it
 t3-semantic-search setup --remove      # take it out again</code></pre>
-<p>Supported agents: Claude Code, Codex, Gemini CLI, Qwen Code, Kiro,
-OpenCode, VS Code (Copilot) and Copilot CLI. Pick some with
-<code>--agents claude-code,codex</code>.</p>
+<p>Supported agents: Claude Code, Codex, Gemini Antigravity, Gemini CLI,
+Qwen Code, Kiro, OpenCode, VS Code (Copilot) and Copilot CLI. Pick some
+with <code>--agents claude-code,codex,antigravity</code>.</p>
 <ul>
 <li>It shows a plan first, and saves the original of every file it
 changes under <code>~/.cache/t3-semantic-search/backups</code>.</li>
@@ -48,20 +48,25 @@ link.</li>
 <li>Restart the agent afterwards. Sessions that are already open do not
 see the new tool.</li>
 </ul>
-<h2 id="hooks-claude-code-and-codex">Hooks (Claude Code and Codex)</h2>
-<pre class="sh"><code>t3-semantic-search setup --hooks --agents claude-code,codex      # also registers the MCP server
-t3-semantic-search setup --hooks-only --agents claude-code,codex # hooks only, for agents that already get the server (T3 Code)</code></pre>
-<p>Hooks go into <code>~/.claude/settings.json</code> and
-<code>~/.codex/hooks.json</code>, next to any hooks you already have.
-Codex asks you to trust a new hook the first time.</p>
+<h2 id="hooks-claude-code-codex-and-gemini-antigravity">Hooks (Claude
+Code, Codex and Gemini Antigravity)</h2>
+<pre class="sh"><code>t3-semantic-search setup --hooks --agents claude-code,codex,antigravity      # also registers the MCP server
+t3-semantic-search setup --hooks-only --agents claude-code,codex,antigravity # hooks only, for agents that already get the server (T3 Code)</code></pre>
+<p>Hooks go into <code>~/.claude/settings.json</code>,
+<code>~/.codex/hooks.json</code> and
+<code>~/.gemini/config/hooks.json</code>, next to any hooks you already
+have. Codex asks you to trust a new hook the first time.</p>
 <ul>
 <li><strong>Before a file read:</strong> a whole-file <code>Read</code>
-of a text file over 256 KB, or a shell command that is exactly
+(or Antigravity <code>read_file</code> / <code>view_file</code>) of a
+text file over 256 KB, or a shell command that is exactly
 <code>cat &lt;that file&gt;</code> (no flags, pipes or redirects), is
-refused with a message that names <code>semantic_search</code>. A read
-with <code>offset</code> or <code>limit</code>, and any other command,
-always goes through. The hook does nothing unless this server is
-registered in Claude Code, T3 Code or Codex. Change the limit with
+refused with a message that names <code>semantic_search</code>. A ranged
+read (<code>offset</code>/<code>limit</code> or
+<code>StartLine</code>/<code>EndLine</code>/<code>ByteOffset</code>),
+and any other command, always goes through. The hook does nothing unless
+this server is registered in Claude Code, T3 Code, Codex or Gemini
+Antigravity. Change the limit with
 <code>T3_SEMANTIC_SEARCH_HOOK_BYTES</code>.</li>
 <li><strong>At session start:</strong> one line that tells the agent the
 tool exists and, when you searched this project before, how many earlier
@@ -103,7 +108,8 @@ indexes, and only when <code>confirm</code> is true.</p>
     <div class="pager"><a href="usage.html"><small>Previous</small>Using it</a><a class="next" href="reference.html"><small>Next</small>Technical reference</a></div>
     <footer>Copyright © 2026 <a href="https://HMI2.com">HMI2.com</a> · MIT licensed · <a href="operations.md">This page as Markdown</a> · <a href="llms.txt">llms.txt</a></footer>
   </main>
-  <aside><h2>On this page</h2><a href="#set-up-your-agents">Set up your agents</a><a href="#hooks-claude-code-and-codex">Hooks (Claude Code and Codex)</a><a href="#check-the-install">Check the install</a><a href="#earlier-searches">Earlier searches</a><a href="#upgrade-and-clean-up">Upgrade and clean up</a></aside>
+  <aside><h2>On this page</h2><a href="#set-up-your-agents">Set up your agents</a><a href="#hooks-claude-code-codex-and-gemini-antigravity">Hooks (Claude
+Code, Codex and Gemini Antigravity)</a><a href="#check-the-install">Check the install</a><a href="#earlier-searches">Earlier searches</a><a href="#upgrade-and-clean-up">Upgrade and clean up</a></aside>
 </div>
 <script src="search.js"></script>
 <script src="site.js"></script>

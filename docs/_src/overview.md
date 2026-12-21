@@ -8,7 +8,7 @@ Use it when you know what you mean but not the words the file uses: "where do we
 
 ## Which agents can use it?
 
-It is an MCP server, so agents in T3 Code (Claude, Codex and others) can call it, as can Claude Code and Codex on their own. There is also a command line.
+It is an MCP server, so agents in T3 Code (Claude, Codex, Gemini Antigravity and others) can call it, as can Claude Code, Codex and Gemini Antigravity on their own. There is also a command line.
 
 ## How accurate is it?
 

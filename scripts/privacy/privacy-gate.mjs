@@ -2,7 +2,7 @@
 // In-depth line-by-line privacy, identity, and secret gate for commits, pushes, and repo audits.
 // Zero personal strings live in this file; optional local blocklists are read from untracked paths only.
 import { execFileSync } from "node:child_process";
-import { chmodSync, existsSync, readFileSync } from "node:fs";
+import { chmodSync, existsSync, lstatSync, readFileSync, readlinkSync } from "node:fs";
 import { homedir, hostname, userInfo } from "node:os";
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -350,7 +350,8 @@ export function scanWorkingTree(repoRoot, opts = {}) {
   const files = [...new Set([...tracked, ...untracked])].filter((f) => existsSync(join(repoRoot, f)));
   const hits = [];
   for (const rel of files) {
-    const buf = readFileSync(join(repoRoot, rel));
+    const full = join(repoRoot, rel);
+    const buf = lstatSync(full).isSymbolicLink() ? Buffer.from(readlinkSync(full), "utf8") : readFileSync(full);
     hits.push(...scanBuffer(rel, buf, scanOpts));
   }
   return { filesScanned: files.length, hits };

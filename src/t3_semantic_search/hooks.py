@@ -1,4 +1,4 @@
-"""Claude Code hooks. They fail open: any problem ends in exit 0 and an allow, never a blocked tool call.
+"""Agent hooks (Claude Code, Codex and Gemini Antigravity). They fail open: any problem ends in exit 0 and an allow.
 
 Keep the imports here light, so a hook starts fast. Never import the engine, semble or numpy from this file.
 """
@@ -33,10 +33,16 @@ def _has_key(node, name: str) -> bool:
 
 
 def registered(home: Path, cwd: str) -> bool:
-    """True when an agent has this server: Claude Code (user, project or .mcp.json), T3 Code or Codex."""
+    """True when an agent has this server: Claude Code (user, project or .mcp.json), T3 Code, Codex or Antigravity."""
     try:
         t3 = json.loads((home / ".t3/userdata/settings.json").read_text(encoding="utf-8"))
         if _has_key(t3.get("mcpServers", t3), settings.SERVER):
+            return True
+    except (OSError, ValueError, AttributeError):
+        pass
+    try:
+        agy = json.loads((home / ".gemini/config/mcp_config.json").read_text(encoding="utf-8"))
+        if settings.SERVER in (agy.get("mcpServers") or {}):
             return True
     except (OSError, ValueError, AttributeError):
         pass
@@ -87,7 +93,18 @@ def cat_target(command: object, windows: bool | None = None) -> str | None:
     return words[1].strip("\"'") if windows else words[1]
 
 
-def _deny_large(file: Path) -> str | None:
+def _is_antigravity(payload: dict) -> bool:
+    return any(k in payload for k in ("toolCall", "conversationId", "workspacePaths", "hookEventName"))
+
+
+def _cwd(payload: dict, args: dict | None = None) -> str:
+    workspaces = payload.get("workspacePaths")
+    first = workspaces[0] if isinstance(workspaces, list) and workspaces and isinstance(workspaces[0], str) else None
+    return str((args or {}).get("Cwd") or (args or {}).get("workdir") or (args or {}).get("cwd")
+               or payload.get("cwd") or first or os.getcwd())
+
+
+def _deny_large(file: Path, antigravity: bool = False) -> str | None:
     if not file.is_file():
         return None
     size = file.stat().st_size
@@ -100,18 +117,46 @@ def _deny_large(file: Path) -> str | None:
     reason = (f"{file.name} is {size:,} bytes; reading it whole fills the context. If the semantic_search tool is "
               f"available, use it (paths: [\"{file}\"]) to find the passage you need. Otherwise grep for the exact "
               "text, or read only a range of lines.")
+    if antigravity:
+        return json.dumps({"decision": "deny", "reason": reason})
     return _reply("PreToolUse", permissionDecision="deny", permissionDecisionReason=reason)
 
 
 def pre_tool_use(payload: dict, home: Path) -> str | None:
     """Deny a whole-file read of a large text file, and say what to do instead. None means allow."""
+    if _is_antigravity(payload):
+        call = payload.get("toolCall")
+        if not isinstance(call, dict):
+            return None
+        tool = call.get("name")
+        args = call.get("args")
+        if not isinstance(args, dict):
+            return None
+        cwd = _cwd(payload, args)
+        if tool == "read_file":
+            if args.get("StartLine") is not None or args.get("EndLine") is not None or args.get("ByteOffset") is not None:
+                return None
+            name = args.get("Path")
+        elif tool == "view_file":
+            if args.get("StartLine") is not None or args.get("EndLine") is not None:
+                return None
+            name = args.get("AbsolutePath") or args.get("Path")
+        elif tool == "run_command":
+            name = cat_target(args.get("CommandLine"))
+        else:
+            return None
+        if not isinstance(name, str) or not name or not registered(home, cwd):
+            return None
+        file = Path(name).expanduser()
+        return _deny_large(file if file.is_absolute() else Path(cwd) / file, antigravity=True)
+
     tool = payload.get("tool_name")
     args = payload.get("tool_input")
     if isinstance(args, str):
         args = {"command": args}
     if not isinstance(args, dict):
         return None
-    cwd = payload.get("cwd") or args.get("workdir") or args.get("cwd") or os.getcwd()
+    cwd = _cwd(payload, args)
     if tool == "Read":
         if args.get("offset") is not None or args.get("limit") is not None:
             return None
@@ -120,19 +165,21 @@ def pre_tool_use(payload: dict, home: Path) -> str | None:
         name = cat_target(args.get("command") or args.get("cmd"))
     else:
         return None
-    if not isinstance(name, str) or not name or not registered(home, str(cwd)):
+    if not isinstance(name, str) or not name or not registered(home, cwd):
         return None
     file = Path(name).expanduser()
     return _deny_large(file if file.is_absolute() else Path(cwd) / file)
 
 
 def session_start(payload: dict, home: Path) -> str | None:
-    cwd = payload.get("cwd") or os.getcwd()
+    cwd = _cwd(payload)
     text = ("Local semantic search is available: semantic_search finds passages by meaning in folders, files or "
             "pasted text; use grep for exact strings.")
     earlier = journal.count_under(cwd)
     if earlier:
         text += f" search_history lists {earlier} earlier searches in this project, with where the best passage was."
+    if _is_antigravity(payload):
+        return json.dumps({"injectSteps": [{"systemMessage": {"systemMessage": text}}]})
     return _reply("SessionStart", additionalContext=text)
 
 

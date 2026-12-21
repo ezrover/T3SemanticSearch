@@ -10,7 +10,7 @@ t3-semantic-search setup               # apply it
 t3-semantic-search setup --remove      # take it out again
 ```
 
-Supported agents: Claude Code, Codex, Gemini CLI, Qwen Code, Kiro, OpenCode, VS Code (Copilot) and Copilot CLI. Pick some with `--agents claude-code,codex`.
+Supported agents: Claude Code, Codex, Gemini Antigravity, Gemini CLI, Qwen Code, Kiro, OpenCode, VS Code (Copilot) and Copilot CLI. Pick some with `--agents claude-code,codex,antigravity`.
 
 - It shows a plan first, and saves the original of every file it changes under `~/.cache/t3-semantic-search/backups`.
 - If a write fails, the files already written are put back.
@@ -19,16 +19,16 @@ Supported agents: Claude Code, Codex, Gemini CLI, Qwen Code, Kiro, OpenCode, VS 
 - Other servers and settings in the file are kept, and so are extra keys you added to this server's own entry. Running it twice changes nothing. JSON files keep their line endings, indent style and final newline, so `--remove` restores them; a symbolic link stays a link.
 - Restart the agent afterwards. Sessions that are already open do not see the new tool.
 
-## Hooks (Claude Code and Codex)
+## Hooks (Claude Code, Codex and Gemini Antigravity)
 
 ```sh
-t3-semantic-search setup --hooks --agents claude-code,codex      # also registers the MCP server
-t3-semantic-search setup --hooks-only --agents claude-code,codex # hooks only, for agents that already get the server (T3 Code)
+t3-semantic-search setup --hooks --agents claude-code,codex,antigravity      # also registers the MCP server
+t3-semantic-search setup --hooks-only --agents claude-code,codex,antigravity # hooks only, for agents that already get the server (T3 Code)
 ```
 
-Hooks go into `~/.claude/settings.json` and `~/.codex/hooks.json`, next to any hooks you already have. Codex asks you to trust a new hook the first time.
+Hooks go into `~/.claude/settings.json`, `~/.codex/hooks.json` and `~/.gemini/config/hooks.json`, next to any hooks you already have. Codex asks you to trust a new hook the first time.
 
-- **Before a file read:** a whole-file `Read` of a text file over 256 KB, or a shell command that is exactly `cat <that file>` (no flags, pipes or redirects), is refused with a message that names `semantic_search`. A read with `offset` or `limit`, and any other command, always goes through. The hook does nothing unless this server is registered in Claude Code, T3 Code or Codex. Change the limit with `T3_SEMANTIC_SEARCH_HOOK_BYTES`.
+- **Before a file read:** a whole-file `Read` (or Antigravity `read_file` / `view_file`) of a text file over 256 KB, or a shell command that is exactly `cat <that file>` (no flags, pipes or redirects), is refused with a message that names `semantic_search`. A ranged read (`offset`/`limit` or `StartLine`/`EndLine`/`ByteOffset`), and any other command, always goes through. The hook does nothing unless this server is registered in Claude Code, T3 Code, Codex or Gemini Antigravity. Change the limit with `T3_SEMANTIC_SEARCH_HOOK_BYTES`.
 - **At session start:** one line that tells the agent the tool exists and, when you searched this project before, how many earlier searches there are.
 
 A hook never blocks the agent because of its own problem: on any error it allows the call and writes one line to `hook-errors.log` in the cache folder. Turn all hooks off with `T3_SEMANTIC_SEARCH_HOOKS=0`. Other agents are not supported yet.

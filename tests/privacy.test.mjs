@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
-import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
@@ -32,4 +32,17 @@ test("Unicode and newline paths survive working tree, index and merge scans", t 
   check(scanStaged(root, options));
   const merge = git("commit-tree", tree(), "-p", left, "-p", right, "-m", "merge");
   check(scanCommits(root, [merge], options));
+});
+
+test("directory symlinks in working tree are scanned by link target without EISDIR", t => {
+  const root = mkdtempSync(join(tmpdir(), "privacy-sym-"));
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  const git = (...args) => execFileSync("git", args, { cwd: root, encoding: "utf8" }).trim();
+  git("init", "-q");
+  mkdirSync(join(root, ".agents", "skills"), { recursive: true });
+  writeFileSync(join(root, ".agents", "skills", "SKILL.md"), "clean skill\n");
+  mkdirSync(join(root, ".claude"), { recursive: true });
+  symlinkSync("../.agents/skills", join(root, ".claude", "skills"));
+  const result = scanWorkingTree(root, { blocklist: [] });
+  assert.equal(result.hits.length, 0);
 });

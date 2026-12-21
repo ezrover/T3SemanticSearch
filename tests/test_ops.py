@@ -403,19 +403,58 @@ class HookSetup(unittest.TestCase):
         self.apply(remove=True)
         self.assertEqual(self.file.read_bytes(), original)
 
-    def test_hooks_are_only_for_claude_code_and_codex(self):
+    def test_hooks_are_only_for_supported_hosts(self):
         changes = agents.plan(self.home, self.command, ["gemini"], True, False)
         skipped = [c for c in changes if c.host == "gemini hooks"]
-        self.assertEqual((skipped[0].action, "codex" in skipped[0].note), ("skipped", True))
+        self.assertEqual((skipped[0].action, "codex" in skipped[0].note, "antigravity" in skipped[0].note),
+                         ("skipped", True, True))
 
     def test_hooks_only_leaves_every_server_config_alone(self):
         (self.home / ".codex").mkdir()
         (self.home / ".claude").mkdir()
+        (self.home / ".gemini/config").mkdir(parents=True)
         changes = agents.plan(self.home, self.command, None, True, False, servers=False)
-        self.assertEqual(sorted(c.host for c in changes), ["claude-code hooks", "codex hooks"])
+        self.assertEqual(sorted(c.host for c in changes), ["antigravity hooks", "claude-code hooks", "codex hooks"])
         agents.apply(changes, self.cache / "backups")
         self.assertFalse((self.home / ".claude.json").exists())
         self.assertFalse((self.home / ".codex/config.toml").exists())
+        self.assertFalse((self.home / ".gemini/config/mcp_config.json").exists())
+
+    def test_antigravity_hooks_keep_the_users_own_and_remove_cleanly(self):  # HOOK-6
+        agy = self.home / ".gemini/config/hooks.json"
+        theirs = {
+            "lint-checker": {"PostToolUse": [{"matcher": "run_command",
+                                              "hooks": [{"type": "command", "command": "./lint.sh"}]}]},
+            agents.ANTIGRAVITY_HOOK_NAME: {"PreToolUse": [{"matcher": "run_command",
+                                                           "hooks": [{"type": "command", "command": "./user-check.sh"}]}]},
+        }
+        write_json(agy, theirs)
+        original = agy.read_bytes()
+        self.apply(names=("antigravity",))
+        saved = json.loads(agy.read_text())
+        self.assertEqual(saved["lint-checker"], theirs["lint-checker"])
+        ours = saved[agents.ANTIGRAVITY_HOOK_NAME]
+        self.assertEqual(len(ours["PreToolUse"]), 2)
+        self.assertEqual(ours["PreToolUse"][0]["hooks"][0]["command"], "./user-check.sh")
+        self.assertEqual(ours["PreToolUse"][1]["matcher"], "read_file|view_file|run_command")
+        self.assertEqual(ours["SessionStart"][0]["command"].split()[-2:], ["hook", "session-start"])
+        self.assertEqual(agents.hook_state(self.home, "antigravity")[0], "present")
+        self.assertEqual({c.action for c in agents.plan(self.home, self.command, ["antigravity"], True, False)
+                          if c.host == "antigravity hooks"}, {"unchanged"})
+        self.apply(remove=True, names=("antigravity",))
+        self.assertEqual(agy.read_bytes(), original)
+        self.assertEqual(agents.hook_state(self.home, "antigravity")[0], "absent")
+
+    def test_malformed_antigravity_hooks_file_is_left_alone(self):
+        agy = self.home / ".gemini/config/hooks.json"
+        agy.parent.mkdir(parents=True)
+        for bad in ('{"bad": "not-an-object"}', '{"t3-semantic-search": {"PreToolUse": [{"matcher": "*", "hooks": "oops"}]}}'):
+            agy.write_text(bad)
+            before = agy.read_bytes()
+            changes = agents.plan(self.home, self.command, ["antigravity"], True, False)
+            self.assertEqual({c.host: c.action for c in changes}["antigravity hooks"], "error")
+            agents.apply(changes, self.cache / "backups")
+            self.assertEqual(agy.read_bytes(), before)
 
     def test_codex_hooks_keep_the_users_own_and_remove_cleanly(self):  # HOOK-6
         codex = self.home / ".codex/hooks.json"
@@ -495,10 +534,14 @@ class Hooks(unittest.TestCase):
                 self.assertEqual(done.stderr, "")  # HOOK-5
                 if expect == "allow":
                     self.assertEqual(done.stdout, "")
+                elif name.startswith("antigravity-"):
+                    out = json.loads(done.stdout)
+                    self.assertNotIn("hookSpecificOutput", out)
+                    self.assertEqual(out["decision"], "deny")
+                    self.assertIn("semantic_search", out["reason"])
                 else:
                     out = json.loads(done.stdout)["hookSpecificOutput"]
                     self.assertEqual((out["hookEventName"], out["permissionDecision"]), ("PreToolUse", "deny"))
-                    self.assertIn("semantic_search", out["permissionDecisionReason"])
                     self.assertIn("semantic_search", out["permissionDecisionReason"])
 
     def test_a_cold_start_is_fast(self):  # HOOK-5
@@ -519,7 +562,7 @@ class Hooks(unittest.TestCase):
         self.assertTrue(hooks.registered(third, str(self.project)))
         self.assertFalse(hooks.registered(third, str(third)))
 
-    def test_t3_code_and_codex_registrations_count(self):  # HOOK-3
+    def test_t3_code_codex_and_antigravity_registrations_count(self):  # HOOK-3
         t3 = fake_home(self)
         write_json(t3 / ".t3/userdata/settings.json", {"theme": "x", "mcpServers": {settings.SERVER: {"command": "c"}}})
         self.assertTrue(hooks.registered(t3, str(t3)))
@@ -527,6 +570,9 @@ class Hooks(unittest.TestCase):
         (codex / ".codex").mkdir()
         (codex / ".codex/config.toml").write_text('[mcp_servers.semantic-search]\ncommand = "c"\n')
         self.assertTrue(hooks.registered(codex, str(codex)))
+        agy = fake_home(self)
+        write_json(agy / ".gemini/config/mcp_config.json", {"mcpServers": {settings.SERVER: {"command": "c"}}})
+        self.assertTrue(hooks.registered(agy, str(agy)))
         nothing = fake_home(self)
         write_json(nothing / ".t3/userdata/settings.json", {"mcpServers": {"other": {}}})
         self.assertFalse(hooks.registered(nothing, str(nothing)))
@@ -595,6 +641,28 @@ class Hooks(unittest.TestCase):
         self.assertIn("3 earlier searches", context)
         self.assertEqual(len(context.splitlines()), 1)
 
+    def test_antigravity_session_start_uses_inject_steps(self):  # HOOK-4
+        for _ in range(2):
+            journal.record("s", "q", [], [str(self.project / "src")], 5, [], 1)
+        payload = {"hookEventName": "SessionStart", "conversationId": "c1", "workspacePaths": [str(self.project)]}
+        out = json.loads(hooks.run("session-start", json.dumps(payload), self.home))
+        self.assertNotIn("hookSpecificOutput", out)
+        msg = out["injectSteps"][0]["systemMessage"]["systemMessage"]
+        self.assertIn("semantic_search", msg)
+        self.assertIn("2 earlier searches", msg)
+
+    def test_antigravity_run_command_prefers_args_cwd(self):
+        payload = {
+            "hookEventName": "PreToolUse",
+            "conversationId": "c1",
+            "cwd": str(self.home),
+            "toolCall": {"id": "tc-cwd", "name": "run_command",
+                         "args": {"CommandLine": "cat big.txt", "Cwd": str(self.project)}},
+        }
+        out = json.loads(hooks.run("pre-tool-use", json.dumps(payload), self.home))
+        self.assertEqual(out["decision"], "deny")
+        self.assertIn("semantic_search", out["reason"])
+
 
 class Light(unittest.TestCase):
     def test_other_commands_do_not_import_the_search_stack(self):  # P5, TST-5
@@ -649,6 +717,21 @@ class Doctor(unittest.TestCase):
         (self.home / ".qwen").mkdir()
         (self.home / ".qwen/settings.json").write_text("{ nope")
         self.assertEqual(self.rows()[("DOC-5", "qwen")].status, doctor.WARN)
+
+    def test_antigravity_doctor_checks_registration_and_hooks(self):  # DOC-5, DOC-6
+        (self.home / ".gemini/config").mkdir(parents=True)
+        rows = self.rows()
+        self.assertEqual(rows[("DOC-5", "antigravity")].status, doctor.WARN)
+        self.assertEqual(rows[("DOC-6", "hooks antigravity")].status, doctor.PASS)
+        agents.apply(agents.plan(self.home, self.command, ["antigravity"], True, False), self.cache / "backups")
+        rows = self.rows()
+        self.assertEqual(rows[("DOC-5", "antigravity")].status, doctor.PASS)
+        self.assertEqual(rows[("DOC-6", "hooks antigravity")].status, doctor.PASS)
+        self.assertEqual(rows[("DOC-6", "hooks antigravity")].detail, "installed")
+        os.remove(self.command)
+        rows = self.rows()
+        self.assertEqual(rows[("DOC-5", "antigravity")].status, doctor.FAIL)
+        self.assertEqual(rows[("DOC-6", "hooks antigravity")].status, doctor.FAIL)
 
     def test_hook_states(self):  # DOC-6
         self.assertEqual(self.rows()[("DOC-6", "hooks claude-code")].status, doctor.PASS)

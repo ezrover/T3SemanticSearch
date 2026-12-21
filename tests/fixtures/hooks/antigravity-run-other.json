@@ -1,0 +1,15 @@
+{
+ "payload": {
+  "hookEventName": "PreToolUse",
+  "conversationId": "conv-1",
+  "cwd": "{cwd}",
+  "toolCall": {
+   "id": "tc-6",
+   "name": "run_command",
+   "args": {
+    "CommandLine": "ls -la"
+   }
+  }
+ },
+ "expect": "allow"
+}

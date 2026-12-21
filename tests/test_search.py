@@ -13,7 +13,7 @@ os.environ["T3_SEMANTIC_SEARCH_CACHE"] = CACHE.name
 import numpy as np  # noqa: E402
 
 from t3_semantic_search import cli, files  # noqa: E402
-from t3_semantic_search.engine import MAX_JOINED_CHARS, Engine, Hit, SearchError, join  # noqa: E402
+from t3_semantic_search.engine import MAX_JOINED_CHARS, Engine, Hit, SearchError, extract_lexical_terms, join  # noqa: E402
 from t3_semantic_search.chunks import MAX_CHARS  # noqa: E402
 from semble.chunking import chunk_source  # noqa: E402
 
@@ -79,6 +79,22 @@ class Ranking(unittest.TestCase):
         self.assertEqual(len(hits), 20)
         for h in hits:
             self.assertIn(h.content, text)
+
+    def test_extract_lexical_terms_only_triggers_on_quotes_and_symbols(self):
+        self.assertEqual(extract_lexical_terms("where do we refresh expired tokens"), "")
+        self.assertEqual(extract_lexical_terms("ignore ___ underscores only"), "")
+        self.assertEqual(extract_lexical_terms('find "lock recovery" details'), "lock recovery")
+        self.assertEqual(extract_lexical_terms("what calls _plan_hooks or CodeRetriever"), "_plan_hooks CodeRetriever")
+        self.assertEqual(extract_lexical_terms("check std::vector and engine.search()"), "std::vector engine.search()")
+
+    def test_first_stage_runs_lexical_pass_only_when_terms_are_extracted(self):
+        with unittest.mock.patch("t3_semantic_search.engine._search_sparse", wraps=__import__(
+                "t3_semantic_search.engine", fromlist=["_search_sparse"])._search_sparse) as sparse:
+            Engine(WordCount()).search("where do we refresh tokens", text="tokens refresh logic here")
+            self.assertEqual(sparse.call_count, 1)
+            sparse.reset_mock()
+            Engine(WordCount()).search('where is "refresh_tokens" called', text="refresh_tokens logic here")
+            self.assertEqual(sparse.call_count, 2)
 
 
 class Kinds(unittest.TestCase):

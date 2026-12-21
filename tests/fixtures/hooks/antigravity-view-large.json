@@ -1,0 +1,15 @@
+{
+ "payload": {
+  "hookEventName": "PreToolUse",
+  "conversationId": "conv-1",
+  "workspacePaths": ["{cwd}"],
+  "toolCall": {
+   "id": "tc-3",
+   "name": "view_file",
+   "args": {
+    "AbsolutePath": "{file}"
+   }
+  }
+ },
+ "expect": "deny"
+}
