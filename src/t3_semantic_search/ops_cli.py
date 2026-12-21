@@ -19,7 +19,7 @@ def _parser(name: str) -> argparse.ArgumentParser:
                             help="also install Claude Code, Codex and Gemini Antigravity hooks")
         parser.add_argument("--hooks-only", action="store_true",
                             help="install only the hooks, not the MCP server (for agents that already get it another way, such as T3 Code)")
-        parser.add_argument("--remove", action="store_true", help="remove the server and hooks")
+        parser.add_argument("--remove", action="store_true", help="remove the server and hooks (with --hooks-only, just the hooks)")
         parser.add_argument("--dry-run", action="store_true", help="show the plan and change nothing")
         parser.add_argument("--yes", action="store_true", help="apply without asking")
         parser.add_argument("--command", help="full path of the command to register (default: the installed one)")
@@ -53,7 +53,7 @@ def _setup(args, out) -> int:
     try:
         command = agents.resolve_command(args.command)
         names = [n.strip() for n in args.agents.split(",") if n.strip()] if args.agents else None
-        changes = agents.plan(home, command, names, args.hooks or args.hooks_only, args.remove,
+        changes = agents.plan(home, command, names, args.hooks or args.hooks_only or args.remove, args.remove,
                               servers=not args.hooks_only)
     except agents.SetupError as error:
         print(f"error: {error}", file=sys.stderr)

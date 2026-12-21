@@ -2,8 +2,10 @@
 import argparse
 import json
 import logging
+import os
 import sys
 import time
+from contextlib import suppress
 from dataclasses import asdict
 from pathlib import Path
 from typing import TYPE_CHECKING
@@ -28,7 +30,21 @@ def render(hits: "list[Hit]") -> str:
     return "\n\n".join(blocks)
 
 
+def use_utf8() -> None:
+    """Exchange UTF-8 with the program at the other end of a pipe.
+
+    Python would otherwise use the locale's encoding (cp1252 on most Windows machines), so a passage with an arrow
+    or a Japanese word would crash the search, and a hook would misread such a path. A terminal keeps its own
+    encoding, and so does a stream whose encoding the user chose with PYTHONIOENCODING.
+    """
+    for stream in (sys.stdin, sys.stdout):
+        with suppress(AttributeError, OSError, ValueError):  # replaced, closed or already read from
+            keep = stream.isatty() or os.environ.get("PYTHONIOENCODING")
+            stream.reconfigure(encoding=stream.encoding if keep else "utf-8", errors="replace")
+
+
 def main(argv: list[str] | None = None) -> int:
+    use_utf8()
     argv = sys.argv[1:] if argv is None else list(argv)
     if argv[:1] and argv[0] in ops_cli.SUBCOMMANDS:
         return ops_cli.run(argv)

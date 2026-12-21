@@ -121,10 +121,13 @@ def run_checks(home: Path | None = None, command: str | None = None) -> list[Che
             add("DOC-6", f"hooks {name}", PASS, "installed" if state == "present" else "not installed (optional)")
 
     try:
-        journal.recent(1)
+        journal.read_recent(1)
         add("DOC-7", "journal", PASS, "off" if not settings.enabled(journal.FLAG) else "readable")
     except Exception as error:  # noqa: BLE001
-        add("DOC-7", "journal", FAIL, f"unreadable ({error})", f"{settings.NAME} purge --journal --yes")
+        if journal.is_locked(error):  # not damaged, so do not suggest deleting it
+            add("DOC-7", "journal", WARN, "in use by another process", f"run {settings.NAME} doctor again in a moment")
+        else:
+            add("DOC-7", "journal", FAIL, f"unreadable ({error})", f"{settings.NAME} purge --journal --yes")
 
     try:
         chosen = agents.resolve_command(command)

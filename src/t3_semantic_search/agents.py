@@ -163,6 +163,10 @@ def _toml_header(line: str) -> str | None:
     return (found.group(1) or found.group(2) or found.group(3)) if found else None
 
 
+_OWN_BLOCK = re.compile(  # exactly what _toml_block writes
+    rf'\[mcp_servers\.{re.escape(settings.SERVER)}\]\ncommand = "[^\n]*"\nargs = \["--mcp"\]\n')
+
+
 def _toml_without(text: str) -> str:
     """Remove the semantic-search table and its sub-tables, keeping every other line and the comments that
     belong to the next table."""
@@ -185,6 +189,10 @@ def _toml_without(text: str) -> str:
             pending = []
         if not skipping:
             kept.append(line)
+    rest = "".join(kept)
+    if skipping and kept and kept[-1] not in ("\n", "\r\n") and _OWN_BLOCK.fullmatch(text[len(rest):]):
+        # No blank line before the block: setup found no final newline and added one. It adds "\n", never "\r\n".
+        return rest if rest.endswith("\r\n") else rest.removesuffix("\n")
     if skipping and len(kept) > 1 and not kept[-1].strip():
         kept.pop()  # the blank line that setup put in front of its own block
     return "".join(kept)
@@ -293,7 +301,8 @@ def _plan_server(host: Host, home: Path, command: str, remove: bool) -> Change:
     if host.kind == "toml":
         others = {k: v for k, v in servers.items() if k != settings.SERVER}
         if current is None:
-            base = (text if text.endswith("\n") or not text else text + "\n") + ("\n" if text else "")
+            # A blank line in front, or only the missing final newline: _toml_without tells the two apart.
+            base = text + "\n" if text else ""
             after_text = base + _toml_block(command)
         else:
             after_text = _toml_update(text, command)
@@ -511,7 +520,7 @@ def plan(home: Path, command: str, names: list[str] | None, hooks: bool, remove:
             if (names is None and installed) or (names is not None and name in names):
                 changes.append(_plan_hooks(home, command, remove, name))
         for name in names or []:
-            if name not in HOOK_HOSTS:
+            if name not in HOOK_HOSTS and not remove:  # nothing was ever installed there to take out
                 supported = f"{', '.join(HOOK_HOSTS[:-1])} and {HOOK_HOSTS[-1]}"
                 changes.append(Change(f"{name} hooks", HOSTS[name].config(home), "skipped",
                                       f"hooks are only supported for {supported}"))

@@ -8,6 +8,7 @@ import json
 import os
 import shlex
 import sys
+import tomllib
 from pathlib import Path
 
 from . import journal, settings
@@ -47,15 +48,16 @@ def registered(home: Path, cwd: str) -> bool:
     except (OSError, ValueError, AttributeError):
         pass
     try:
-        if f"mcp_servers.{settings.SERVER}" in (home / ".codex/config.toml").read_text(encoding="utf-8"):
+        codex = tomllib.loads((home / ".codex/config.toml").read_text(encoding="utf-8"))
+        if settings.SERVER in (codex.get("mcp_servers") or {}):
             return True
-    except OSError:
+    except (OSError, ValueError, TypeError):
         pass
     try:
         data = json.loads((home / ".claude.json").read_text(encoding="utf-8"))
         if settings.SERVER in (data.get("mcpServers") or {}):
             return True
-        if settings.SERVER in ((data.get("projects") or {}).get(cwd) or {}).get("mcpServers", {}):
+        if settings.SERVER in (((data.get("projects") or {}).get(cwd) or {}).get("mcpServers") or {}):
             return True
     except (OSError, ValueError, AttributeError):
         pass

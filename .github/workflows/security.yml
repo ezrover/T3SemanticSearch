@@ -20,5 +20,7 @@ jobs:
           git config user.name ci
           git config user.email ci@users.noreply.github.com
           node scripts/privacy/privacy-gate.mjs --repo
+      - name: Privacy gate tests
+        run: node --test tests/privacy.test.mjs
       - name: Secret scan (gitleaks)
         run: docker run --rm -v "$PWD:/repo" ghcr.io/gitleaks/gitleaks:v8.30.1 git --redact --no-banner /repo

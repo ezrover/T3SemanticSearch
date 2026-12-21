@@ -69,6 +69,11 @@ def _open(create: bool):
         yield db
 
 
+def is_locked(error: Exception) -> bool:
+    """Another process holds the journal: a passing state, not damage."""
+    return isinstance(error, sqlite3.OperationalError) and any(word in str(error) for word in ("locked", "busy"))
+
+
 def _with_db(create: bool, work):
     """Run work(db) and return its result, retrying while another writer holds the lock."""
     for attempt in range(ATTEMPTS):
@@ -76,7 +81,7 @@ def _with_db(create: bool, work):
             with _open(create) as db:
                 return work(db)
         except sqlite3.OperationalError as error:
-            if attempt == ATTEMPTS - 1 or not any(word in str(error) for word in ("locked", "busy")):
+            if attempt == ATTEMPTS - 1 or not is_locked(error):
                 raise
             time.sleep(0.01 * 2 ** attempt)
 
@@ -115,18 +120,23 @@ def _entry(row) -> Entry:
 COLUMNS = "time, session, query, wordings, paths, top_k, hits, best, millis"
 
 
-def recent(limit: int = 10, session: str | None = None) -> list[Entry]:
-    """Newest first. `session` limits the list to one session."""
-    try:
-        def read(db):
-            if db is None:
-                return []
-            where, args = ("WHERE session = ?", (session,)) if session else ("", ())
-            rows = db.execute(f"SELECT {COLUMNS} FROM searches {where} ORDER BY id DESC LIMIT ?",
-                              (*args, max(1, limit))).fetchall()
-            return [_entry(row) for row in rows]
+def read_recent(limit: int = 10, session: str | None = None) -> list[Entry]:
+    """Newest first. Raises when the journal cannot be read, which is what a health check needs to know."""
+    def read(db):
+        if db is None:
+            return []
+        where, args = ("WHERE session = ?", (session,)) if session else ("", ())
+        rows = db.execute(f"SELECT {COLUMNS} FROM searches {where} ORDER BY id DESC LIMIT ?",
+                          (*args, max(1, limit))).fetchall()
+        return [_entry(row) for row in rows]
 
-        return _with_db(False, read)
+    return _with_db(False, read)
+
+
+def recent(limit: int = 10, session: str | None = None) -> list[Entry]:
+    """Newest first. `session` limits the list to one session. Empty when the journal cannot be read."""
+    try:
+        return read_recent(limit, session)
     except Exception as error:  # noqa: BLE001
         _warn(error)
         return []

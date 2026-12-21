@@ -7,7 +7,7 @@
 ```sh
 t3-semantic-search setup --dry-run     # show the plan, change nothing
 t3-semantic-search setup               # apply it
-t3-semantic-search setup --remove      # take it out again
+t3-semantic-search setup --remove      # take it out again, hooks included
 ```
 
 Supported agents: Claude Code, Codex, Gemini Antigravity, Gemini CLI, Qwen Code, Kiro, OpenCode, VS Code (Copilot) and Copilot CLI. Pick some with `--agents claude-code,codex,antigravity`.
@@ -40,7 +40,7 @@ t3-semantic-search doctor          # a table; each failing row names its fix
 t3-semantic-search doctor --json
 ```
 
-It checks the Python version, the packages, the downloaded models, the cache folder, each agent's registration, the hooks and the journal. The exit code is 1 when a check fails. Agents can call the `doctor` tool.
+It checks the Python version, the packages, the downloaded models, the cache folder, each agent's registration, the hooks and the journal. A journal that another process is using is a warning, not a failure. The exit code is 1 when a check fails. Agents can call the `doctor` tool.
 
 ## Earlier searches
 

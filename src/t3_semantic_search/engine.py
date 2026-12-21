@@ -144,7 +144,7 @@ class Engine:
 
     def _remember(self, key: tuple, build) -> SembleIndex:
         if key not in self._indexes:
-            for old in [k for k in self._indexes if k[:2] == key[:2] and key[0] != "text"]:
+            for old in [k for k in self._indexes if k[:-1] == key[:-1] and key[0] != "text"]:
                 del self._indexes[old]  # an earlier state of the same place
             self._indexes[key] = build()
         self._indexes.move_to_end(key)

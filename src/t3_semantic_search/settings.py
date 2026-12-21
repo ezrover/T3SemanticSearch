@@ -38,7 +38,7 @@ def log_error(message: str) -> None:
 
 
 _SECRET = re.compile(
-    r"(?i)\b((?:gh[pousr]|github_pat|sk|xox[abprs]|AKIA|AIza)[A-Za-z0-9_\-]{8,})"
+    r"(?i)\b((?:gh[pousr]_|github_pat_|sk[-_]|xox[abprs]-|(?-i:AKIA|AIza))[A-Za-z0-9_\-]{8,})"
     r"|((?:token|secret|password|passwd|api[_-]?key|authorization)\s*[=:]\s*)(\S+)")
 
 

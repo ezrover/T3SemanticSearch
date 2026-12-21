@@ -121,6 +121,20 @@ class Folder(unittest.TestCase):
     def names(self, query, **kwargs):
         return [Path(h.path).name for h in self.engine.search(query, [str(self.root)], top_k=10, **kwargs)]
 
+    def test_switching_content_type_reuses_the_loaded_index(self):
+        from t3_semantic_search import engine
+        (self.root / "app.py").write_text("walrus = 'committee'\n")
+        for content in ("code", "all"):
+            self.names("walrus", content=content)
+        with unittest.mock.patch.object(engine.SembleIndex, "load_from_disk",
+                                        wraps=engine.SembleIndex.load_from_disk) as load:
+            for content in ("code", "all", "code"):
+                self.names("walrus", content=content)
+        self.assertEqual(load.call_count, 0)
+        (self.root / "app.py").write_text("heron = 'quota'\n")  # an outdated index is still dropped
+        self.assertEqual(self.names("heron", content="code"), ["app.py"])
+        self.assertEqual(len(self.engine._indexes), 2)
+
     def test_any_text_file_is_found_but_not_data_binary_or_ignored(self):
         found = self.names("walrus heron")
         self.assertLessEqual({"NOTES", "rules.weird"}, set(found))

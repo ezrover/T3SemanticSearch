@@ -32,6 +32,7 @@ Subcommands are recognised only as the first argument: `setup`, `doctor`, `upgra
 | CLI-1 | `t3-semantic-search --version` prints the package version and exits 0. |
 | CLI-2 | Existing search and `--mcp` behaviour is unchanged. |
 | CLI-3 | Every subcommand prints `--help`. |
+| CLI-4 | Piped input and output are UTF-8 whatever the locale, unless `PYTHONIOENCODING` is set; a character that cannot be encoded never ends a search with an error. |
 
 ## Setup (`setup`)
 
@@ -65,7 +66,7 @@ Supported for Claude Code (`~/.claude/settings.json`), Codex (`~/.codex/hooks.js
 | HOOK-3 | A missing file, a small file, a non-`Read` tool, a missing semantic-search server, unparsable input, an empty stdin or any exception results in exit 0 and an allow (empty output). |
 | HOOK-4 | `hook session-start` prints one line of added context (`additionalContext` for Claude Code/Codex; `injectSteps` for Gemini Antigravity) that names the tools and, when the journal has entries for the project, how many earlier searches exist. |
 | HOOK-5 | The hook never writes to stderr or stdout except its reply; errors, including journal errors, go as one line to `<cache>/hook-errors.log`. It finishes in under one second on a cold start (no heavy imports, P5). |
-| HOOK-6 | Hooks are installed into the host's settings by setup, de-duplicated by command, and removed by `setup --remove`. |
+| HOOK-6 | Hooks are installed into the host's settings by setup, de-duplicated by command, and removed by `setup --remove` (with or without `--hooks`). `setup --remove --hooks-only` removes the hooks and keeps the server. |
 | HOOK-7 | `T3_SEMANTIC_SEARCH_HOOKS=0` makes every hook a no-op. |
 
 ## Journal and session memory
@@ -95,7 +96,7 @@ Prints one row per check: status (`PASS`, `WARN`, `FAIL`), detail, and a fix com
 | DOC-4 | The cache folder is writable and its size is reported. |
 | DOC-5 | For each host: registered, registered with a command that exists, or not registered (WARN only for hosts whose config exists). |
 | DOC-6 | Hooks: installed and pointing at an existing command, or not installed (informational). |
-| DOC-7 | Journal opens and is readable. |
+| DOC-7 | Journal opens and is readable (FAIL when damaged; WARN, without suggesting a purge, when another process holds it). |
 | DOC-8 | The running command path is absolute and exists. |
 | DOC-9 | Secret-looking values in any printed detail are masked. Nothing prints the contents of a host config beyond this tool's own entry. |
 | DOC-10 | `doctor --json` prints a machine-readable list. |

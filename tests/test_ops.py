@@ -64,6 +64,16 @@ class Settings(unittest.TestCase):
         for leaked in ("ghp_abcdefghijklmnop", "hunter2", "abc123", "sk-ABCDEFGHIJKLMN"):
             self.assertNotIn(leaked, masked)
 
+    def test_mask_leaves_ordinary_paths_readable(self):
+        for path in ("/opt/ghost-projects/bin/tool", "/opt/skeleton-app/tool", "/opt/skills-and-tools/tool",
+                     "/opt/akiaborealis-notes/tool"):
+            self.assertEqual(settings.mask(path), path)
+
+    def test_mask_hides_each_token_format(self):
+        body = "A1b2C3d4E5f6G7h8"
+        for prefix in ("gho_", "github_" + "pat_", "sk-", "sk_live_", "xoxb-", "AKIA", "AIza"):
+            self.assertEqual(settings.mask(f"run {prefix}{body} now"), "run *** now")
+
     def test_flag(self):
         for value, expected in (("0", False), ("off", False), ("1", True), ("", True)):
             with unittest.mock.patch.dict(os.environ, {"X_FLAG": value}):
@@ -361,6 +371,22 @@ class Setup(unittest.TestCase):
         code, out, _ = self.run_cli("--yes")
         self.assertEqual((code, "nothing to change" in out), (0, True))
 
+    def test_cli_remove_takes_the_hooks_out_too(self):  # SET-7, HOOK-6
+        hosts = "claude-code,codex,antigravity,gemini"
+        self.assertEqual(self.run_cli("--yes", "--hooks", "--agents", hosts)[0], 0)
+        self.assertEqual([agents.hook_state(self.home, h)[0] for h in agents.HOOK_HOSTS], ["present"] * 3)
+        code, out, _ = self.run_cli("--yes", "--remove", "--agents", hosts)
+        self.assertEqual(code, 0)
+        self.assertNotIn("only supported", out)
+        self.assertEqual([agents.hook_state(self.home, h)[0] for h in agents.HOOK_HOSTS], ["absent"] * 3)
+        self.assertEqual([agents.server_state(agents.HOSTS[h], self.home)[0] for h in hosts.split(",")], ["absent"] * 4)
+
+    def test_cli_remove_with_hooks_only_keeps_the_server(self):
+        self.run_cli("--yes", "--hooks", "--agents", "claude-code")
+        self.assertEqual(self.run_cli("--yes", "--remove", "--hooks-only", "--agents", "claude-code")[0], 0)
+        self.assertEqual(agents.hook_state(self.home)[0], "absent")
+        self.assertEqual(agents.server_state(agents.HOSTS["claude-code"], self.home)[0], "present")
+
     def test_cli_skips_a_broken_host_applies_the_rest_and_exits_1(self):  # SET-5
         seed(self.home)
         agents.HOSTS["gemini"].config(self.home).write_text("{ bad")
@@ -577,6 +603,25 @@ class Hooks(unittest.TestCase):
         write_json(nothing / ".t3/userdata/settings.json", {"mcpServers": {"other": {}}})
         self.assertFalse(hooks.registered(nothing, str(nothing)))
 
+    def test_codex_registration_is_read_as_toml_not_as_text(self):  # HOOK-3b
+        home = fake_home(self)
+        (home / ".codex").mkdir()
+        for text, expected in (('[mcp_servers."semantic-search"]\ncommand = "c"\n', True),
+                               ('mcp_servers = {semantic-search = {command = "c"}}\n', True),
+                               ('# [mcp_servers.semantic-search]\n', False),
+                               ('[mcp_servers.semantic-search-old]\ncommand = "c"\n', False),
+                               ('mcp_servers = 3\n', False),
+                               ('[mcp_servers.semantic-search\n', False)):
+            with self.subTest(config=text):
+                (home / ".codex/config.toml").write_text(text)
+                self.assertEqual(hooks.registered(home, str(home)), expected)
+
+    def test_a_null_project_entry_does_not_hide_mcp_json(self):  # HOOK-3b
+        home = fake_home(self)
+        write_json(home / ".claude.json", {"projects": {str(home): {"mcpServers": None}}})
+        write_json(home / ".mcp.json", {"mcpServers": {settings.SERVER: {}}})
+        self.assertTrue(hooks.registered(home, str(home)))
+
     def test_cat_target_only_accepts_a_plain_single_file_cat(self):
         for command, expected in (("cat a.txt", "a.txt"), ('cat "my file.txt"', "my file.txt"), (["cat", "a.txt"], "a.txt"),
                                   ("cat -n a.txt", None), ("cat a b", None), ("cat a | wc", None), ("cat a > b", None),
@@ -695,6 +740,25 @@ class Doctor(unittest.TestCase):
         self.assertIn(rows[("DOC-1", "python")].status, (doctor.PASS, doctor.FAIL))  # depends on this interpreter
         self.assertEqual(rows[("DOC-8", "command")].detail, self.command)
         self.assertEqual(rows[("DOC-7", "journal")].status, doctor.PASS)
+
+    def test_a_corrupt_journal_fails_and_its_fix_works(self):  # DOC-7
+        (self.cache / "journal.db").write_bytes(b"not a database" * 200)
+        row = self.rows()[("DOC-7", "journal")]
+        self.assertEqual(row.status, doctor.FAIL)
+        self.assertEqual(ops_cli.run(row.fix.split()[1:], io.StringIO()), 0)
+        self.assertEqual(self.rows()[("DOC-7", "journal")].status, doctor.PASS)
+
+    def test_a_locked_journal_is_a_warning_that_does_not_suggest_deleting_it(self):  # DOC-7
+        import sqlite3
+        journal.record("s", "first", [], [], 5, [], 1)
+        blocker = sqlite3.connect(self.cache / "journal.db", isolation_level=None)
+        self.addCleanup(blocker.close)
+        blocker.execute("PRAGMA locking_mode=EXCLUSIVE")
+        blocker.execute("BEGIN EXCLUSIVE")
+        blocker.execute("DELETE FROM searches")
+        row = self.rows()[("DOC-7", "journal")]
+        self.assertEqual(row.status, doctor.WARN)
+        self.assertNotIn("purge", row.fix)
 
     def test_python_range(self):  # DOC-1
         for version, status in (((3, 11, 0), doctor.PASS), ((3, 13, 9), doctor.PASS), ((3, 10, 9), doctor.FAIL),
@@ -1007,6 +1071,26 @@ class Regressions(unittest.TestCase):
                     self.assertEqual(self.plan(["codex"])[0].action, "error")
                     self.assertEqual(host.config(self.home).read_text(), text)
 
+    def test_toml_final_newline_is_restored(self):  # P3
+        file = agents.HOSTS["codex"].config(self.home)
+        file.parent.mkdir(parents=True, exist_ok=True)
+        for before in (b"a = 1", b"a = 1\n", b"a = 1\n\n", b"a = 1\r\n", b"a = 1\r\nb = 2", b"a = 1\n  ", b"a = 1 # note",
+                       b"[mcp_servers.other]\ncommand = \"x\""):
+            with self.subTest(before=before):
+                file.write_bytes(before)
+                self.assertFalse(agents.apply(self.plan(["codex"]), self.backups).failed)
+                self.assertEqual(agents.server_state(agents.HOSTS["codex"], self.home)[0], "present")
+                self.assertEqual(self.plan(["codex"])[0].action, "unchanged")
+                self.assertFalse(agents.apply(self.plan(["codex"], remove=True), self.backups).failed)
+                self.assertEqual(file.read_bytes(), before)
+
+    def test_toml_remove_keeps_the_newline_before_a_hand_written_entry(self):  # P3
+        file = agents.HOSTS["codex"].config(self.home)
+        file.parent.mkdir(parents=True, exist_ok=True)
+        file.write_bytes(b'a = 1\n[mcp_servers.semantic-search]\nargs = ["--mcp"]\ncommand = "x"\n')
+        agents.apply(self.plan(["codex"], remove=True), self.backups)
+        self.assertEqual(file.read_bytes(), b"a = 1\n")
+
     def test_toml_remove_keeps_the_comment_of_the_next_table(self):  # SET-7
         host = agents.HOSTS["codex"]
         text = ('[mcp_servers.semantic-search]\ncommand = "x"\nargs = ["--mcp"]\n\n'
@@ -1255,6 +1339,37 @@ class CommandLine(unittest.TestCase):
         _, out, _ = self.run_main("--help")
         for name in ("setup", "doctor", "upgrade", "stats", "history", "purge"):
             self.assertIn(name, out)
+
+    def test_pipes_carry_utf8_whatever_the_locale(self):  # CLI-4
+        home = fake_home(self)
+        big = home / "日本.txt"
+        big.write_text("line\n" * 100, encoding="utf-8")
+        write_json(home / ".mcp.json", {"mcpServers": {settings.SERVER: {}}})
+        env = {**os.environ, "PYTHONPATH": str(ROOT / "src"), "T3_SEMANTIC_SEARCH_HOOK_BYTES": "10",
+               "T3_SEMANTIC_SEARCH_CACHE": str(home / "cache")}
+        env.pop("PYTHONIOENCODING", None)
+
+        windows_pipes = ("import io, sys\n"  # what Python sets up on a Windows machine with a Western locale
+                         "sys.stdin = io.TextIOWrapper(sys.stdin.buffer, encoding='cp1252')\n"
+                         "sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='cp1252')\n")
+
+        def run(code, sent):
+            return subprocess.run([sys.executable, "-c", windows_pipes + code], input=sent.encode(), capture_output=True, env=env, timeout=30)
+
+        payload = json.dumps({"tool_name": "Read", "tool_input": {"file_path": str(big)}, "cwd": str(home)},
+                             ensure_ascii=False)
+        hook = run("from t3_semantic_search import cli; cli.main(['hook', 'pre-tool-use'])", payload)
+        self.assertIn("deny", hook.stdout.decode(), hook.stderr)
+        # A search over piped text, with a stand-in engine that returns the text it was given.
+        search = run("import sys, types\n"
+                     "from dataclasses import make_dataclass\n"
+                     "Hit = make_dataclass('Hit', ['path', 'start_line', 'end_line', 'score', 'content'])\n"
+                     "Engine = type('Engine', (), {'search': lambda self, q, p, text, *rest: [Hit('text', 1, 1, 1.0, text)]})\n"
+                     "sys.modules['t3_semantic_search.engine'] = types.SimpleNamespace(Engine=Engine, SearchError=ValueError)\n"
+                     "from t3_semantic_search import cli\n"
+                     "sys.exit(cli.main(['q', '-']))", "arrow → 日本")
+        self.assertEqual(search.returncode, 0, search.stderr)
+        self.assertIn("arrow → 日本", search.stdout.decode("utf-8"))
 
     def test_double_dash_makes_a_subcommand_word_a_query(self):  # CLI-2
         import types
